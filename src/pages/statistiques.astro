@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Pub from '../components/Pub.astro';
+import { getEmissions, getJeux, statsEmission, euros, dateFr } from '../lib/jeux';
+
+const emissions = await getEmissions();
+const jeux = await getJeux();
+const lignes = emissions.map((e) => ({ e, s: statsEmission(e) })).sort((a, b) => b.s.totalDistribue - a.s.totalDistribue);
+const topLots = jeux
+  .flatMap((j) => j.lots.filter((l) => l.valeur_eur != null).map((l) => ({ ...l, j })))
+  .sort((a, b) => (b.valeur_eur ?? 0) - (a.valeur_eur ?? 0))
+  .slice(0, 10);
+const tous = jeux.flatMap((j) => j.lots.filter((l) => l.valeur_eur != null).flatMap((l) => Array(l.quantite ?? 1).fill(l.valeur_eur as number))).sort((a, b) => a - b);
+const median = tous.length ? tous[Math.floor(tous.length / 2)] : null;
+---
+<Base title="Statistiques des lots des jeux TV" description="Montants annoncés, lot médian et plus gros gains des jeux télévisés par SMS, émission par émission.">
+  <h1>Statistiques</h1>
+  <p class="lead">Ce que les jeux annoncent réellement, d'après leurs règlements.</p>
+
+  <div class="encart encart-info">
+    Ces chiffres portent sur les lots <strong>annoncés</strong> dans les règlements. Connaître le nombre de gagnants ne
+    permet pas de connaître le nombre de participants, ni donc les chances réelles de gagner.
+  </div>
+
+  <div class="grille">
+    <div class="carte"><div class="meta">Lots recensés</div><div class="gros-chiffre">{tous.length}</div></div>
+    <div class="carte"><div class="meta">Lot médian</div><div class="gros-chiffre">{euros(median)}</div><div class="meta">la moitié des lots valent moins</div></div>
+    <div class="carte"><div class="meta">Total annoncé</div><div class="gros-chiffre">{euros(tous.reduce((a, b) => a + b, 0))}</div></div>
+  </div>
+
+  <h2>Par émission</h2>
+  <div class="tableau">
+    <table>
+      <thead><tr><th>Émission</th><th class="nombre">Sessions</th><th class="nombre">Total annoncé</th><th class="nombre">Lot médian</th><th class="nombre">Plus gros lot</th><th class="nombre">Gagnants</th></tr></thead>
+      <tbody>
+        {lignes.map(({ e, s }) => (
+          <tr>
+            <td><a href={`/emissions/${e.slug}/`}>{e.nom}</a><br /><span class="meta">{e.chaine}</span></td>
+            <td class="nombre">{s.sessions}</td>
+            <td class="nombre">{euros(s.totalDistribue)}</td>
+            <td class="nombre">{euros(s.lotMedian)}</td>
+            <td class="nombre">{euros(s.plusGrosLot)}</td>
+            <td class="nombre">{s.gagnants}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <Pub emplacement="haut" />
+
+  <h2>Les 10 plus gros lots</h2>
+  <div class="tableau">
+    <table>
+      <thead><tr><th>Lot</th><th>Émission</th><th>Session</th><th class="nombre">Valeur</th></tr></thead>
+      <tbody>
+        {topLots.map((l) => (
+          <tr>
+            <td>{l.description}</td>
+            <td><a href={`/emissions/${l.j.emission_slug}/`}>{l.j.emission}</a></td>
+            <td>{dateFr(l.j.date_debut, true)}</td>
+            <td class="nombre"><strong>{euros(l.valeur_eur)}</strong></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="meta">Les rentes (« X € par mois pendant un an ») sont comptées pour leur montant total annoncé. Les lots à valeur variable ne sont pas comptés.</p>
+</Base>

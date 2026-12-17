@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Badges from '../../components/Badges.astro';
+import { getEmissions, statsEmission, euros, coutParticipation } from '../../lib/jeux';
+
+const emissions = await getEmissions();
+---
+<Base title="Toutes les émissions avec jeux SMS" description="Catalogue des émissions de télévision proposant des jeux par SMS ou appel : coût, lots, historique et remboursement.">
+  <h1>Les émissions</h1>
+  <p class="lead">Chaque fiche réunit le règlement, le coût réel, l'historique des lots et la marche à suivre pour se faire rembourser.</p>
+
+  <label class="recherche"><span class="sr-only">Rechercher une émission</span>
+    <input type="search" id="recherche" placeholder="Rechercher une émission ou une chaîne…" autocomplete="off" />
+  </label>
+
+  <ul class="grille" id="liste">
+    {emissions.map((e) => {
+      const s = statsEmission(e);
+      return (
+        <li data-texte={`${e.nom} ${e.chaine}`.toLowerCase()}>
+          <a class="carte carte-lien" href={`/emissions/${e.slug}/`}>
+            <Badges jeu={e.dernier} />
+            <h3>{e.nom}</h3>
+            <div class="meta">{e.chaine}</div>
+            <p class="meta" style="margin-top:.6rem">
+              {s.sessions} session(s) · {euros(s.totalDistribue)} de lots annoncés<br />
+              Participation : {euros(coutParticipation(e.dernier), true)} + prix opérateur
+            </p>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+  <p id="aucun" class="meta" hidden>Aucune émission ne correspond à votre recherche.</p>
+
+  <script>
+    const champ = document.getElementById('recherche') as HTMLInputElement;
+    const items = [...document.querySelectorAll<HTMLElement>('#liste > li')];
+    const aucun = document.getElementById('aucun') as HTMLElement;
+    const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    champ.addEventListener('input', () => {
+      const q = norm(champ.value.trim());
+      let n = 0;
+      for (const li of items) {
+        const ok = norm(li.dataset.texte || '').includes(q);
+        li.hidden = !ok;
+        if (ok) n++;
+      }
+      aucun.hidden = n > 0;
+    });
+  </script>
+</Base>

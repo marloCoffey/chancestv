@@ -1,0 +1,54 @@
+{
+  "emission": "Tout le monde veut prendre sa place",
+  "emission_slug": "tout-le-monde-veut-prendre-sa-place",
+  "chaine": "France 2",
+  "organisateur": "France Télévisions Distribution",
+  "titre": "Session du 23 février au 6 mars 2026",
+  "date_debut": "2026-02-23",
+  "date_fin": "2026-03-06",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3632",
+      "cout_eur": 0.99,
+      "detail": "0,99 € TTC par appel + prix de l'appel"
+    },
+    {
+      "type": "sms",
+      "numero": "7 21 21",
+      "cout_eur": 0.99,
+      "detail": "0,99 € TTC par envoi + prix d'un SMS. Une participation nécessite l'envoi de plusieurs SMS successifs."
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "TV connectée à une Box Orange (IPTV) : 0,99 € TTC par transaction"
+    }
+  ],
+  "lots": [
+    {
+      "description": "3 000 €/mois pendant 1 an (tirage du 06/03/26)",
+      "valeur_eur": 36000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "possible": true,
+    "delai": "Demande à envoyer au plus tard 70 jours après la date de participation (cachet de la poste faisant foi). Remboursement par virement sous 3 à 6 mois après réception des justificatifs.",
+    "delai_jours": 70,
+    "adresse": "France Télévisions – Service Téléspectateurs, Jeux antenne « TLMVPSP », TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalites": "Sont remboursés les frais de participation (appel, SMS, IPTV) et l'affranchissement au tarif lent. Joindre : un RIB édité par la banque (sans rature ni mention manuscrite) ; la facture détaillée complète de l'opérateur faisant apparaître nom, prénom, numéro utilisé, date et heure des participations ; pour une ligne prépayée, la copie recto/verso de la carte ou de la recharge. Un seul remboursement par participant et par foyer (même nom, même adresse), un seul joueur par courrier."
+  },
+  "source_url": "https://static.francetelevisions.fr/inline-images/12%20-%20REGLEMENT%20%20%20tlmvpsp-du%2018%20octobre%20%20au%2028%20novembre%202026.pdf",
+  "source_hash": "d247e68b100e993e366631542644ced56c2615d460e54fcb6abba74041dabc98",
+  "extrait_le": "2026-12-13T13:00:00.000Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Gain susceptible d'évoluer pendant la session.",
+    "Mécanisme « rebond » : en fin de participation, il peut être proposé de rejouer pour multiplier ses chances (coefficient annoncé à l'antenne), ce qui multiplie aussi le coût."
+  ]
+}

@@ -1,0 +1,16 @@
+---
+import { statut, LIBELLE_STATUT, type Jeu } from '../lib/jeux';
+
+interface Props {
+  jeu: Jeu;
+  verification?: boolean;
+}
+const { jeu, verification = false } = Astro.props;
+const s = statut(jeu);
+---
+<span class={`badge badge-${s}`}>{s === 'en-cours' && '● '}{LIBELLE_STATUT[s]}</span>
+{verification && (
+  jeu.verification === 'humaine'
+    ? <span class="badge badge-humaine" title="Données relues par un humain">✓ Vérifié</span>
+    : <span class="badge badge-auto" title="Données extraites automatiquement du règlement, sans relecture humaine">Extrait automatiquement</span>
+)}

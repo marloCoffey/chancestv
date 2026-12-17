@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Lettre from '../components/Lettre.astro';
+import Pub from '../components/Pub.astro';
+import { getEmissions, resumeEmission } from '../lib/jeux';
+
+const emissions = await getEmissions();
+const resumes = emissions.map(resumeEmission);
+const faq = [
+  ['Est-ce vraiment possible de se faire rembourser ?', "Pour les jeux par tirage au sort, les règlements prévoient en général le remboursement des frais de participation, sur demande écrite. Les conditions exactes (frais remboursés, délai, justificatifs) varient d'un jeu à l'autre : elles figurent dans le règlement, et sur chaque fiche émission de ce site."],
+  ['Quels frais sont remboursés ?', "Le plus souvent : le prix des SMS et appels surtaxés, et parfois aussi les frais d'affranchissement de la demande, au tarif lent. Vérifiez le règlement du jeu concerné."],
+  ['Combien de temps ai-je pour faire la demande ?', "Le délai est fixé par chaque règlement : il se compte souvent en semaines après la participation, cachet de la poste faisant foi. Une demande envoyée trop tard est refusée."],
+  ['Combien de temps pour être remboursé ?', "Comptez plusieurs mois : certains règlements annoncent un délai de 3 à 6 mois après réception d'un dossier complet."],
+  ['Ma demande peut-elle être refusée ?', "Oui, si elle est incomplète, illisible, envoyée hors délai, ou si elle dépasse les limites du règlement (par exemple un seul remboursement par foyer)."],
+];
+const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) };
+---
+<Base title="Se faire rembourser ses SMS de jeux TV" description="Comment récupérer l'argent de vos SMS et appels surtaxés envoyés aux jeux télévisés : justificatifs, délais, adresse et lettre pré-remplie." jsonLd={jsonLd}>
+  <h1>Se faire rembourser ses SMS et appels</h1>
+  <p class="lead">Les SMS envoyés aux jeux télévisés peuvent souvent être remboursés. Voici comment faire, avec une lettre pré-remplie pour chaque émission.</p>
+
+  <div class="encart">
+    Ce guide est général. Les conditions varient d'un règlement à l'autre : vérifiez toujours la fiche de l'émission.
+    Ce site ne garantit aucun remboursement.
+  </div>
+
+  <h2>En 4 étapes</h2>
+  <ol>
+    <li><strong>Notez vos participations</strong> : date, heure, nombre de SMS ou d'appels. <a href="/suivi/">Le suivi</a> le fait pour vous et calcule la date limite.</li>
+    <li><strong>Récupérez votre facture détaillée</strong> dans votre espace client opérateur : elle doit faire apparaître vos nom, numéro, et la date et l'heure des envois.</li>
+    <li><strong>Préparez un RIB</strong> à votre nom, édité par votre banque, sans rature ni mention manuscrite.</li>
+    <li><strong>Envoyez votre lettre</strong> avant la date limite, à l'adresse indiquée dans le règlement. Gardez une preuve d'envoi.</li>
+  </ol>
+
+  <Pub emplacement="haut" />
+
+  <h2>Votre lettre pré-remplie</h2>
+  <p>Choisissez l'émission : l'adresse et le délai du règlement s'ajoutent automatiquement.</p>
+  <Lettre emissions={resumes} />
+
+  <h2>Les adresses par émission</h2>
+  <div class="tableau">
+    <table>
+      <thead><tr><th>Émission</th><th>Délai de demande</th><th>Adresse</th></tr></thead>
+      <tbody>
+        {emissions.map((e) => (
+          <tr>
+            <td><a href={`/emissions/${e.slug}/#remboursement`}>{e.nom}</a></td>
+            <td>{e.dernier.remboursement.delai_jours ? `${e.dernier.remboursement.delai_jours} jours` : 'voir la fiche'}</td>
+            <td>{e.dernier.remboursement.adresse ?? '—'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Questions fréquentes</h2>
+  {faq.map(([q, r]) => <details class="faq"><summary>{q}</summary><p>{r}</p></details>)}
+</Base>

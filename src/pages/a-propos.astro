@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="Notre méthode" description="Comment les informations du site sont collectées, extraites des règlements officiels et vérifiées. Site indépendant des chaînes.">
+  <h1>Notre méthode</h1>
+  <p class="lead">{SITE.nom} rend lisibles les règlements des jeux télévisés. Voici d'où viennent les informations, et leurs limites.</p>
+
+  <h2>D'où viennent les données ?</h2>
+  <p>
+    Uniquement des <strong>règlements officiels</strong> publiés par les chaînes et les sociétés organisatrices. Chaque
+    fiche indique le lien vers le règlement utilisé. En cas de différence, <strong>seul le règlement fait foi</strong>.
+  </p>
+
+  <h2>Comment sont-elles mises à jour ?</h2>
+  <p>
+    Chaque jour, un programme vérifie si de nouveaux règlements ont été publiés ou si des règlements existants ont été
+    modifiés. Les nouveaux documents sont lus automatiquement par une intelligence artificielle, qui en extrait les
+    informations utiles : dates, lots, coût, conditions de remboursement.
+  </p>
+  <p>
+    Chaque extraction passe ensuite une série de contrôles automatiques : dates cohérentes, montants vraisemblables,
+    adresse de remboursement présente, aucune ambiguïté signalée. Si tout est correct, l'information est publiée.
+    Sinon, elle est mise de côté pour une relecture humaine avant publication.
+  </p>
+  <p>Chaque fiche affiche son statut :</p>
+  <ul>
+    <li><span class="badge badge-humaine">✓ Vérifié</span> : les données ont été relues par une personne ;</li>
+    <li><span class="badge badge-auto">Extrait automatiquement</span> : les données ont passé les contrôles automatiques, sans relecture humaine.</li>
+  </ul>
+
+  <h2>Ce que nous ne savons pas</h2>
+  <p>
+    Les chaînes ne publient pas le <strong>nombre de participants</strong>. Personne ne peut donc calculer vos chances
+    réelles de gagner. Notre calculateur donne des estimations fondées sur des hypothèses, jamais des probabilités
+    officielles.
+  </p>
+
+  <h2>Indépendance</h2>
+  <p>
+    Ce site n'est ni édité, ni approuvé, ni financé par une chaîne de télévision ou un organisateur de jeux. Il est
+    gratuit et financé par la publicité. Nous n'incitons pas à jouer : nous aidons à comprendre ce que l'on paie.
+  </p>
+
+  <h2>Une erreur ?</h2>
+  <p>Signalez-la à <a href={`mailto:${SITE.email}`}>{SITE.email}</a> : elle sera corrigée rapidement.</p>
+
+  <div class="encart encart-info">
+    Le jeu doit rester un plaisir. Si vous sentez que vous perdez le contrôle de vos dépenses, Joueurs Info Service
+    propose une aide gratuite et anonyme : <a href="https://www.joueurs-info-service.fr/" rel="noopener" target="_blank">joueurs-info-service.fr</a>.
+  </div>
+</Base>

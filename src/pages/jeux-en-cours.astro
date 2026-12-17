@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import CarteJeu from '../components/CarteJeu.astro';
+import Pub from '../components/Pub.astro';
+import { getJeux, statut, AUJOURDHUI, dateFr } from '../lib/jeux';
+
+const jeux = await getJeux();
+const enCours = jeux.filter((j) => statut(j) === 'en-cours').reverse();
+const aVenir = jeux.filter((j) => statut(j) === 'a-venir').reverse();
+const il60 = new Date(Date.parse(AUJOURDHUI) - 60 * 86_400_000).toISOString().slice(0, 10);
+const termines = jeux.filter((j) => statut(j) === 'termine' && (j.date_fin ?? '') >= il60);
+---
+<Base title="Jeux TV par SMS en cours" description="Les jeux télévisés par SMS et appel actuellement ouverts : lots, coût de participation, dates et règlement.">
+  <h1>Jeux en cours</h1>
+  <p class="lead">Mis à jour automatiquement chaque jour à partir des règlements officiels. Dernière mise à jour : {dateFr(AUJOURDHUI)}.</p>
+
+  <h2>En cours</h2>
+  {enCours.length ? <ul class="grille">{enCours.map((j) => <li><CarteJeu jeu={j} /></li>)}</ul>
+    : <p class="meta">Aucun jeu en cours connu aujourd'hui.</p>}
+
+  {aVenir.length > 0 && (<><h2>À venir</h2><ul class="grille">{aVenir.map((j) => <li><CarteJeu jeu={j} /></li>)}</ul></>)}
+
+  <Pub emplacement="haut" />
+
+  {termines.length > 0 && (<><h2>Terminés récemment</h2><ul class="grille">{termines.map((j) => <li><CarteJeu jeu={j} /></li>)}</ul></>)}
+
+  <div class="encart encart-info">
+    Un jeu manque ? Les jeux apparaissent dès que leur règlement est publié et détecté.
+    Un lien vers un règlement peut aussi être signalé à l'adresse indiquée en bas de page.
+  </div>
+</Base>

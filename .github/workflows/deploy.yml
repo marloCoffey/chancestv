@@ -1,0 +1,48 @@
+name: Déploiement
+
+# Déclenché : à chaque push sur main (dont le merge d'une PR de relecture),
+# manuellement, ou par le workflow de collecte quotidien.
+on:
+  push:
+    branches: [main]
+  # Reconstruction quotidienne : les statuts « en cours / terminé » dépendent de la date du jour.
+  schedule:
+    - cron: '41 4 * * *' # ~5h40-6h40 à Paris
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # toujours la dernière version, y compris juste après une publication automatique
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

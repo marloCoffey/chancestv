@@ -1,0 +1,97 @@
+---
+/**
+ * Générateur de lettre de remboursement (100 % dans le navigateur, rien n'est envoyé).
+ */
+interface Resume { slug: string; nom: string; chaine: string; adresse: string | null; delaiJours: number | null }
+interface Props {
+  emissions: Resume[];
+  fixe?: string; // slug d'émission imposé (page fiche)
+}
+const { emissions, fixe } = Astro.props;
+---
+<div class="zone-courrier" data-emissions={JSON.stringify(emissions)} data-fixe={fixe ?? ''}>
+  <form class="formulaire carte" data-lettre>
+    {!fixe && (
+      <label class="large">Émission
+        <select name="slug">
+          {emissions.map((e) => <option value={e.slug}>{e.nom} ({e.chaine})</option>)}
+        </select>
+      </label>
+    )}
+    <label>Prénom et nom <input name="nom" autocomplete="name" placeholder="Marie Dupont" /></label>
+    <label>Téléphone utilisé pour jouer <input name="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" /></label>
+    <label class="large">Adresse postale <input name="adresse" autocomplete="street-address" placeholder="12 rue des Lilas, 59000 Lille" /></label>
+    <label>Date(s) de participation <input name="dates" placeholder="les 3 et 8 novembre 2026" /></label>
+    <label>Nombre de SMS / appels <input name="nombre" type="number" min="1" inputmode="numeric" placeholder="4" /></label>
+    <label>Mode
+      <select name="mode"><option value="SMS">SMS</option><option value="appels">Appels</option><option value="SMS et appels">SMS et appels</option></select>
+    </label>
+    <label>Ville <input name="ville" placeholder="Lille" /></label>
+  </form>
+  <p class="meta">Vos informations restent dans votre navigateur : rien n'est envoyé ni enregistré.</p>
+  <div class="courrier" data-courrier aria-live="polite"></div>
+  <div class="boutons">
+    <button type="button" class="bouton" data-copier>Copier la lettre</button>
+    <button type="button" class="bouton bouton-ghost" data-imprimer>Imprimer</button>
+  </div>
+</div>
+
+<script>
+  for (const zone of document.querySelectorAll<HTMLElement>('.zone-courrier')) {
+    const emissions = JSON.parse(zone.dataset.emissions || '[]');
+    const fixe = zone.dataset.fixe;
+    const form = zone.querySelector('form') as HTMLFormElement;
+    const sortie = zone.querySelector('[data-courrier]') as HTMLElement;
+    const val = (n: string, defaut: string) => ((form.elements.namedItem(n) as HTMLInputElement | null)?.value.trim() || defaut);
+
+    const generer = () => {
+      const e = emissions.find((x: { slug: string }) => x.slug === (fixe || val('slug', ''))) ?? emissions[0];
+      if (!e) return;
+      const nb = val('nombre', '[nombre]');
+      const aujourdhui = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+      const adresseOrga = e.adresse ? e.adresse.replace(/,\s*/g, '\n') : '[Adresse de remboursement indiquée dans le règlement]';
+      const delai = e.delaiJours ? `\n(À envoyer au plus tard ${e.delaiJours} jours après la participation, cachet de la poste faisant foi.)\n` : '';
+      sortie.textContent = `${val('nom', '[Prénom Nom]')}
+${val('adresse', '[Adresse postale]')}
+Tél. : ${val('tel', '[numéro utilisé pour jouer]')}
+
+${adresseOrga}
+
+${val('ville', '[Ville]')}, le ${aujourdhui}
+
+Objet : demande de remboursement des frais de participation – jeu « ${e.nom} » (${e.chaine})
+
+Madame, Monsieur,
+
+Conformément au règlement du jeu « ${e.nom} », je vous prie de bien vouloir me rembourser les frais de participation engagés ${val('dates', '[dates de participation]')}, soit ${nb} ${val('mode', 'SMS')} envoyé(s) depuis le numéro indiqué ci-dessus, ainsi que les frais d'affranchissement de la présente demande.
+
+Vous trouverez ci-joint :
+– la copie de ma facture détaillée d'opérateur sur laquelle figurent ces participations (date et heure) ;
+– mon relevé d'identité bancaire.
+
+Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+${val('nom', '[Signature]')}
+${delai}`;
+    };
+
+    form.addEventListener('input', generer);
+    generer();
+
+    zone.querySelector('[data-copier]')?.addEventListener('click', async (ev) => {
+      const b = ev.currentTarget as HTMLButtonElement;
+      try {
+        await navigator.clipboard.writeText(sortie.textContent || '');
+        b.textContent = 'Copié ✓';
+      } catch {
+        b.textContent = 'Copie impossible : sélectionnez le texte';
+      }
+      setTimeout(() => (b.textContent = 'Copier la lettre'), 2500);
+    });
+    zone.querySelector('[data-imprimer]')?.addEventListener('click', () => {
+      document.body.classList.add('impression-courrier');
+      window.print();
+      setTimeout(() => document.body.classList.remove('impression-courrier'), 500);
+    });
+  }
+</script>

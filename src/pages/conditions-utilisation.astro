@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+const MAJ = '16 décembre 2026';
+---
+<Base title="Conditions d'utilisation" description="Conditions d'utilisation du site ChancesTV : nature des informations, responsabilité, outils, liens.">
+  <article class="article">
+    <h1>Conditions d'utilisation</h1>
+    <p class="meta">Dernière mise à jour : {MAJ}</p>
+
+    <div class="prose">
+      <h2>1. Objet du site</h2>
+      <p>
+        {SITE.nom} informe sur les jeux télévisés auxquels on participe par SMS, par téléphone ou par internet : coût
+        réel, lots, déroulement des tirages et procédure de remboursement des frais. Le site propose aussi des outils
+        gratuits (calculateur de chances, suivi des participations, lettre de remboursement). L'utilisation du site
+        vaut acceptation des présentes conditions.
+      </p>
+
+      <h2>2. Accès gratuit, sans compte</h2>
+      <p>
+        Le site est accessible gratuitement, sans inscription. L'éditeur peut le modifier, le suspendre ou
+        l'interrompre à tout moment, sans préavis.
+      </p>
+
+      <h2>3. Nature des informations</h2>
+      <p>
+        Les informations publiées sont tirées des règlements officiels des jeux, cités en source sur chaque fiche. Elles
+        sont fournies à titre informatif. <strong>Seul le règlement officiel de chaque jeu fait foi</strong> : les
+        règlements changent souvent (avenants, nouvelles sessions, changement d'adresse), et une information du site
+        peut être incomplète ou dépassée.
+      </p>
+      <p>
+        Avant d'envoyer une demande de remboursement, vérifiez la date limite, l'adresse et les justificatifs dans le
+        règlement du jeu auquel vous avez participé.
+      </p>
+      <p>
+        Le site ne fournit ni conseil juridique, ni conseil financier, et ne constitue pas une incitation à jouer.
+      </p>
+
+      <h2>4. Estimations et probabilités</h2>
+      <p>
+        Le nombre de participants aux jeux n'est jamais publié par les organisateurs. Les chances affichées par le
+        calculateur et dans les articles reposent sur des <strong>hypothèses</strong>, clairement présentées comme
+        telles. Elles servent à donner un ordre de grandeur, pas une probabilité réelle.
+      </p>
+
+      <h2>5. Responsabilité</h2>
+      <p>
+        L'éditeur s'efforce de publier des informations exactes et à jour, mais ne peut garantir l'absence d'erreur.
+        Il ne saurait être tenu responsable d'un dommage résultant de l'utilisation des informations du site,
+        notamment d'une demande de remboursement envoyée hors délai, à une mauvaise adresse ou incomplète, ni des
+        décisions des organisateurs des jeux. L'éditeur n'intervient à aucun moment dans les jeux, les tirages, les
+        gains ou les remboursements : ils relèvent uniquement des sociétés organisatrices.
+      </p>
+
+      <h2>6. Les outils</h2>
+      <p>
+        Les outils fonctionnent dans votre navigateur. Les données de « Mon suivi » sont stockées sur votre appareil
+        uniquement (voir la page <a href="/confidentialite/">Confidentialité</a>) : elles peuvent être perdues si vous
+        effacez vos données de navigation ou changez d'appareil. Pensez à les exporter. La lettre de remboursement est
+        un modèle à vérifier et à compléter avant envoi ; vous en restez l'auteur et l'expéditeur.
+      </p>
+
+      <h2>7. Liens vers d'autres sites</h2>
+      <p>
+        Le site renvoie vers des sites tiers (règlements officiels, sources, organismes publics). L'éditeur n'est pas
+        responsable de leur contenu ni de leur disponibilité.
+      </p>
+
+      <h2>8. Jeu responsable</h2>
+      <p>
+        Les jeux télévisés sont réservés aux personnes majeures. Si le jeu prend trop de place dans votre vie ou votre
+        budget, <a href="https://www.joueurs-info-service.fr/" rel="noopener">Joueurs Info Service</a> propose une aide
+        gratuite et anonyme.
+      </p>
+
+      <h2>9. Signaler une erreur</h2>
+      <p>
+        Une information vous paraît fausse ou dépassée ? Écrivez à <a href={`mailto:${SITE.email}`}>{SITE.email}</a> :
+        elle sera vérifiée et corrigée si nécessaire.
+      </p>
+
+      <h2>10. Droit applicable</h2>
+      <p>
+        Les présentes conditions sont soumises au droit français. Elles peuvent être modifiées à tout moment ; la
+        version applicable est celle publiée sur cette page.
+      </p>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,86 @@
+---
+/**
+ * « J'ai joué » : ajoute une participation au suivi (localStorage, clé partagée avec /suivi/)
+ * directement depuis la fiche d'une émission, sans compte.
+ */
+interface Mode { type: string; numero?: string | null; cout_eur?: number | null; detail?: string | null }
+interface Props { slug: string; nom: string; modes: Mode[]; delaiJours: number | null }
+const { slug, nom, modes, delaiJours } = Astro.props;
+const LIBELLE: Record<string, string> = { sms: 'SMS', appel: 'Appel', internet: 'Site internet', courrier: 'Courrier', autre: 'Box TV' };
+const choix = modes
+  .filter((m) => m.cout_eur != null && m.cout_eur > 0)
+  .map((m) => ({ libelle: `${LIBELLE[m.type] ?? m.type}${m.numero ? ` au ${m.numero}` : ''}`, cout: m.cout_eur as number }));
+---
+{choix.length > 0 && (
+  <section class="carte jai-joue" data-slug={slug} data-nom={nom} data-delai={delaiJours ?? ''}>
+    <h2 class="jj-titre">Vous avez joué ?</h2>
+    <p class="meta" style="margin-top:0">Ajoutez-le à <a href="/suivi/">Mon suivi</a> : votre dépense et la date limite de remboursement sont calculées pour vous. Sans compte, tout reste sur cet appareil.</p>
+    <form class="jj-form">
+      <label>Comment ?
+        <select name="mode">
+          {choix.map((c) => <option value={c.cout}>{c.libelle} – {c.cout.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })} la participation</option>)}
+        </select>
+      </label>
+      <label>Participations
+        <input type="number" name="nb" min="1" max="99" step="1" value="1" inputmode="numeric" />
+      </label>
+      <label>Date
+        <input type="date" name="date" required />
+      </label>
+      <button class="bouton" type="submit">J'ai joué</button>
+    </form>
+    <p class="jj-retour meta" role="status" aria-live="polite"></p>
+  </section>
+)}
+
+<style>
+  .jai-joue { margin: 1.5rem 0; border-color: var(--bord-fort); }
+  .jj-titre { margin: 0 0 .4rem; font-size: 1.2rem; }
+  .jj-form { display: grid; gap: .7rem; grid-template-columns: 2fr 1fr 1fr auto; align-items: end; margin-top: .8rem; }
+  .jj-form label { display: grid; gap: .3rem; font-size: .9rem; color: var(--discret); }
+  .jj-retour:not(:empty) { margin: .8rem 0 0; color: var(--vert); font-weight: 600; }
+  @media (max-width: 720px) { .jj-form { grid-template-columns: 1fr 1fr; } .jj-form label:first-child, .jj-form button { grid-column: 1 / -1; } }
+</style>
+
+<script>
+  const CLE = 'jtd-suivi-v1';
+  for (const bloc of document.querySelectorAll<HTMLElement>('.jai-joue')) {
+    const form = bloc.querySelector('form') as HTMLFormElement;
+    const retour = bloc.querySelector('.jj-retour') as HTMLElement;
+    const champ = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const aujourdhui = new Date();
+    champ('date').value = new Date(aujourdhui.getTime() - aujourdhui.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const nb = Math.max(1, Math.round(Number(champ('nb').value) || 1));
+      const cout = Number((form.elements.namedItem('mode') as HTMLSelectElement).value);
+      const date = champ('date').value;
+      if (!date || !Number.isFinite(cout)) return;
+      let lignes: unknown[] = [];
+      try {
+        const brut = JSON.parse(localStorage.getItem(CLE) || '[]');
+        lignes = Array.isArray(brut) ? brut : [];
+      } catch { lignes = []; }
+      lignes.push({
+        id: crypto.randomUUID?.() ?? String(Date.now()),
+        slug: bloc.dataset.slug, nom: bloc.dataset.nom, date, nb, cout, gain: 0,
+        statut: bloc.dataset.delai ? 'a-demander' : 'non',
+      });
+      try {
+        localStorage.setItem(CLE, JSON.stringify(lignes));
+      } catch {
+        retour.textContent = "Enregistrement impossible dans ce navigateur (navigation privée ?).";
+        return;
+      }
+      const total = (nb * cout).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+      let msg = `Ajouté à votre suivi : ${nb} participation${nb > 1 ? 's' : ''}, ${total}.`;
+      if (bloc.dataset.delai) {
+        const lim = new Date(date + 'T12:00:00');
+        lim.setDate(lim.getDate() + Number(bloc.dataset.delai));
+        msg += ` Demande de remboursement à envoyer avant le ${lim.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}.`;
+      }
+      retour.innerHTML = `${msg} <a href="/suivi/">Voir mon suivi</a>`;
+    });
+  }
+</script>

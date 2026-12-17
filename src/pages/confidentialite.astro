@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, PUB } from '../config';
+import { AUDIENCE } from '../audience';
+const MAJ = '16 décembre 2026';
+---
+<Base title="Confidentialité et cookies" description="Politique de confidentialité de ChancesTV : données personnelles, stockage local, mesure d'audience et cookies.">
+  <article class="article">
+    <h1>Confidentialité et cookies</h1>
+    <p class="meta">Dernière mise à jour : {MAJ}</p>
+
+    <div class="en-bref">
+      <p class="en-bref-titre">En bref</p>
+      <p>
+        Pas de compte, pas de formulaire, pas de données envoyées au site. Ce que vous notez dans « Mon suivi » reste sur
+        votre appareil.{PUB.client ? ' Les publicités ne déposent des cookies qu\'avec votre accord.' : ' Aucun cookie publicitaire.'}
+      </p>
+    </div>
+
+    <div class="prose">
+      <h2>Responsable du traitement</h2>
+      <p>
+        {SITE.editeur.nom}, éditeur du site (voir les <a href="/mentions-legales/">mentions légales</a>). Contact :{' '}
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+
+      <h2>Ce que le site ne collecte pas</h2>
+      <p>
+        Le site ne propose ni inscription, ni compte, ni formulaire. Les outils (calculateur, « Mon suivi », bouton
+        « J'ai joué », générateur de lettre de remboursement) fonctionnent entièrement dans votre navigateur : les
+        informations que vous y saisissez ne sont jamais transmises à l'éditeur.
+      </p>
+
+      <h2>Le stockage local de « Mon suivi »</h2>
+      <p>
+        Les participations que vous notez sont enregistrées dans le stockage local de votre navigateur
+        (« localStorage »), sur votre appareil uniquement. Ce stockage est strictement nécessaire au service que vous
+        demandez (garder votre suivi d'une visite à l'autre) : il ne sert à aucune autre fin, n'est pas lu par
+        l'éditeur et ne nécessite donc pas de consentement. Vous pouvez exporter ou effacer ces données à tout moment
+        depuis la page <a href="/suivi/">Mon suivi</a>, ou en effaçant les données de navigation de votre navigateur.
+      </p>
+
+      <h2>Hébergement et journaux techniques</h2>
+      <p>
+        Le site est hébergé par GitHub Pages (GitHub, Inc., États-Unis). Comme tout hébergeur, GitHub peut enregistrer
+        des données techniques de connexion (notamment l'adresse IP) pour assurer la sécurité et le bon fonctionnement
+        du service. L'éditeur n'a pas accès à ces journaux. Voir la{' '}
+        <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">déclaration de confidentialité de GitHub</a>.
+      </p>
+
+      <h2>Mesure d'audience</h2>
+      {AUDIENCE.goatcounter ? (
+        <p>
+          Pour savoir quelles pages sont consultées, le site utilise GoatCounter, un outil de mesure d'audience qui ne
+          dépose aucun cookie et ne conserve pas de données permettant de vous identifier. Les statistiques sont
+          uniquement agrégées (pages vues, provenance, type d'appareil) et ne sont utilisées que pour améliorer le
+          site. Elles ne sont ni revendues ni croisées avec d'autres données.
+        </p>
+      ) : (
+        <p>Le site ne mesure pas son audience pour le moment.</p>
+      )}
+
+      <h2>Cookies et publicité</h2>
+      {PUB.client ? (
+        <p>
+          Ce site affiche des publicités fournies par Google AdSense. Google et ses partenaires peuvent utiliser des
+          cookies pour diffuser des annonces, éventuellement personnalisées, <strong>uniquement avec votre
+          consentement</strong>, recueilli par le bandeau affiché lors de votre première visite. Vous pouvez accepter,
+          refuser ou modifier vos choix à tout moment via ce bandeau. En savoir plus :{' '}
+          <a href="https://policies.google.com/technologies/ads?hl=fr" rel="noopener" target="_blank">publicité Google</a>.
+        </p>
+      ) : (
+        <p>Ce site ne dépose actuellement aucun cookie : ni publicitaire, ni de mesure d'audience.</p>
+      )}
+
+      <h2>Si vous nous écrivez</h2>
+      <p>
+        Si vous nous contactez par e-mail, votre adresse et votre message sont utilisés uniquement pour vous répondre,
+        puis supprimés dans un délai d'un an après le dernier échange.
+      </p>
+
+      <h2>Vos droits</h2>
+      <p>
+        Conformément au règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés,
+        vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition sur les données vous
+        concernant. Pour les exercer : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Vous pouvez aussi adresser
+        une réclamation à la CNIL (<a href="https://www.cnil.fr" rel="noopener" target="_blank">cnil.fr</a>).
+      </p>
+    </div>
+  </article>
+</Base>

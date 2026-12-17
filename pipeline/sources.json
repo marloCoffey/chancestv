@@ -1,0 +1,42 @@
+{
+  "_aide": "type 'pdf' = URL directe d'un règlement ; type 'page' = page contenant directement les liens PDF (filtrés par pdfPattern) ; type 'index' = page listant une sous-page par jeu (filtrées par sousPagePattern), le PDF étant sur la sous-page ; 'paginationPattern' = liens vers les pages suivantes de l'index, suivis automatiquement. Vérifier robots.txt et CGU avant d'activer une source.",
+  "sources": [
+    {
+      "id": "tlmvpsp-reglement-2026",
+      "actif": true,
+      "type": "pdf",
+      "chaine": "France 2",
+      "emission": "Tout le monde veut prendre sa place",
+      "url": "https://static.francetelevisions.fr/inline-images/12%20-%20REGLEMENT%20%20%20tlmvpsp-du%2018%20octobre%20%20au%2028%20novembre%202026.pdf"
+    },
+    {
+      "id": "tf1-reglements",
+      "actif": true,
+      "type": "page",
+      "chaine": "TF1",
+      "emission": null,
+      "url": "https://www.tf1.fr/tf1/gagnants-reglements-remboursement-des-jeux-tv/news",
+      "pdfPattern": "photos\\.tf1\\.fr"
+    },
+    {
+      "id": "m6-reglements-antenne",
+      "actif": true,
+      "type": "page",
+      "chaine": "M6",
+      "emission": null,
+      "url": "https://etvous.m6.fr/jeux-concours-antenne-reglements",
+      "pdfPattern": "media\\.m6\\.fr"
+    },
+    {
+      "id": "francetv-jeux-concours",
+      "actif": true,
+      "type": "index",
+      "chaine": "France Télévisions",
+      "emission": null,
+      "url": "https://www.francetelevisions.fr/et-vous/jeux/jeux-concours-tv",
+      "sousPagePattern": "/et-vous/jeux/jeux-concours-tv/[a-z0-9-]+-\\d+$",
+      "pdfPattern": "static\\.francetelevisions\\.fr",
+      "paginationPattern": "jeux-concours-tv\\?page=\\d+$"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+name: Collecte automatique
+
+# Tous les jours : collecte → extraction → tri.
+#  - sessions sûres : publiées directement sur main, puis site redéployé ;
+#  - sessions douteuses : Pull Request « Sessions à relire » ;
+#  - problèmes (source cassée, extraction échouée) : issue GitHub (notification par e-mail).
+# Le site est reconstruit chaque jour même sans nouvelle donnée (statut « en cours » à jour).
+on:
+  # Collecte quotidienne DÉSACTIVÉE tant que la clé ANTHROPIC_API_KEY n'est pas configurée
+  # (sinon l'extraction échoue chaque nuit). Pour l'activer : retirer les « # » des deux lignes suivantes.
+  # schedule:
+  #   - cron: '17 4 * * *' # ~5h-6h à Paris
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: collecte
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Collecte
+        run: node pipeline/collect.mjs
+
+      - name: Extraction
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+        run: node pipeline/extract.mjs
+
+      - name: Tri automatique
+        run: node pipeline/validate.mjs
+
+      - name: Contrôle du site avant publication
+        run: npm run build
+
+      - name: Publication automatique
+        run: |
+          git config user.name "robot-jeux-tv"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/jeux pipeline/state.json
+          if git diff --cached --quiet; then
+            echo "Rien de nouveau à publier."
+          else
+            git commit -m "data: publication automatique $(date +%F)"
+            git push origin HEAD:main
+          fi
+
+      - name: Préparation de la relecture
+        run: node pipeline/stage-review.mjs
+
+      - name: Pull Request de relecture
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/relecture
+          base: main
+          delete-branch: true
+          commit-message: 'data: sessions à relire'
+          title: 'Sessions à relire'
+          body-path: pr-body.md
+          labels: a-relire
+          add-paths: src/data/jeux/**
+
+      - name: Alerte en cas de problème
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node pipeline/alert.mjs
+          if [ -f alert.md ]; then
+            gh label create collecte --color D93F0B --force >/dev/null 2>&1 || true
+            num=$(gh issue list --label collecte --state open --json number --jq '.[0].number')
+            if [ -n "$num" ]; then
+              gh issue comment "$num" --body-file alert.md
+            else
+              gh issue create --title "Problème de collecte" --label collecte --body-file alert.md
+            fi
+          fi
+
+  deploiement:
+    needs: pipeline
+    if: always()
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml

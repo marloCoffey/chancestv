@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+pipeline/inbox/
+pipeline/last-run.json
+pr-body.md
+pipeline/out/
+pipeline/review/
+pipeline/rapport.json
+alert.md
+pipeline/diagnostic/

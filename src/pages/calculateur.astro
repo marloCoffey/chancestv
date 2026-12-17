@@ -1,0 +1,354 @@
+---
+import Base from '../layouts/Base.astro';
+import Pub from '../components/Pub.astro';
+import { getEmissions, statut, coutParticipation, valeurLots, lotsVariables, dateFr } from '../lib/jeux';
+
+/**
+ * Données envoyées au navigateur : pour chaque émission, le coût et la session de référence
+ * (en cours, sinon à venir, sinon la dernière), tirés du règlement.
+ */
+const emissions = (await getEmissions()).map((e) => {
+  const s = e.jeux.find((j) => statut(j) === 'en-cours') ?? e.jeux.find((j) => statut(j) === 'a-venir') ?? e.dernier;
+  const gagnants = s.nombre_gagnants ?? null;
+  const valeur = valeurLots(s);
+  return {
+    slug: e.slug,
+    nom: e.nom,
+    cout: coutParticipation(s) ?? coutParticipation(e.dernier),
+    smsMultiples: s.modes_participation.some((m) => m.type === 'sms' && /plusieurs/i.test(m.detail ?? '')),
+    rembourse: s.remboursement.possible === true,
+    session: {
+      enCours: statut(s) === 'en-cours',
+      periode: s.date_fin ? `du ${dateFr(s.date_debut)} au ${dateFr(s.date_fin)}` : `à partir du ${dateFr(s.date_debut)}`,
+      gagnants,
+      // Valeur moyenne d'un lot de la session (lots à valeur variable exclus)
+      lotMoyen: valeur != null && gagnants ? Math.round(valeur / gagnants) : null,
+      variable: lotsVariables(s),
+    },
+  };
+});
+
+// Hypothèses de participation : ce ne sont PAS des chiffres publiés (aucune chaîne ne les communique).
+const scenarios = [
+  { id: 'peu', label: 'Peu de joueurs', n: 20000 },
+  { id: 'moyen', label: 'Nombre moyen', n: 100000 },
+  { id: 'beaucoup', label: 'Beaucoup de joueurs', n: 500000 },
+];
+---
+<Base title="Calculateur : quelles sont vos chances aux jeux TV par SMS ?" description="Estimez simplement vos chances de gagner à un jeu télévisé par SMS, ce que vous dépensez et ce que vous récupérez en moyenne. Explications pas à pas.">
+  <h1>Quelles sont vraiment mes chances ?</h1>
+  <p class="lead">
+    Répondez à trois questions : le calculateur vous dit, en clair, vos chances de gagner et ce que vous récupérez
+    en moyenne pour chaque euro dépensé.
+  </p>
+
+  <form id="calc" data-emissions={JSON.stringify(emissions)} data-scenarios={JSON.stringify(scenarios)} novalidate>
+    <!-- Étape 1 -->
+    <section class="carte etape">
+      <h2 class="etape-titre"><span class="etape-num">1</span> À quel jeu jouez-vous ?</h2>
+      <label class="sr-only" for="emission">Jeu</label>
+      <select id="emission" name="emission">
+        <option value="">Un autre jeu (je saisis moi-même)</option>
+        {emissions.map((e) => <option value={e.slug}>{e.nom}</option>)}
+      </select>
+      <p class="aide" id="info-session"></p>
+    </section>
+
+    <!-- Étape 2 -->
+    <section class="carte etape">
+      <h2 class="etape-titre"><span class="etape-num">2</span> Combien jouez-vous ?</h2>
+      <div class="formulaire">
+        <label>SMS ou appels envoyés pour un tirage
+          <input type="number" name="m" min="1" step="1" value="1" inputmode="numeric" />
+        </label>
+        <label>Nombre de tirages joués
+          <input type="number" name="t" min="1" step="1" value="1" inputmode="numeric" />
+        </label>
+      </div>
+      <p class="aide">Un tirage = un gagnant désigné. En général, il y a un tirage par émission ou par jour de jeu.</p>
+    </section>
+
+    <!-- Étape 3 -->
+    <section class="carte etape">
+      <h2 class="etape-titre"><span class="etape-num">3</span> Combien de personnes jouent, selon vous ?</h2>
+      <p class="aide" style="margin-top:0">
+        <strong>Personne ne le sait</strong> : les chaînes ne publient jamais ce chiffre. Choisissez un scénario ; les
+        nombres ci-dessous sont des <strong>hypothèses</strong>, pas des données réelles. Si vous ne savez pas, gardez
+        la fourchette : le résultat couvre les cas de figure les plus probables.
+      </p>
+      <div class="scenarios" role="radiogroup" aria-label="Scénario de participation">
+        <label class="scenario scenario-reco">
+          <input type="radio" name="scenario" value="fourchette" checked />
+          <span><strong>Je ne sais pas</strong><small>Fourchette de {scenarios[0].n.toLocaleString('fr-FR')} à {scenarios[scenarios.length - 1].n.toLocaleString('fr-FR')} participants (recommandé)</small></span>
+        </label>
+        {scenarios.map((s) => (
+          <label class="scenario">
+            <input type="radio" name="scenario" value={s.id} />
+            <span><strong>{s.label}</strong><small>{s.n.toLocaleString('fr-FR')} participants par tirage</small></span>
+          </label>
+        ))}
+        <label class="scenario">
+          <input type="radio" name="scenario" value="perso" />
+          <span><strong>Mon estimation</strong><small><input type="number" name="nPerso" min="1" step="1" value="50000" inputmode="numeric" aria-label="Nombre de participants par tirage" /></small></span>
+        </label>
+      </div>
+
+      <details class="avance">
+        <summary>Réglages avancés</summary>
+        <div class="formulaire" style="margin-top:.8rem">
+          <label>Coût d'un SMS ou appel (€)
+            <input type="number" name="cout" min="0" step="0.01" value="0.99" inputmode="decimal" />
+          </label>
+          <label>Gagnants par tirage
+            <input type="number" name="k" min="1" step="1" value="1" inputmode="numeric" />
+          </label>
+          <label>Valeur moyenne d'un lot (€)
+            <input type="number" name="lot" min="0" step="1" value="" placeholder="inconnue" inputmode="numeric" />
+          </label>
+        </div>
+      </details>
+    </section>
+  </form>
+
+  <!-- Résultat -->
+  <section class="carte resultat-carte" id="resultat" aria-live="polite"></section>
+
+  <Pub emplacement="haut" />
+
+  <h2>Comprendre en 3 idées</h2>
+  <div class="grille-2">
+    <div class="carte">
+      <h3>Plus de SMS, plus de chances… et plus de dépenses</h3>
+      <p>Envoyer 10 SMS multiplie vos chances par 10 environ, mais aussi votre dépense par 10. Ce que vous récupérez en moyenne pour chaque euro ne change pas.</p>
+    </div>
+    <div class="carte">
+      <h3>Le hasard n'a pas de mémoire</h3>
+      <p>Avoir joué souvent sans gagner n'augmente pas vos chances au tirage suivant. Chaque tirage repart de zéro.</p>
+    </div>
+    <div class="carte">
+      <h3>Votre participation peut être gratuite</h3>
+      <p>Pour la plupart des jeux par tirage au sort, le règlement prévoit le remboursement des SMS sur demande. Remboursé, vous gardez la même chance sans rien dépenser. <a href="/remboursement/">Comment faire</a></p>
+    </div>
+  </div>
+
+  <h2 id="loto">Et par rapport au Loto ou à l'EuroMillions ?</h2>
+  <p>
+    Le Loto et l'EuroMillions ont un avantage : leurs chances sont <strong>connues exactement</strong>, car elles ne
+    dépendent pas du nombre de joueurs. Elles se calculent à partir des règles du jeu.
+  </p>
+  <div class="tableau">
+    <table>
+      <thead><tr><th>Jeu</th><th>Pour gagner le gros lot</th><th class="nombre">Chance par grille</th></tr></thead>
+      <tbody>
+        <tr><td>Loto</td><td>5 bons numéros sur 49 + le numéro Chance sur 10</td><td class="nombre">1 sur 19 068 840</td></tr>
+        <tr><td>EuroMillions</td><td>5 bons numéros sur 50 + 2 étoiles sur 12</td><td class="nombre">1 sur 139 838 160</td></tr>
+        <tr><td>Jeu TV par SMS</td><td>Être tiré au sort parmi les participants</td><td class="nombre">1 sur le nombre de participants (inconnu)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Un tirage de jeu TV réunit sans doute des dizaines ou des centaines de milliers de participations : vos chances
+    d'être tiré au sort sont donc bien plus élevées que celles de gagner le gros lot du Loto. Mais la comparaison a ses
+    limites : les lots des jeux TV sont beaucoup plus petits, et le Loto et l'EuroMillions font aussi gagner des rangs
+    inférieurs (à l'EuroMillions, une grille a environ 1 chance sur 13 de gagner un lot, quel qu'il soit).
+    Surtout, <strong>une participation à un jeu TV peut vous être remboursée</strong>, ce qui n'est jamais le cas d'une
+    grille de Loto.
+  </p>
+  <p class="meta">
+    Calcul : Loto, 1 906 884 façons de choisir 5 numéros sur 49, multipliées par 10 numéros Chance ; EuroMillions,
+    2 118 760 façons de choisir 5 numéros sur 50, multipliées par 66 façons de choisir 2 étoiles sur 12. Règles et
+    chiffres vérifiés sur <a href="https://www.fdj.fr/mag/questions/article-chances-gagner-jeux-de-loterie" rel="noopener">le site de la FDJ</a> en décembre 2026.
+  </p>
+
+  <h2>Questions fréquentes</h2>
+  <details class="faq">
+    <summary>Pourquoi le calculateur ne donne-t-il pas « la vraie » probabilité ?</summary>
+    <p>Pour la connaître, il faudrait le nombre exact de participants à chaque tirage. Les chaînes ne le publient pas. Le calculateur montre donc ce que donnent différentes hypothèses : c'est une estimation, jamais une probabilité officielle.</p>
+  </details>
+  <details class="faq">
+    <summary>Pourquoi le coût réel dépasse-t-il souvent 0,99 € ?</summary>
+    <p>Au prix du service s'ajoute le prix du SMS ou de l'appel chez votre opérateur. Certains jeux demandent plusieurs SMS pour une seule participation, et proposent de « rejouer » pour multiplier ses chances (le « rebond »), ce qui multiplie aussi la dépense.</p>
+  </details>
+  <details class="faq">
+    <summary>Comment est fait le calcul ?</summary>
+    <p>
+      Pour un tirage, on considère N participations au total, dont m sont les vôtres, et k participations gagnantes
+      tirées au sort. La probabilité qu'au moins une des vôtres soit tirée vaut 1 − (N−m)/N × (N−m−1)/(N−1) × … (k
+      termes). Sur plusieurs tirages : 1 − (1 − p)<sup>t</sup>. Ce que vous récupérez en moyenne pour 1 € vaut :
+      valeur moyenne d'un lot × k ÷ (N × coût d'un SMS).
+    </p>
+  </details>
+
+  <style is:global>
+    /* global : le bloc résultat est généré par le script, hors du périmètre des styles limités d'Astro */
+    .etape { margin: 1rem 0; }
+    .etape-titre { display: flex; align-items: center; gap: .6rem; margin: 0 0 .8rem; font-size: 1.15rem; }
+    .etape-num { flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--or); color: #111218; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; font-size: .95rem; }
+    .aide { color: var(--discret); font-size: .9rem; margin: .7rem 0 0; }
+    .scenarios { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top: .8rem; }
+    .scenario { display: flex; gap: .55rem; align-items: flex-start; border: 1px solid var(--bord); border-radius: 10px; padding: .75rem .8rem; cursor: pointer; background: var(--surface-2); }
+    .scenario:has(input:checked) { border-color: var(--accent); background: var(--accent-clair); }
+    .scenario > input { width: auto; margin-top: .25rem; accent-color: var(--accent); }
+    .scenario span { display: grid; gap: .15rem; }
+    .scenario small { color: var(--discret); }
+    .scenario small input { margin-top: .2rem; padding: .3rem .45rem; }
+    .scenario-reco { grid-column: 1 / -1; }
+    .avance { margin-top: 1rem; }
+    .avance summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+    .resultat-carte { margin-top: 1.4rem; border-width: 2px; }
+    .phrase { font-size: 1.3rem; line-height: 1.4; color: #fff; margin: 0 0 .4rem; }
+    .phrase strong { font-family: var(--titre); font-stretch: 85%; color: var(--or); }
+    .phrase strong { font-size: 1.55rem; }
+    .jauge { height: 14px; border-radius: 999px; background: var(--bord); overflow: hidden; margin: .5rem 0 .3rem; }
+    .jauge > div { height: 100%; background: var(--or); border-radius: 999px; }
+    .bloc-res { border-top: 1px solid var(--bord); padding-top: 1rem; margin-top: 1rem; }
+    @media (max-width: 560px) {
+      .resultat-carte .tableau th, .resultat-carte .tableau td { padding: .5rem .45rem; font-size: .85rem; }
+      .phrase { font-size: 1.15rem; } .phrase strong { font-size: 1.3rem; }
+    }
+  </style>
+
+  <script>
+    interface Em { slug: string; nom: string; cout: number | null; smsMultiples: boolean; rembourse: boolean;
+      session: { enCours: boolean; periode: string; gagnants: number | null; lotMoyen: number | null; variable: boolean } }
+    const form = document.getElementById('calc') as HTMLFormElement;
+    const out = document.getElementById('resultat') as HTMLElement;
+    const info = document.getElementById('info-session') as HTMLElement;
+    const emissions: Em[] = JSON.parse(form.dataset.emissions || '[]');
+    const scenarios: { id: string; label: string; n: number }[] = JSON.parse(form.dataset.scenarios || '[]');
+    const champ = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const nb = (n: string) => Number(champ(n).value);
+    const eur = (n: number, dec = 2) => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: dec, maximumFractionDigits: dec });
+    // Petites sommes : « moins de 0,01 € » plutôt qu'un trompeur « 0,00 € ».
+    const eurP = (n: number) => (n > 0 && n < 0.005 ? 'moins de 0,01 €' : eur(n));
+    const ent = (n: number) => (Number.isFinite(n) ? Math.round(n).toLocaleString('fr-FR') : '∞');
+    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
+
+    function probaTirage(N: number, m: number, k: number) {
+      if (m >= N) return 1;
+      let perdre = 1;
+      for (let i = 0; i < Math.min(k, N); i++) {
+        const restant = N - m - i;
+        if (restant <= 0) return 1;
+        perdre *= restant / (N - i);
+      }
+      return 1 - perdre;
+    }
+    const proba = (N: number, m: number, k: number, t: number) => 1 - Math.pow(1 - probaTirage(N, m, k), t);
+
+    // « Être tiré au sort parmi X personnes » : une image simple, sans statistique externe.
+    const image = (x: number) =>
+      x < 2000 ? 'les habitants d’un village' : x < 30000 ? 'les habitants d’une petite ville' : x < 300000 ? 'les habitants d’une grande ville' : 'les habitants d’une métropole entière';
+
+    function emissionChoisie() {
+      return emissions.find((e) => e.slug === champ('emission').value) ?? null;
+    }
+
+    function surChangementEmission() {
+      const e = emissionChoisie();
+      if (!e) {
+        info.textContent = 'Indiquez vous-même le coût et la valeur des lots dans les réglages avancés.';
+      } else {
+        const s = e.session;
+        const parts = [`${s.enCours ? 'Session en cours' : 'Dernière session connue'} : ${s.periode}.`];
+        if (s.gagnants) parts.push(`${s.gagnants} gagnant${s.gagnants > 1 ? 's' : ''} prévu${s.gagnants > 1 ? 's' : ''}, soit en général ${s.gagnants} tirage${s.gagnants > 1 ? 's' : ''}.`);
+        if (s.lotMoyen) parts.push(`Lot moyen : ${eur(s.lotMoyen, 0)}${s.variable ? ' (hors lots à valeur variable)' : ''}.`);
+        if (e.smsMultiples) parts.push('Attention : une participation demande plusieurs SMS.');
+        info.textContent = parts.join(' ');
+        if (e.cout != null) champ('cout').value = String(e.cout);
+        champ('lot').value = s.lotMoyen != null ? String(s.lotMoyen) : '';
+      }
+      calculer();
+    }
+
+    const choixScenario = () => (form.querySelector('input[name="scenario"]:checked') as HTMLInputElement)?.value;
+    function nParticipants() {
+      const choix = choixScenario();
+      if (choix === 'perso') return { n: nb('nPerso'), label: 'votre estimation' };
+      const s = scenarios.find((x) => x.id === choix) ?? scenarios[1];
+      return { n: s.n, label: `le scénario « ${s.label.toLowerCase()} »` };
+    }
+
+    function calculer() {
+      const m = nb('m'), t = nb('t'), k = nb('k'), cout = nb('cout');
+      const lot = champ('lot').value === '' ? null : nb('lot');
+      const { n, label } = nParticipants();
+      if (![m, t, k, n].every((x) => Number.isFinite(x) && x >= 1) || !(cout >= 0)) {
+        out.innerHTML = '<p class="phrase">Renseignez des nombres positifs pour voir le résultat.</p>';
+        return;
+      }
+      const e = emissionChoisie();
+      const p = proba(n, m, k, t);
+      const depense = m * t * cout;
+      const surUnEuro = lot != null && cout > 0 ? (lot * k) / (n * cout) : null;
+
+      const fourchette = choixScenario() === 'fourchette';
+      const bas = scenarios[0], haut = scenarios[scenarios.length - 1];
+      const pMax = proba(bas.n, m, k, t), pMin = proba(haut.n, m, k, t);
+      let html = fourchette
+        ? `<p class="phrase">Selon le nombre de joueurs, vous avez entre <strong>1 chance sur ${ent(1 / pMax)}</strong> et <strong>1 chance sur ${ent(1 / pMin)}</strong> de gagner au moins une fois.</p>
+        <p class="meta">La première valeur suppose ${ent(bas.n)} participants par tirage, la seconde ${ent(haut.n)}. Ce sont des hypothèses : le vrai chiffre n'est jamais publié. Au mieux, c'est comme être tiré au sort parmi ${ent(1 / pMax)} personnes, ${image(1 / pMax)}.</p>`
+        : `<p class="phrase">Avec ${esc(label)}, vous avez environ <strong>1 chance sur ${ent(1 / p)}</strong> de gagner au moins une fois.</p>
+        <p class="meta">C'est comme être tiré au sort parmi ${ent(1 / p)} personnes, ${image(1 / p)}.</p>`;
+
+      html += `<div class="bloc-res"><p class="phrase">Vous dépensez <strong>${eur(depense)}</strong></p>
+        <p class="meta">${m * t} SMS ou appel${m * t > 1 ? 's' : ''} × ${eur(cout)}, sans compter le prix opérateur.</p></div>`;
+
+      if (surUnEuro != null && fourchette) {
+        const rHaut = (lot! * k) / (bas.n * cout), rBas = (lot! * k) / (haut.n * cout);
+        const pct = Math.min(100, rHaut * 100);
+        html += `<div class="bloc-res"><p class="phrase">Pour 1 € dépensé, vous récupérez en moyenne entre <strong>${eurP(rBas)}</strong> et <strong>${eurP(rHaut)}</strong> en lots.</p>
+          <div class="jauge" role="img" aria-label="Au mieux ${Math.round(pct)} % de la somme dépensée"><div style="width:${pct.toFixed(1)}%"></div></div>
+          <p class="meta">${rHaut < 1
+            ? `Même dans le cas le plus favorable, on perd en moyenne de l'argent sur la durée. C'est une moyenne : un gagnant récupère beaucoup, tous les autres rien.`
+            : `Avec très peu de joueurs, les lots peuvent dépasser les mises en moyenne. Avec beaucoup de joueurs, on perd en moyenne ${eur(1 - Math.min(rBas, 1))} par euro joué.`}</p></div>`;
+      } else if (surUnEuro != null) {
+        const pct = Math.min(100, surUnEuro * 100);
+        html += `<div class="bloc-res"><p class="phrase">Pour 1 € dépensé, vous récupérez en moyenne <strong>${eurP(surUnEuro)}</strong> en lots.</p>
+          <div class="jauge" role="img" aria-label="${Math.round(pct)} % de la somme dépensée"><div style="width:${pct.toFixed(1)}%"></div></div>
+          <p class="meta">${surUnEuro < 1
+            ? `Autrement dit, sur la durée, on perd en moyenne ${eur(1 - surUnEuro)} par euro joué. C'est une moyenne : un gagnant récupère beaucoup, tous les autres rien.`
+            : `Dans ce scénario, les lots dépassent en moyenne les mises : c'est le cas seulement s'il y a très peu de joueurs.`}</p></div>`;
+      } else {
+        html += `<div class="bloc-res"><p class="meta">Indiquez la valeur moyenne d'un lot dans les réglages avancés pour savoir ce que vous récupérez en moyenne pour 1 € dépensé.</p></div>`;
+      }
+
+      if (!e || e.rembourse) {
+        html += `<div class="bloc-res encart" style="margin-bottom:0"><strong>Bon à savoir :</strong> ${e ? 'le règlement de ce jeu prévoit' : 'la plupart des règlements prévoient'} le remboursement de vos ${eur(depense)} sur demande écrite. Remboursé, vous gardez exactement la même chance, gratuitement. <a href="/remboursement/">Générer ma lettre</a></div>`;
+      }
+
+      // Comparaison des trois scénarios
+      html += `<div class="bloc-res"><p style="margin:0 0 .4rem"><strong>Et selon le nombre de joueurs ?</strong></p><div class="tableau" style="margin:0"><table>
+        <thead><tr><th>Scénario</th><th class="nombre">Chance</th><th class="nombre">Pour 1 €</th></tr></thead><tbody>`;
+      for (const s of scenarios) {
+        const ps = proba(s.n, m, k, t);
+        const r = lot != null && cout > 0 ? eurP((lot * k) / (s.n * cout)) : '—';
+        html += `<tr><td>${esc(s.label)}<br><span class="meta">${ent(s.n)} participants</span></td><td class="nombre">1 sur ${ent(1 / ps)}</td><td class="nombre">${r}</td></tr>`;
+      }
+      html += `</tbody></table></div></div>`;
+
+      // Repère : chances de décrocher le gros lot au Loto et à l'EuroMillions (calcul combinatoire).
+      const pRef = fourchette ? pMin : p;
+      const fois = (x: number) => (x >= 1.5 ? `${ent(x)} fois` : 'à peu près autant');
+      html += `<div class="bloc-res"><p style="margin:0 0 .4rem"><strong>Pour comparer</strong></p>
+        <p class="meta" style="margin:0">Avec une grille, la chance de trouver la combinaison gagnante est de 1 sur 19 068 840 au Loto, et de 1 sur 139 838 160 à l'EuroMillions. ${pRef > 1 / 19068840
+          ? `Votre chance au jeu TV est ${fois(pRef * 19068840)} plus élevée qu'au Loto${fourchette ? ' (même dans le cas le moins favorable)' : ''}, mais les lots sont bien plus petits.`
+          : `Ici, votre chance est plus faible qu'au Loto.`} <a href="#loto">En savoir plus</a></p></div>`;
+      out.innerHTML = html;
+    }
+
+    champ('emission').addEventListener('change', surChangementEmission);
+    form.addEventListener('input', (ev) => {
+      if ((ev.target as HTMLElement).getAttribute('name') === 'nPerso') {
+        (form.querySelector('input[name="scenario"][value="perso"]') as HTMLInputElement).checked = true;
+      }
+      calculer();
+    });
+    form.addEventListener('change', calculer);
+
+    const depart = new URLSearchParams(location.search).get('emission');
+    if (depart && emissions.some((e) => e.slug === depart)) champ('emission').value = depart;
+    else if (emissions.length === 1) champ('emission').value = emissions[0].slug;
+    surChangementEmission();
+  </script>
+</Base>

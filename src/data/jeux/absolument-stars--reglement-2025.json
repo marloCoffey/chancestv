@@ -1,0 +1,49 @@
+{
+  "emission": "Absolument stars",
+  "emission_slug": "absolument-stars",
+  "chaine": "M6",
+  "organisateur": "M6 Distribution Digital",
+  "titre": "Règlement de 2025 (émission du samedi matin)",
+  "date_debut": null,
+  "date_fin": null,
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "36 26",
+      "cout_eur": 0.99,
+      "detail": "0,99 € TTC par appel + prix de l'appel"
+    },
+    {
+      "type": "sms",
+      "numero": "74 600",
+      "cout_eur": 2.97,
+      "detail": "3 SMS par participation (mot-clé STAR, chiffre mystère, numéro de téléphone) : 3 × 0,99 € TTC + prix des SMS"
+    }
+  ],
+  "lots": [
+    {
+      "description": "De 500 € à 15 000 € par question, et/ou une « dotation exceptionnelle » de 30 € à 15 000 €",
+      "valeur_eur": null,
+      "quantite": null
+    }
+  ],
+  "nombre_gagnants": null,
+  "participation_gratuite": null,
+  "remboursement": {
+    "possible": true,
+    "delai": "Demande à envoyer au plus tard 3 mois après la date de participation (cachet de la poste faisant foi). Une demande récapitulative par mois est souhaitée. Remboursement par virement sous 2 à 4 mois après acceptation de la demande.",
+    "delai_jours": 90,
+    "adresse": "Service Client – Remboursement M6 / Jeu-Concours « ABSOLUMENT STARS », Libre Réponse 94119, 13629 AIX EN PROVENCE CEDEX 1",
+    "modalites": "Sont remboursés les frais de participation (dans la limite du nombre maximal de participations autorisées), le timbre au tarif économique, les photocopies de la facture (0,30 € par page utile) et, le cas échéant, le coût de la facture détaillée si l'opérateur la fait payer. Joindre : un courrier indiquant le nom du jeu, le numéro 74 600, les dates de participation et le montant demandé ; la première page de la facture (nom, adresse, numéro de ligne) et uniquement les pages où figurent les SMS au 74 600 ; une copie de la pièce d'identité du titulaire de la ligne ; son RIB. Pour une carte prépayée : copie de la carte et relevé de consommation. Un seul numéro de téléphone par participant."
+  },
+  "source_url": "https://media.m6.fr/online/binary/2025/0716/7900524052-absolument-stars.pdf",
+  "source_hash": "7badab5bfffa9d47e7453d70f23fd4ea48c8679cd8a7afffc28ba54ca77d965b",
+  "extrait_le": "2026-12-13T20:55:00.000Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Jeu en deux étapes : il faut d'abord deviner un « chiffre mystère » entre 1 et 5, puis 10 participants sont tirés au sort et le premier joignable doit répondre en direct à la question pour gagner.",
+    "Limite : 20 participations maximum par question. Pas de participation en replay.",
+    "Règlement daté de juillet 2025 : il a peut-être été remplacé depuis."
+  ]
+}

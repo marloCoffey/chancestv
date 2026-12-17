@@ -1,0 +1,168 @@
+---
+import Base from '../../layouts/Base.astro';
+import Badges from '../../components/Badges.astro';
+import Lettre from '../../components/Lettre.astro';
+import Pub from '../../components/Pub.astro';
+import JaiJoue from '../../components/JaiJoue.astro';
+import { SITE } from '../../config';
+import {
+  getEmissions, statsEmission, statut, euros, dateFr, valeurLots, lotsVariables, coutParticipation,
+  resumeEmission, LIBELLE_MODE, type Emission,
+} from '../../lib/jeux';
+
+export async function getStaticPaths() {
+  return (await getEmissions()).map((e) => ({ params: { slug: e.slug }, props: { emission: e } }));
+}
+
+const { emission } = Astro.props as { emission: Emission };
+const courant = emission.jeux.find((j) => statut(j) === 'en-cours') ?? emission.jeux.find((j) => statut(j) === 'a-venir') ?? emission.dernier;
+const ref = emission.dernier; // informations communes les plus récentes (coût, remboursement)
+const stats = statsEmission(emission);
+const cout = coutParticipation(ref);
+const rb = ref.remboursement;
+const smsMultiples = ref.modes_participation.some((m) => m.type === 'sms' && /plusieurs/i.test(m.detail ?? ''));
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const sujetErreur = encodeURIComponent(`Erreur sur la fiche ${emission.nom}`);
+const corpsErreur = encodeURIComponent(`Page : ${url}\n\nL'erreur constatée :\n`);
+
+const faq = [
+  {
+    q: `Combien coûte une participation au jeu de ${emission.nom} ?`,
+    r: cout != null
+      ? `D'après le règlement, ${euros(cout, true)} TTC par participation, auquel s'ajoute le prix de votre opérateur${smsMultiples ? '. Par SMS, une participation nécessite plusieurs messages successifs' : ''}.`
+      : `Le règlement ne précise pas de coût de participation chiffré.`,
+  },
+  {
+    q: `Peut-on se faire rembourser ses SMS et appels pour ${emission.nom} ?`,
+    r: rb.possible
+      ? `Oui, le règlement prévoit un remboursement sur demande écrite${rb.delai_jours ? `, à envoyer au plus tard ${rb.delai_jours} jours après la participation` : ''}${rb.adresse ? `, à l'adresse : ${rb.adresse}` : ''}.`
+      : rb.possible === false ? `Le règlement ne prévoit pas de remboursement.` : `Le règlement ne précise pas les conditions de remboursement.`,
+  },
+  {
+    q: `Combien de personnes participent au jeu de ${emission.nom} ?`,
+    r: `Ce chiffre n'est pas publié par l'organisateur. Il est donc impossible de connaître ses chances réelles ; notre calculateur permet de les estimer selon différentes hypothèses.`,
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Émissions', item: new URL('/emissions/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: emission.nom, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.r } })),
+  },
+];
+---
+<Base
+  title={`Jeu ${emission.nom} : coût, gains et remboursement`}
+  description={`Jeu SMS de ${emission.nom} (${emission.chaine}) : coût réel de participation, lots en jeu, historique de ${stats.sessions} session(s) et lettre de remboursement prête à envoyer.`}
+  jsonLd={jsonLd}
+>
+  <p class="fil"><a href="/emissions/">Émissions</a> › {emission.nom}</p>
+  <h1>Jeu {emission.nom}</h1>
+  <div class="entete-fiche">
+    <Badges jeu={courant} verification />
+    <span class="meta">{emission.chaine} · organisé par {ref.organisateur ?? 'non précisé'}</span>
+  </div>
+
+  <div class="grille" style="margin-top:1.4rem">
+    <div class="carte"><div class="meta">Coût d'une participation</div><div class="gros-chiffre">{euros(cout, true)}</div><div class="meta">+ prix opérateur{smsMultiples && ', plusieurs SMS par participation'}</div></div>
+    <div class="carte"><div class="meta">Lots annoncés (toutes sessions)</div><div class="gros-chiffre">{stats.totalDistribue ? euros(stats.totalDistribue) : 'Non chiffrés'}</div><div class="meta">{stats.gagnants ? `${stats.gagnants} gagnant(s) annoncé(s)` : 'montants annoncés à l\'antenne'}</div></div>
+    <div class="carte"><div class="meta">Remboursement</div><div class="gros-chiffre">{rb.possible ? 'Oui' : rb.possible === false ? 'Non' : '?'}</div><div class="meta">{rb.delai_jours ? `demande sous ${rb.delai_jours} jours` : 'voir le règlement'}</div></div>
+  </div>
+
+  <h2 id="session-courante">{statut(courant) === 'en-cours' ? 'Session en cours' : statut(courant) === 'a-venir' ? 'Prochaine session' : 'Dernière session connue'}</h2>
+  <div class="carte">
+    <h3 style="margin-top:0">{courant.titre}</h3>
+    <dl class="fiche">
+      <dt>Dates</dt><dd>{!courant.date_debut ? 'non précisées par le règlement (annoncées à l\'antenne)' : courant.date_fin ? `du ${dateFr(courant.date_debut)} au ${dateFr(courant.date_fin)}` : `à partir du ${dateFr(courant.date_debut)} (date de fin non précisée par le règlement)`}</dd>
+      <dt>Lots</dt>
+      <dd>
+        <ul class="lots">
+          {courant.lots.map((l) => <li>{l.quantite && l.quantite > 1 ? `${l.quantite} × ` : ''}{l.description}{l.valeur_eur != null && <> – <strong>{euros(l.valeur_eur)}</strong></>}</li>)}
+        </ul>
+      </dd>
+      <dt>Gagnants</dt><dd>{courant.nombre_gagnants ?? 'non communiqué'}</dd>
+      {courant.alertes.length > 0 && (<><dt>À savoir</dt><dd><ul class="lots">{courant.alertes.map((a) => <li>{a}</li>)}</ul></dd></>)}
+    </dl>
+  </div>
+
+  <h2>Comment participer</h2>
+  <div class="tableau">
+    <table>
+      <thead><tr><th>Moyen</th><th>Numéro</th><th class="nombre">Coût</th><th>Détail</th></tr></thead>
+      <tbody>
+        {ref.modes_participation.map((m) => (
+          <tr><td>{LIBELLE_MODE[m.type]}</td><td>{m.numero ?? '—'}</td><td class="nombre">{euros(m.cout_eur, true)}</td><td>{m.detail ?? ''}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <strong>Participation gratuite :</strong> {ref.participation_gratuite ?? "le règlement n'en prévoit pas, mais vous pouvez demander le remboursement de vos frais (voir ci-dessous)."}
+  </p>
+
+  <div class="encart">
+    Le nombre de participants n'est jamais publié : vos chances réelles sont inconnues.{' '}
+    <a href={`/calculateur/?emission=${emission.slug}`}>Estimer mes chances pour ce jeu</a>
+  </div>
+
+  {(statut(courant) !== 'termine' || (courant.date_fin && ref.remboursement.delai_jours && (Date.now() - new Date(courant.date_fin + 'T12:00:00Z').getTime()) / 864e5 <= ref.remboursement.delai_jours)) && (
+    <JaiJoue slug={emission.slug} nom={emission.nom} modes={ref.modes_participation} delaiJours={ref.remboursement.delai_jours} />
+  )}
+
+  <Pub emplacement="haut" />
+
+  <h2 id="remboursement">Se faire rembourser</h2>
+  <dl class="fiche carte">
+    <dt>Délai</dt><dd>{rb.delai ?? 'non précisé'}</dd>
+    <dt>Adresse</dt><dd>{rb.adresse ?? 'non précisée'}</dd>
+    <dt>Conditions</dt><dd>{rb.modalites ?? 'non précisées'}</dd>
+  </dl>
+  <h3>Votre lettre, prête à imprimer</h3>
+  <Lettre emissions={[resumeEmission(emission)]} fixe={emission.slug} />
+
+  {emission.jeux.length > 1 && (
+    <>
+      <h2>Historique des sessions</h2>
+      <p class="meta">
+        {stats.sessions} sessions · lot médian {euros(stats.lotMedian)} · plus gros lot {euros(stats.plusGrosLot)}
+      </p>
+      <div class="tableau">
+        <table>
+          <thead><tr><th>Période</th><th>Session</th><th class="nombre">Lots annoncés</th><th class="nombre">Gagnants</th></tr></thead>
+          <tbody>
+            {emission.jeux.map((j) => (
+              <tr id={`session-${j.date_debut}`}>
+                <td>{j.date_debut ? dateFr(j.date_debut, true) : 'Dates non précisées'}<br /><span class="meta">→ {j.date_fin ? dateFr(j.date_fin, true) : "fin non précisée"}</span></td>
+                <td>{j.titre}<br /><Badges jeu={j} /></td>
+                <td class="nombre">{euros(valeurLots(j))}{lotsVariables(j) && <span class="meta" title="Certains lots ont une valeur variable"> +</span>}</td>
+                <td class="nombre">{j.nombre_gagnants ?? '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="meta">« + » : la session comprend aussi un lot à valeur variable (non compté).</p>
+    </>
+  )}
+
+  <h2>Questions fréquentes</h2>
+  {faq.map((f) => <details class="faq"><summary>{f.q}</summary><p>{f.r}</p></details>)}
+
+  <Pub emplacement="bas" />
+
+  <p class="meta" style="margin-top:2rem">
+    Source : <a href={ref.source_url} rel="nofollow noopener" target="_blank">règlement officiel (PDF)</a> ·
+    {ref.verification === 'humaine' ? 'données relues' : 'données extraites automatiquement, sans relecture'} ·
+    mise à jour le {dateFr(ref.extrait_le.slice(0, 10))}. Seul le règlement fait foi.{' '}
+    <a href={`mailto:${SITE.email}?subject=${sujetErreur}&body=${corpsErreur}`}>Signaler une erreur</a>
+  </p>
+</Base>

@@ -1,0 +1,97 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Pub from '../../components/Pub.astro';
+import { SITE } from '../../config';
+
+export async function getStaticPaths() {
+  return (await getCollection('guides')).map((g) => ({ params: { slug: g.id }, props: { guide: g } }));
+}
+
+const { guide } = Astro.props as { guide: CollectionEntry<'guides'> };
+const { Content } = await render(guide);
+const d = guide.data;
+const dateFr = (x: Date) => x.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const url = new URL(Astro.url.pathname, Astro.site).href;
+
+const autres = (await getCollection('guides'))
+  .filter((g) => g.id !== guide.id)
+  .sort((a, b) => (a.data.categorie === d.categorie ? -1 : 0) - (b.data.categorie === d.categorie ? -1 : 0) || a.data.ordre - b.data.ordre)
+  .slice(0, 3);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: d.titre,
+    description: d.description,
+    datePublished: d.publie.toISOString().slice(0, 10),
+    dateModified: (d.maj ?? d.publie).toISOString().slice(0, 10),
+    inLanguage: 'fr-FR',
+    mainEntityOfPage: url,
+    image: new URL('/og-image.png', Astro.site).href,
+    author: { '@type': 'Organization', name: SITE.nom },
+    publisher: { '@type': 'Organization', name: SITE.nom },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Guides', item: new URL('/guides/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: d.titre, item: url },
+    ],
+  },
+];
+---
+<Base title={d.titre} description={d.description} jsonLd={jsonLd} type="article">
+  <article class="article">
+    <p class="fil"><a href="/guides/">Guides</a> › {d.categorie}</p>
+    <h1>{d.titre}</h1>
+    <p class="meta">
+      Publié le {dateFr(d.publie)}{d.maj && <> · mis à jour le {dateFr(d.maj)}</>}
+    </p>
+
+    <div class="en-bref">
+      <p class="en-bref-titre">En bref</p>
+      <p>{d.resume}</p>
+    </div>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {d.liens.length > 0 && (
+      <div class="boutons">
+        {d.liens.map((l, i) => <a class={i === 0 ? 'bouton' : 'bouton bouton-ghost'} href={l.url}>{l.titre}</a>)}
+      </div>
+    )}
+
+    <Pub emplacement="bas" />
+
+    {d.sources.length > 0 && (
+      <section class="sources">
+        <h2>Sources</h2>
+        <ul>
+          {d.sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.titre}</a></li>)}
+        </ul>
+        <p class="meta">
+          Cet article informe, il ne remplace pas le règlement du jeu ni un conseil juridique. Une erreur ?{' '}
+          <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('Erreur : ' + d.titre)}`}>Signalez-la</a>.
+        </p>
+      </section>
+    )}
+  </article>
+
+  <h2>À lire aussi</h2>
+  <ul class="grille">
+    {autres.map((g) => (
+      <li>
+        <a class="carte carte-lien" href={`/guides/${g.id}/`}>
+          <span class="badge badge-termine">{g.data.categorie}</span>
+          <h3>{g.data.titre}</h3>
+          <p class="meta" style="margin:0">{g.data.description}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>

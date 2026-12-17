@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+
+// Hébergeur (GitHub Pages). Coordonnées vérifiées en décembre 2026.
+const HEBERGEUR = {
+  nom: 'GitHub, Inc. (service GitHub Pages)',
+  adresse: '88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis',
+  telephone: '+1 877 448 4820',
+  site: 'https://pages.github.com',
+};
+const MAJ = '16 décembre 2026';
+---
+<Base title="Mentions légales" description="Mentions légales du site ChancesTV : éditeur, directeur de la publication, hébergeur.">
+  <article class="article">
+    <h1>Mentions légales</h1>
+    <p class="meta">Dernière mise à jour : {MAJ}</p>
+
+    <div class="prose">
+      <p>
+        Conformément à l'article 1-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique
+        (LCEN), voici les informations relatives à l'éditeur et à l'hébergeur du site {SITE.nom}.
+      </p>
+
+      <h2>Éditeur du site</h2>
+      <p>
+        {SITE.editeur.nom}<br />
+        {SITE.editeur.statut}<br />
+        {SITE.editeur.adresse}<br />
+        E-mail : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+
+      <h2>Directeur de la publication</h2>
+      <p>{SITE.editeur.nom}</p>
+
+      <h2>Hébergeur</h2>
+      <p>
+        {HEBERGEUR.nom}<br />
+        {HEBERGEUR.adresse}<br />
+        Téléphone : {HEBERGEUR.telephone}<br />
+        Site : <a href={HEBERGEUR.site} rel="noopener">{HEBERGEUR.site.replace('https://', '')}</a>
+      </p>
+
+      <h2>Indépendance</h2>
+      <p>
+        {SITE.nom} est un site indépendant. Il n'est ni édité, ni approuvé, ni sponsorisé par TF1, France Télévisions,
+        le groupe M6, ni par aucune chaîne de télévision ou société organisatrice des jeux mentionnés. Les noms
+        d'émissions, de chaînes et de sociétés sont cités uniquement pour identifier les jeux décrits ; ils appartiennent
+        à leurs propriétaires respectifs.
+      </p>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>
+        Les textes, outils, logo et éléments graphiques du site sont la propriété de l'éditeur, sauf mention contraire.
+        Toute reproduction substantielle sans autorisation est interdite. Les informations factuelles tirées des
+        règlements de jeux (dates, montants, adresses) sont reprises à titre d'information, avec un lien vers le document
+        officiel.
+      </p>
+      <p>
+        Polices de caractères : Manrope, Archivo et Inter, distribuées sous licence SIL Open Font License 1.1.
+      </p>
+
+      <h2>Exactitude des informations</h2>
+      <p>
+        Les informations proviennent des règlements officiels, cités en source sur chaque fiche. Malgré le soin apporté,
+        des erreurs ou des décalages avec la version en vigueur peuvent exister : <strong>seul le règlement officiel de
+        chaque jeu fait foi</strong>. Voir aussi les <a href="/conditions-utilisation/">conditions d'utilisation</a>.
+      </p>
+
+      <h2>Signaler une erreur ou un contenu</h2>
+      <p>
+        Pour signaler une erreur, demander une correction ou nous contacter :{' '}
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+
+      <h2>Données personnelles</h2>
+      <p>
+        Voir la page <a href="/confidentialite/">Confidentialité et cookies</a>.
+      </p>
+    </div>
+  </article>
+</Base>

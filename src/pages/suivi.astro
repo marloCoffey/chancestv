@@ -1,0 +1,229 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEmissions, resumeEmission } from '../lib/jeux';
+
+const emissions = (await getEmissions()).map(resumeEmission);
+---
+<Base title="Suivre mes participations et dépenses" description="Notez vos participations aux jeux TV par SMS, vos gains et vos remboursements. Sans compte : tout reste dans votre navigateur.">
+  <h1>Mon suivi</h1>
+  <p class="lead">Combien avez-vous vraiment dépensé ? Notez vos participations : le bilan et les dates limites de remboursement se calculent tout seuls.</p>
+  <p class="meta">Aucun compte : vos données restent dans ce navigateur, sur cet appareil. Pensez à exporter une sauvegarde de temps en temps.</p>
+
+  <section class="grille" id="bilan" aria-live="polite"></section>
+
+  <h2>Ajouter une participation</h2>
+  <form class="formulaire carte" id="ajout" data-emissions={JSON.stringify(emissions)}>
+    <label>Émission
+      <select name="slug" required>
+        {emissions.map((e) => <option value={e.slug}>{e.nom}</option>)}
+        <option value="autre">Autre émission</option>
+      </select>
+    </label>
+    <label>Date <input type="date" name="date" required /></label>
+    <label>Nombre de SMS / appels <input type="number" name="nb" min="1" value="1" required inputmode="numeric" /></label>
+    <label>Coût unitaire (€) <input type="number" name="cout" min="0" step="0.01" value="0.99" required inputmode="decimal" /></label>
+    <label>Gain obtenu (€) <input type="number" name="gain" min="0" step="0.01" value="0" inputmode="decimal" /></label>
+    <label><span class="sr-only">Valider</span><button class="bouton" type="submit">Ajouter</button></label>
+  </form>
+
+  <h2>Mes participations</h2>
+  <div id="vide" class="meta">Aucune participation enregistrée pour l'instant.</div>
+  <div class="tableau" id="zone-table" hidden>
+    <table>
+      <thead><tr><th>Date</th><th>Émission</th><th class="nombre">Dépense</th><th class="nombre">Gain</th><th>Remboursement</th><th></th></tr></thead>
+      <tbody id="lignes"></tbody>
+    </table>
+  </div>
+
+  <div class="boutons">
+    <button type="button" class="bouton bouton-ghost bouton-petit" id="csv">Exporter en CSV (tableur)</button>
+    <button type="button" class="bouton bouton-ghost bouton-petit" id="sauver">Sauvegarder (fichier)</button>
+    <label class="bouton bouton-ghost bouton-petit">Restaurer une sauvegarde<input type="file" id="restaurer" accept="application/json" hidden /></label>
+    <button type="button" class="bouton bouton-ghost bouton-petit" id="vider" style="color:var(--rouge)">Tout effacer</button>
+  </div>
+
+  <div class="encart encart-info">
+    Une participation « à demander » approche de sa date limite ? <a href="/remboursement/">Générez votre lettre de remboursement</a>.
+  </div>
+
+  <script>
+    type Statut = 'a-demander' | 'envoye' | 'rembourse' | 'non';
+    interface Ligne { id: string; slug: string; nom: string; date: string; nb: number; cout: number; gain: number; statut: Statut }
+    interface Em { slug: string; nom: string; cout: number | null; delaiJours: number | null }
+
+    const CLE = 'jtd-suivi-v1';
+    const form = document.getElementById('ajout') as HTMLFormElement;
+    const emissions: Em[] = JSON.parse(form.dataset.emissions || '[]');
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const eur = (n: number) => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+    const dateFr = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+    const LIBELLES: Record<Statut, string> = { 'a-demander': 'À demander', envoye: 'Demande envoyée', rembourse: 'Remboursé', non: 'Je ne demande pas' };
+
+    let lignes: Ligne[] = [];
+    const charger = () => {
+      try {
+        const brut = JSON.parse(localStorage.getItem(CLE) || '[]');
+        lignes = Array.isArray(brut) ? brut.filter((l) => l && typeof l.date === 'string' && Number.isFinite(l.nb) && Number.isFinite(l.cout)) : [];
+      } catch {
+        lignes = [];
+      }
+    };
+    const enregistrer = () => {
+      try {
+        localStorage.setItem(CLE, JSON.stringify(lignes));
+      } catch {
+        alert("Enregistrement impossible dans ce navigateur (navigation privée ?). Exportez vos données pour ne pas les perdre.");
+      }
+    };
+
+    const delaiDe = (slug: string) => emissions.find((e) => e.slug === slug)?.delaiJours ?? null;
+    const limite = (l: Ligne) => {
+      const j = delaiDe(l.slug);
+      return j ? new Date(Date.parse(l.date + 'T12:00:00') + j * 86_400_000) : null;
+    };
+
+    function cellule(tr: HTMLTableRowElement, texte: string, classe = '') {
+      const td = tr.insertCell();
+      td.textContent = texte;
+      if (classe) td.className = classe;
+      return td;
+    }
+
+    function afficher() {
+      lignes.sort((a, b) => b.date.localeCompare(a.date));
+      const depense = lignes.reduce((s, l) => s + l.nb * l.cout, 0);
+      const gains = lignes.reduce((s, l) => s + (l.gain || 0), 0);
+      const rembourse = lignes.filter((l) => l.statut === 'rembourse').reduce((s, l) => s + l.nb * l.cout, 0);
+      const aDemander = lignes.filter((l) => l.statut === 'a-demander' && (limite(l)?.getTime() ?? Infinity) > Date.now());
+      const solde = gains + rembourse - depense;
+
+      const bilan = $('bilan');
+      bilan.replaceChildren();
+      const bloc = (titre: string, valeur: string, note: string, classe = '') => {
+        const d = document.createElement('div');
+        d.className = 'carte';
+        d.innerHTML = '<div class="meta"></div><div class="gros-chiffre"></div><div class="meta"></div>';
+        (d.children[0] as HTMLElement).textContent = titre;
+        (d.children[1] as HTMLElement).textContent = valeur;
+        if (classe) d.children[1].classList.add(classe);
+        (d.children[2] as HTMLElement).textContent = note;
+        bilan.append(d);
+      };
+      bloc('Dépensé', eur(depense), `${lignes.reduce((s, l) => s + l.nb, 0)} participation(s), hors prix opérateur`);
+      bloc('Gagné', eur(gains), `${lignes.filter((l) => l.gain > 0).length} gain(s)`);
+      bloc('Remboursé', eur(rembourse), `${eur(aDemander.reduce((s, l) => s + l.nb * l.cout, 0))} encore récupérable`);
+      bloc('Bilan', (solde > 0 ? '+' : '') + eur(solde), 'gains + remboursements − dépenses', solde < 0 ? 'solde-negatif' : 'solde-positif');
+
+      const tbody = $('lignes');
+      tbody.replaceChildren();
+      $('vide').hidden = lignes.length > 0;
+      $('zone-table').hidden = lignes.length === 0;
+
+      for (const l of lignes) {
+        const tr = tbody.insertRow();
+        cellule(tr, dateFr(l.date));
+        cellule(tr, `${l.nom}`).append(Object.assign(document.createElement('div'), { className: 'meta', textContent: `${l.nb} × ${eur(l.cout)}` }));
+        cellule(tr, eur(l.nb * l.cout), 'nombre');
+        cellule(tr, l.gain ? eur(l.gain) : '—', 'nombre');
+
+        const td = tr.insertCell();
+        const sel = document.createElement('select');
+        sel.setAttribute('aria-label', 'Statut du remboursement');
+        for (const [v, t] of Object.entries(LIBELLES)) sel.add(new Option(t, v, false, v === l.statut));
+        sel.addEventListener('change', () => {
+          l.statut = sel.value as Statut;
+          enregistrer();
+          afficher();
+        });
+        td.append(sel);
+        const lim = limite(l);
+        if (lim && l.statut === 'a-demander') {
+          const jours = Math.ceil((lim.getTime() - Date.now()) / 86_400_000);
+          const info = document.createElement('div');
+          info.className = jours <= 10 ? 'urgent' : 'meta';
+          info.textContent = jours < 0 ? 'Délai dépassé' : `Avant le ${lim.toLocaleDateString('fr-FR')} (${jours} j)`;
+          td.append(info);
+        }
+
+        const suppr = document.createElement('button');
+        suppr.type = 'button';
+        suppr.className = 'bouton bouton-ghost bouton-petit';
+        suppr.textContent = 'Supprimer';
+        suppr.addEventListener('click', () => {
+          lignes = lignes.filter((x) => x.id !== l.id);
+          enregistrer();
+          afficher();
+        });
+        tr.insertCell().append(suppr);
+      }
+    }
+
+    // Pré-remplissage du coût selon l'émission
+    const champ = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const majCout = () => {
+      const e = emissions.find((x) => x.slug === champ('slug').value);
+      if (e?.cout != null) champ('cout').value = String(e.cout);
+    };
+    champ('slug').addEventListener('change', majCout);
+    champ('date').value = new Date().toISOString().slice(0, 10);
+    majCout();
+
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const slug = champ('slug').value;
+      lignes.push({
+        id: crypto.randomUUID?.() ?? String(Date.now()),
+        slug,
+        nom: emissions.find((e) => e.slug === slug)?.nom ?? 'Autre émission',
+        date: champ('date').value,
+        nb: Math.max(1, Number(champ('nb').value) || 1),
+        cout: Math.max(0, Number(champ('cout').value) || 0),
+        gain: Math.max(0, Number(champ('gain').value) || 0),
+        statut: delaiDe(slug) ? 'a-demander' : 'non',
+      });
+      enregistrer();
+      afficher();
+      champ('nb').value = '1';
+      champ('gain').value = '0';
+    });
+
+    const telecharger = (nom: string, contenu: string, type: string) => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([contenu], { type }));
+      a.download = nom;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    $('csv').addEventListener('click', () => {
+      const q = (s: string | number) => `"${String(s).replace(/"/g, '""')}"`;
+      const rows = [['Date', 'Émission', 'Nombre', 'Coût unitaire', 'Dépense', 'Gain', 'Remboursement'].map(q).join(';')];
+      for (const l of lignes) rows.push([l.date, l.nom, l.nb, String(l.cout).replace('.', ','), String(+(l.nb * l.cout).toFixed(2)).replace('.', ','), String(l.gain).replace('.', ','), LIBELLES[l.statut]].map(q).join(';'));
+      telecharger('mes-participations-jeux-tv.csv', '﻿' + rows.join('\r\n'), 'text/csv;charset=utf-8');
+    });
+    $('sauver').addEventListener('click', () => telecharger(`sauvegarde-jeux-tv-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(lignes, null, 2), 'application/json'));
+    $('restaurer').addEventListener('change', async (ev) => {
+      const f = (ev.target as HTMLInputElement).files?.[0];
+      if (!f) return;
+      try {
+        const data = JSON.parse(await f.text());
+        if (!Array.isArray(data)) throw new Error();
+        if (!confirm(`Remplacer vos ${lignes.length} participation(s) par les ${data.length} de la sauvegarde ?`)) return;
+        localStorage.setItem(CLE, JSON.stringify(data));
+        charger();
+        afficher();
+      } catch {
+        alert("Ce fichier n'est pas une sauvegarde valide.");
+      }
+    });
+    $('vider').addEventListener('click', () => {
+      if (lignes.length && confirm('Effacer toutes vos participations ? Cette action est définitive.')) {
+        lignes = [];
+        enregistrer();
+        afficher();
+      }
+    });
+
+    charger();
+    afficher();
+  </script>
+</Base>

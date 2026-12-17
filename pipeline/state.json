@@ -1,0 +1,29 @@
+{
+  "documents": {
+    "https://static.francetelevisions.fr/inline-images/12%20-%20REGLEMENT%20%20%20tlmvpsp-du%2018%20octobre%20%20au%2028%20novembre%202026.pdf": {
+      "hash": "d247e68b100e993e366631542644ced56c2615d460e54fcb6abba74041dabc98",
+      "extrait_le": "2026-12-13T13:00:00.000Z",
+      "sessions": 17
+    },
+    "https://photos.tf1.fr/0/0/12cdm_reglt-181-maj-au-27022026-a9d63f-6c1300-0@1x.pdf": {
+      "hash": "4e81a332ddc50252a8f20f24781f6627ed78db315c10f5ad51e2cf0004f73e26",
+      "extrait_le": "2026-12-13T19:40:00.000Z",
+      "sessions": 17
+    },
+    "https://www.tf1.fr/tf1/gagnants-reglements-remboursement-des-jeux-tv/news#reglement-star-academy-n3": {
+      "hash": "674fe56e667473229c6e65d8e8acc02df3523ad060f2d5b81ddd5df62d6ded52",
+      "extrait_le": "2026-12-13T20:15:00.000Z",
+      "sessions": 6
+    },
+    "https://www.tf1.fr/tf1/gagnants-reglements-remboursement-des-jeux-tv/news#reglement-bonjour-n13": {
+      "hash": "36cc782f04c00c2e901482a7ee5a9c730f5b5dcffe4bdb95ca21df72e40379e7",
+      "extrait_le": "2026-12-13T20:15:00.000Z",
+      "sessions": 6
+    },
+    "https://www.tf1.fr/tf1/gagnants-reglements-remboursement-des-jeux-tv/news#reglement-foot-n14": {
+      "hash": "5ead451eb05e57cd5955d10d2ab3ab3d5f34ecf9c58898212798458b161a9a72",
+      "extrait_le": "2026-12-13T20:15:00.000Z",
+      "sessions": 3
+    }
+  }
+}

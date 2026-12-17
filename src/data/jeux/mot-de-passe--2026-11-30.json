@@ -1,0 +1,60 @@
+{
+  "emission": "Mot de passe",
+  "emission_slug": "mot-de-passe",
+  "chaine": "France 3",
+  "organisateur": "France Télévisions Distribution",
+  "titre": "Session du 30 novembre 2026 au 1er janvier 2027",
+  "date_debut": "2026-11-30",
+  "date_fin": "2027-01-01",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3243",
+      "cout_eur": 0.99,
+      "detail": "0,99 € TTC par appel + prix de l'appel"
+    },
+    {
+      "type": "sms",
+      "numero": "7 30 03",
+      "cout_eur": 0.99,
+      "detail": "0,99 € TTC par envoi + prix d'un SMS. Une participation nécessite l'envoi de plusieurs SMS successifs."
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "TV connectée à une Box Orange (IPTV) : 0,99 € TTC par transaction"
+    }
+  ],
+  "lots": [
+    {
+      "description": "Téléviseur 4K QLED 65 pouces, valeur 560 € TTC, contrepartie financière possible de 500 € (tirages des 30/11, 01/12, 02/12, 03/12, 04/12/26 et 01/01/27)",
+      "valeur_eur": 560,
+      "quantite": 6
+    },
+    {
+      "description": "2 027 €/mois pendant 1 an, soit 24 324 €, versés en une seule fois",
+      "valeur_eur": 24324,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 7,
+  "participation_gratuite": null,
+  "remboursement": {
+    "possible": true,
+    "delai": "Demande à envoyer au plus tard 70 jours après la date de participation (cachet de la poste faisant foi). Remboursement par virement sous 3 à 6 mois après réception des justificatifs.",
+    "delai_jours": 70,
+    "adresse": "France Télévisions – Service Téléspectateurs, Jeux antenne « Mot de passe », TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalites": "Sont remboursés les frais de participation et l'affranchissement au tarif lent. Joindre : un RIB ; la facture détaillée de l'opérateur faisant apparaître le numéro, la date et l'heure de l'appel ou du SMS ; pour une ligne prépayée, la copie recto/verso de la carte ou de la recharge. Un seul remboursement par participant et par foyer (même nom, même adresse), une seule personne par courrier. Les demandes incomplètes, hors délai ou manifestement abusives sont rejetées."
+  },
+  "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A9glement%20MOT%20DE%20PASSE%20-%20dotation%20du%20%2030%20novembre%202026%20au%2001%20janvier%202027%20SAS%20ID%20FACTO.pdf",
+  "source_hash": "manuel-hash-non-calcule",
+  "extrait_le": "2026-12-13T19:50:00.000Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Mécanisme « rebond » : en fin de participation, il peut être proposé de rejouer pour multiplier ses chances (coefficient annoncé dans les messages de fin de jeu), ce qui multiplie aussi le coût.",
+    "Gros lot (24 324 €) : le gagnant doit envoyer ses justificatifs et son RIB sous 10 jours ouvrés, sinon le gain est perdu. Versement en une fois sous 3 mois.",
+    "Lots livrés uniquement en France métropolitaine."
+  ]
+}

@@ -1,0 +1,136 @@
+---
+import '../styles/global.css';
+import { SITE, PUB } from '../config';
+import { AUDIENCE } from '../audience';
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: object;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+}
+const { title, description, jsonLd, noindex = false, type = 'website' } = Astro.props;
+const image = new URL('/og-image.png', Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const chemin = Astro.url.pathname;
+const liens = [
+  ['/jeux-en-cours/', 'Jeux en cours'],
+  ['/emissions/', 'Émissions'],
+  ['/calculateur/', 'Calculateur'],
+  ['/suivi/', 'Mon suivi'],
+  ['/remboursement/', 'Remboursement'],
+  ['/guides/', 'Guides'],
+  ['/statistiques/', 'Statistiques'],
+];
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === SITE.nom ? title : `${title} | ${SITE.nom}`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ChancesTV – les jeux TV par SMS décryptés" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={image} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={SITE.nom} />
+    <meta name="theme-color" content="#111218" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {AUDIENCE.goatcounter && (
+      <script is:inline async data-goatcounter={`https://${AUDIENCE.goatcounter}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>
+    )}
+    {PUB.client && (
+      <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${PUB.client}`} crossorigin="anonymous" />
+    )}
+  </head>
+  <body>
+    <a class="sr-only" href="#contenu">Aller au contenu</a>
+    <header class="entete">
+      <div class="conteneur">
+        <a href="/" class="logo" aria-label="ChancesTV, accueil">chances<span>tv</span></a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu" hidden>
+          <span class="burger-barres" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="burger-texte">Menu</span>
+        </button>
+        <nav class="nav" id="menu-principal" aria-label="Navigation principale">
+          {liens.map(([href, label]) => (
+            <a href={href} aria-current={chemin.startsWith(href) ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <script>
+      // Menu mobile/tablette. Sans JavaScript, le bouton reste caché et les liens restent visibles.
+      const entete = document.querySelector('.entete');
+      const bouton = document.querySelector<HTMLButtonElement>('.burger');
+      const menu = document.getElementById('menu-principal');
+      if (entete && bouton && menu) {
+        bouton.hidden = false;
+        entete.classList.add('avec-burger');
+        const ouvrir = (oui: boolean) => {
+          bouton.setAttribute('aria-expanded', String(oui));
+          bouton.setAttribute('aria-label', oui ? 'Fermer le menu' : 'Ouvrir le menu');
+          entete.classList.toggle('menu-ouvert', oui);
+          document.documentElement.classList.toggle('sans-defilement', oui);
+        };
+        bouton.addEventListener('click', () => ouvrir(bouton.getAttribute('aria-expanded') !== 'true'));
+        menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) ouvrir(false); });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && entete.classList.contains('menu-ouvert')) { ouvrir(false); bouton.focus(); }
+        });
+        // Repasse en mode bureau : on referme
+        matchMedia('(min-width: 961px)').addEventListener('change', (m) => { if (m.matches) ouvrir(false); });
+      }
+    </script>
+    <main id="contenu" class="conteneur">
+      <slot />
+    </main>
+    <footer class="pied">
+      <div class="conteneur">
+        <div>
+          <a href="/" class="logo logo-pied" aria-label="ChancesTV, accueil">chances<span>tv</span></a>
+          <p>
+            <strong>Site indépendant.</strong> Il n'est affilié à aucune chaîne de télévision ni à aucun organisateur
+            de jeux (TF1, M6, France Télévisions…). Les informations proviennent des règlements officiels cités en
+            source : seul le règlement fait foi.
+          </p>
+        </div>
+        <div>
+          <h2>Comprendre</h2>
+          <ul>
+            <li><a href="/a-propos/">Notre méthode</a></li>
+            <li><a href="/remboursement/">Se faire rembourser</a></li>
+            <li><a href="/calculateur/">Estimer ses chances</a></li>
+            <li><a href="/guides/">Tous les guides</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Informations</h2>
+          <ul>
+            <li><a href="/mentions-legales/">Mentions légales</a></li>
+            <li><a href="/confidentialite/">Confidentialité et cookies</a></li>
+            <li><a href="/conditions-utilisation/">Conditions d'utilisation</a></li>
+            <li><a href={`mailto:${SITE.email}`}>Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

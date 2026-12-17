@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.ordre - b.data.ordre);
+const categories = ['Remboursement', 'Comprendre', 'Probabilités', 'Émissions'] as const;
+---
+<Base title="Guides : tout comprendre aux jeux TV par SMS" description="Remboursement, probabilités, règles, coût réel : des guides clairs et sourcés pour comprendre les jeux télévisés par SMS avant de jouer.">
+  <h1>Les guides</h1>
+  <p class="lead">Des réponses claires et sourcées aux questions que l'on se pose avant (et après) avoir envoyé un SMS.</p>
+
+  {categories.map((c) => {
+    const liste = guides.filter((g) => g.data.categorie === c);
+    return liste.length > 0 && (
+      <section>
+        <h2>{c}</h2>
+        <ul class="grille">
+          {liste.map((g) => (
+            <li>
+              <a class="carte carte-lien" href={`/guides/${g.id}/`}>
+                <h3>{g.data.titre}</h3>
+                <p class="meta" style="margin:0">{g.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  })}
+</Base>

@@ -1,0 +1,50 @@
+{
+  "emission": "La Roue de la fortune",
+  "emission_slug": "la-roue-de-la-fortune",
+  "chaine": "M6",
+  "organisateur": "M6 Distribution Digital",
+  "titre": "Jeu du 29 mars 2026 au 1er janvier 2027",
+  "date_debut": "2026-03-29",
+  "date_fin": "2027-01-01",
+  "modes_participation": [
+    {
+      "type": "sms",
+      "numero": "74 600",
+      "cout_eur": 2.97,
+      "detail": "3 SMS par participation (mot-clé, réponse, coordonnées) : 3 × 0,99 € TTC + prix des SMS"
+    },
+    {
+      "type": "internet",
+      "numero": null,
+      "cout_eur": 3.0,
+      "detail": "Site jeux-sms.m6.fr : 3 € TTC prélevés sur la facture mobile par participation"
+    }
+  ],
+  "lots": [
+    {
+      "description": "120 000 €, versés en 12 chèques de 10 000 € ou en un chèque unique au choix de l'organisateur (tirage à la fin du jeu)",
+      "valeur_eur": 120000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "possible": true,
+    "delai": "Demande à envoyer au plus tard 3 mois après la date de participation (cachet de la poste faisant foi). Une demande récapitulative par mois est souhaitée. Remboursement par virement sous 3 à 6 mois après acceptation de la demande.",
+    "delai_jours": 90,
+    "adresse": "Service Client – Remboursement M6 / Jeu-Concours « LA ROUE DE LA FORTUNE », Libre Réponse 94119, 13629 AIX EN PROVENCE CEDEX 1",
+    "modalites": "Sont remboursés les frais de participation (dans la limite du nombre maximal de participations autorisées), le timbre au tarif économique, les photocopies de la facture (0,30 € par page utile) et, le cas échéant, le coût de la facture détaillée si l'opérateur la fait payer. Joindre : un courrier indiquant le nom du jeu, le numéro 74 600, les dates de participation et le montant demandé ; la première page de la facture (nom, adresse, numéro de ligne) et uniquement les pages où figurent les SMS au 74 600 ; une copie de la pièce d'identité du titulaire de la ligne ; son RIB. Pour une carte prépayée : copie de la carte et relevé de consommation. Un seul numéro de téléphone par participant."
+  },
+  "source_url": "https://media.m6.fr/online/binary/2026/0527/7900639572-reglement-roue-de-la-fortune-a-compter-du-270526.pdf",
+  "source_hash": "afb4fee09c4bbc6dbe5c491a7bbade54129a484566d42cdd962a0889db0d4007",
+  "extrait_le": "2026-12-13T20:55:00.000Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Un seul gagnant tiré au sort à la fin du jeu, parmi toutes les participations de toute la période.",
+    "Limite : 10 participations maximum par support et par émission. Au-delà, les participations ne comptent plus pour le tirage et ne sont pas remboursées.",
+    "Mécanisme « coefficient multiplicateur » : après une participation, il peut être proposé de rejouer (nouveaux SMS ou 3 € sur le site) pour multiplier ses chances. Cela multiplie aussi le coût.",
+    "Émissions diffusées sur M6, W9 ou 6Ter. Pas de participation en replay."
+  ]
+}

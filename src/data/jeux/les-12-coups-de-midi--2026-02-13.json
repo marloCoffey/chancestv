@@ -1,0 +1,63 @@
+{
+  "emission": "Les 12 coups de midi",
+  "emission_slug": "les-12-coups-de-midi",
+  "chaine": "TF1",
+  "organisateur": "e-TF1",
+  "titre": "Session spéciale 100 000 €",
+  "date_debut": "2026-02-13",
+  "date_fin": "2026-03-11",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3680",
+      "cout_eur": 0.99,
+      "detail": "0,99 € TTC par appel + prix de l'appel (session antenne)"
+    },
+    {
+      "type": "sms",
+      "numero": "71313",
+      "cout_eur": 1.98,
+      "detail": "2 SMS par participation : 2 × 0,99 € TTC + prix des SMS"
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "Box TV Orange : 0,99 € TTC par participation"
+    },
+    {
+      "type": "appel",
+      "numero": "3280",
+      "cout_eur": null,
+      "detail": "Sessions complémentaires : 0,80 € TTC par minute + prix de l'appel"
+    }
+  ],
+  "lots": [
+    {
+      "description": "100 000 € (tirage du 11/03/26)",
+      "valeur_eur": 100000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "possible": true,
+    "delai": "Demande à envoyer par courrier au plus tard 90 jours après la date de la première participation (cachet de la poste faisant foi). Une seule demande couvre toutes les participations aux jeux d'e-TF1 jusqu'à 90 jours. Remboursement par virement dans un délai maximal de 6 mois.",
+    "delai_jours": 90,
+    "adresse": "Remboursement Jeux TF1, H2A TELEMARKETING, 21 Rue de Stalingrad, 94110 ARCUEIL",
+    "modalites": "Sont remboursés les frais de participation (sur la base du montant facturé), l'affranchissement au tarif Lettre verte et l'impression (0,05 € par page). Joindre : un RIB complet (IBAN et BIC) au nom du titulaire de la ligne ; la page de la facture avec les coordonnées complètes du titulaire et le numéro de ligne ; uniquement les pages du relevé détaillé où figurent les numéros composés pour jouer, avec date, heure et montant. Pour une carte prépayée, demander un relevé de consommation à l'opérateur. Selon le règlement, un accès via un forfait illimité (SMS ou internet illimités) ne donne lieu à aucun remboursement. Toute demande incomplète ou hors délai est rejetée."
+  },
+  "source_url": "https://photos.tf1.fr/0/0/12cdm_reglt-181-maj-au-27022026-a9d63f-6c1300-0@1x.pdf",
+  "source_hash": "4e81a332ddc50252a8f20f24781f6627ed78db315c10f5ad51e2cf0004f73e26",
+  "extrait_le": "2026-12-13T19:40:00.000Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Participation par SMS : 2 messages à 0,99 € chacun, soit 1,98 € par participation (hors prix des SMS).",
+    "Une seule participation effective par question est retenue pour le tirage, quel que soit le moyen utilisé : rejouer à la même question n'ajoute pas de chance.",
+    "Le jeu n'est pas ouvert au replay ni au direct décalé : seules les participations pendant la diffusion en direct comptent.",
+    "Session complémentaire ouverte avant la session antenne (participation possible notamment au 3280, facturé à la minute).",
+    "Adresse de remboursement : les règlements TF1 plus récents (novembre-décembre 2026) indiquent une nouvelle adresse, Remboursement Jeux TF1, H2A TRANSPERFECT CONNECT, 1 quai Gabriel Péri, 94340 JOINVILLE-LE-PONT. Vérifiez le règlement en vigueur avant d'envoyer votre demande."
+  ]
+}

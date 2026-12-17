@@ -1,0 +1,21 @@
+---
+import Badges from './Badges.astro';
+import { euros, dateFr, plusGrosLot, coutParticipation, type Jeu } from '../lib/jeux';
+
+interface Props {
+  jeu: Jeu;
+}
+const { jeu } = Astro.props;
+const gros = plusGrosLot(jeu);
+const cout = coutParticipation(jeu);
+---
+<a class="carte carte-lien" href={`/emissions/${jeu.emission_slug}/#session-${jeu.date_debut}`}>
+  <Badges jeu={jeu} />
+  <h3>{jeu.emission}</h3>
+  <div class="meta">{jeu.chaine} · {dateFr(jeu.date_debut, true)} → {jeu.date_fin ? dateFr(jeu.date_fin, true) : "fin non précisée"}</div>
+  <p style="margin:.6rem 0 0">
+    {gros != null && <><span class="gros-chiffre">{euros(gros)}</span><br /><span class="meta">plus gros lot</span></>}
+    {gros == null && <span class="meta">Lot à valeur variable</span>}
+  </p>
+  {cout != null && <div class="meta" style="margin-top:.4rem">Participation : {euros(cout, true)} + prix opérateur</div>}
+</a>

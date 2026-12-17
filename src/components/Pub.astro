@@ -1,0 +1,14 @@
+---
+import { PUB } from '../config';
+
+interface Props {
+  emplacement: keyof typeof PUB.emplacements;
+}
+const slot = PUB.emplacements[Astro.props.emplacement];
+---
+{PUB.client && slot && (
+  <div class="pub" aria-label="Publicité">
+    <ins class="adsbygoogle" style="display:block" data-ad-client={PUB.client} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+)}

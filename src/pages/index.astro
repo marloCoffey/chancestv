@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import CarteJeu from '../components/CarteJeu.astro';
+import Pub from '../components/Pub.astro';
+import { SITE } from '../config';
+import { getJeux, getEmissions, statut, statsEmission, euros } from '../lib/jeux';
+import { getCollection } from 'astro:content';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.ordre - b.data.ordre).slice(0, 3);
+
+const jeux = await getJeux();
+const emissions = await getEmissions();
+const actifs = jeux.filter((j) => ['en-cours', 'a-venir'].includes(statut(j))).reverse();
+const recents = jeux.filter((j) => statut(j) === 'termine').slice(0, 3);
+const total = emissions.reduce((s, e) => s + statsEmission(e).totalDistribue, 0);
+const gagnants = emissions.reduce((s, e) => s + statsEmission(e).gagnants, 0);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.nom,
+  url: Astro.site?.href,
+  inLanguage: 'fr-FR',
+};
+---
+<Base title={SITE.nom} description="Jeux TV par SMS décryptés : règlements, coût réel, chances de gagner, historique des lots et guide pour se faire rembourser. Site indépendant et gratuit." jsonLd={jsonLd}>
+  <section class="hero">
+    <h1>Les jeux TV par SMS, enfin expliqués</h1>
+    <p class="lead">
+      {SITE.slogan} Les règlements des jeux télévisés traduits en clair : combien ça coûte vraiment, ce qu'on peut
+      gagner, et comment se faire rembourser.
+    </p>
+    <div class="boutons">
+      <a class="bouton bouton-or" href="/jeux-en-cours/">Voir les jeux en cours</a>
+      <a class="bouton bouton-ghost" style="color:#fff" href="/remboursement/">Se faire rembourser</a>
+    </div>
+    <div class="chiffres">
+      <div><strong>{emissions.length}</strong><span>émission(s) suivie(s)</span></div>
+      <div><strong>{jeux.length}</strong><span>sessions de jeu archivées</span></div>
+      <div><strong>{euros(total)}</strong><span>de lots annoncés</span></div>
+      <div><strong>{gagnants}</strong><span>gagnants annoncés</span></div>
+    </div>
+  </section>
+
+  <h2>{actifs.length ? 'Jeux en cours et à venir' : 'Derniers jeux'}</h2>
+  {!actifs.length && <p class="meta">Aucun jeu en cours connu à ce jour. Voici les derniers jeux terminés.</p>}
+  <ul class="grille">
+    {(actifs.length ? actifs : recents).map((j) => <li><CarteJeu jeu={j} /></li>)}
+  </ul>
+
+  <div class="encart">
+    <strong>Le saviez-vous ?</strong> Pour les jeux par tirage au sort, le règlement prévoit en général le
+    remboursement de vos SMS et appels surtaxés, sur simple demande écrite.{' '}
+    <a href="/remboursement/">Générer ma lettre de remboursement</a>
+  </div>
+
+  <Pub emplacement="haut" />
+
+  <h2>À lire avant de jouer</h2>
+  <ul class="grille">
+    {guides.map((g) => (
+      <li>
+        <a class="carte carte-lien" href={`/guides/${g.id}/`}>
+          <span class="badge badge-termine">{g.data.categorie}</span>
+          <h3>{g.data.titre}</h3>
+          <p class="meta" style="margin:0">{g.data.description}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p><a href="/guides/">Tous les guides →</a></p>
+
+  <h2>Les outils</h2>
+  <div class="grille-2">
+    <a class="carte carte-lien" href="/calculateur/">
+      <h3>Estimer ses chances</h3>
+      <p class="meta">Combien de chances de gagner selon le nombre de participants ? Et combien faut-il dépenser en moyenne pour un gain ?</p>
+    </a>
+    <a class="carte carte-lien" href="/suivi/">
+      <h3>Suivre mes dépenses</h3>
+      <p class="meta">Notez vos participations, vos gains et vos remboursements. Tout reste dans votre navigateur, sans compte.</p>
+    </a>
+    <a class="carte carte-lien" href="/remboursement/">
+      <h3>Lettre de remboursement</h3>
+      <p class="meta">La bonne adresse, le bon délai et les bons justificatifs, pré-remplis selon l'émission.</p>
+    </a>
+    <a class="carte carte-lien" href="/statistiques/">
+      <h3>Statistiques des lots</h3>
+      <p class="meta">Montants distribués, lot médian, plus gros gains : l'historique de chaque émission.</p>
+    </a>
+  </div>
+
+  <h2>Émissions suivies</h2>
+  <ul class="grille">
+    {emissions.map((e) => (
+      <li>
+        <a class="carte carte-lien" href={`/emissions/${e.slug}/`}>
+          <h3>{e.nom}</h3>
+          <div class="meta">{e.chaine} · {e.jeux.length} session(s) archivée(s)</div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>
