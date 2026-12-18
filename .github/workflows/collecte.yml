@@ -6,10 +6,9 @@ name: Collecte automatique
 #  - problèmes (source cassée, extraction échouée) : issue GitHub (notification par e-mail).
 # Le site est reconstruit chaque jour même sans nouvelle donnée (statut « en cours » à jour).
 on:
-  # Collecte quotidienne DÉSACTIVÉE tant que la clé ANTHROPIC_API_KEY n'est pas configurée
-  # (sinon l'extraction échoue chaque nuit). Pour l'activer : retirer les « # » des deux lignes suivantes.
-  # schedule:
-  #   - cron: '17 4 * * *' # ~5h-6h à Paris
+  # Collecte quotidienne (la clé ANTHROPIC_API_KEY doit être dans les secrets du dépôt).
+  schedule:
+    - cron: '17 4 * * *' # ~5h-6h à Paris
   workflow_dispatch:
 
 permissions:
@@ -57,6 +56,7 @@ jobs:
           git config user.name "robot-jeux-tv"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/jeux pipeline/state.json
+          git add -A pipeline/a-lire
           if git diff --cached --quiet; then
             echo "Rien de nouveau à publier."
           else
@@ -92,6 +92,16 @@ jobs:
             else
               gh issue create --title "Problème de collecte" --label collecte --body-file alert.md
             fi
+          fi
+
+      - name: Veille des règlements
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node pipeline/veille.mjs
+          if [ -f veille.md ]; then
+            gh label create veille --color 0E8A16 --force >/dev/null 2>&1 || true
+            gh issue create --title "Veille des règlements – $(date +%d/%m/%Y)" --label veille --body-file veille.md
           fi
 
   deploiement:

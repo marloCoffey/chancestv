@@ -8,13 +8,14 @@
  *                     chacune contenant le PDF. "paginationPattern" fait suivre les pages suivantes
  *                     de l'index (?page=1, ?page=2…).
  * Les PDF nouveaux ou modifiés (hash différent) sont déposés dans pipeline/inbox/.
+ * Les PDF déposés à la main dans pipeline/a-lire/ sont aussi pris (voir le README de ce dossier).
  * state.json n'est mis à jour qu'après extraction réussie (extract.mjs).
  */
-import { writeFile, mkdir, rm } from 'node:fs/promises';
+import { writeFile, mkdir, rm, readdir, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { CONFIG } from './config.mjs';
-import { PIPELINE, INBOX, sleep, lireJson, ecrireJson, rapport } from './lib.mjs';
+import { PIPELINE, INBOX, DEPOT, sleep, lireJson, ecrireJson, rapport } from './lib.mjs';
 
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 
@@ -42,13 +43,15 @@ async function telecharger(url, binaire = false, essais = 2) {
   }
 }
 
-function liensPdf(html, base, motif) {
+function liensPdf(html, base, motif, exclu) {
   const filtre = new RegExp(motif || '.', 'i');
+  const rejet = exclu ? new RegExp(exclu, 'i') : null;
   const urls = new Set();
   const ajouter = (brut) => {
     try {
       const abs = new URL(brut.replace(/&amp;/g, '&'), base).href;
-      if (filtre.test(decodeURIComponent(abs))) urls.add(abs);
+      const lisible = decodeURIComponent(abs);
+      if (filtre.test(lisible) && !(rejet && rejet.test(lisible))) urls.add(abs);
     } catch {
       /* lien invalide */
     }
@@ -81,7 +84,7 @@ function liensPages(html, base, motif, garderParametres = false) {
 async function pdfsDe(src, erreurs) {
   if (src.type === 'pdf') return [src.url];
   if (src.type === 'page') {
-    const urls = liensPdf(await telecharger(src.url), src.url, src.pdfPattern);
+    const urls = liensPdf(await telecharger(src.url), src.url, src.pdfPattern, src.pdfExclu);
     if (!urls.length) throw new Error('aucun PDF trouvé. La page a peut-être changé de structure.');
     return urls;
   }
@@ -111,7 +114,7 @@ async function pdfsDe(src, erreurs) {
     for (const page of [...sousPages].slice(0, CONFIG.maxSousPagesParSource)) {
       await sleep(CONFIG.delaiEntreRequetesMs);
       try {
-        const trouves = liensPdf(await telecharger(page), page, src.pdfPattern);
+        const trouves = liensPdf(await telecharger(page), page, src.pdfPattern, src.pdfExclu);
         if (!trouves.length) sansPdf++;
         for (const u of trouves) pdfs.add(u);
       } catch (err) {
@@ -175,6 +178,50 @@ async function main() {
       nouveaux++;
       console.log(`  + ${url}`);
     }
+  }
+
+  // PDF déposés à la main (sites qui bloquent les robots, comme M6)
+  let depots = [];
+  try {
+    depots = (await readdir(DEPOT)).filter((f) => f.toLowerCase().endsWith('.pdf'));
+  } catch {
+    /* dossier absent */
+  }
+  if (depots.length) console.log(`\n▶ dépôt manuel (pipeline/a-lire) : ${depots.length} PDF`);
+  for (const f of depots) {
+    const buf = await readFile(path.join(DEPOT, f));
+    if (buf.subarray(0, 5).toString() !== '%PDF-' || buf.length > CONFIG.tailleMaxPdfOctets) {
+      erreurs.push(`Dépôt manuel : ${f} n'est pas un PDF valide ou dépasse la taille maximale.`);
+      continue;
+    }
+    const hash = sha256(buf);
+    // Adresse d'origine facultative : fichier texte du même nom en .url (ex. roue.pdf + roue.url)
+    let sourceUrl = null;
+    try {
+      const brut = (await readFile(path.join(DEPOT, f.replace(/\.pdf$/i, '.url')), 'utf8')).trim();
+      if (/^https?:\/\//.test(brut)) sourceUrl = brut;
+    } catch {
+      /* pas de .url */
+    }
+    if (hashesConnus.has(hash)) {
+      console.log(`  = ${f} déjà lu : retiré du dossier`);
+      await rm(path.join(DEPOT, f), { force: true });
+      await rm(path.join(DEPOT, f.replace(/\.pdf$/i, '.url')), { force: true });
+      continue;
+    }
+    hashesConnus.add(hash);
+    await writeFile(path.join(INBOX, `${hash}.pdf`), buf);
+    await ecrireJson(path.join(INBOX, `${hash}.json`), {
+      source_id: 'depot-manuel',
+      chaine: null,
+      emission: null,
+      url: `depot:${f}`,
+      source_url: sourceUrl,
+      depot: f,
+      hash,
+    });
+    nouveaux++;
+    console.log(`  + ${f}`);
   }
 
   await rapport({ collecte: { erreurs, nouveaux } });

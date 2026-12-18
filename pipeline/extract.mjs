@@ -14,7 +14,7 @@ import { readFile, readdir, rm, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
 import { CONFIG } from './config.mjs';
-import { PIPELINE, INBOX, OUT, slugify, nomFichier, lireJson, ecrireJson, rapport } from './lib.mjs';
+import { PIPELINE, INBOX, OUT, DEPOT, pageReglements, slugify, nomFichier, lireJson, ecrireJson, rapport } from './lib.mjs';
 
 const str = { type: ['string', 'null'] };
 const num = { type: ['number', 'null'] };
@@ -103,7 +103,7 @@ Règles strictes :
 - Décris CHAQUE session listée dans le règlement (annexes comprises).
 - Signale dans "doutes" toute incohérence du document ou tout point que tu n'as pas pu trancher.
 - Si le document n'est pas un règlement de jeu télévisé, renvoie sessions = [] et explique-le dans "doutes".
-Appelle l'outil enregistrer_reglement.`;
+Réponds UNIQUEMENT en appelant l'outil enregistrer_reglement, sans texte autour.`;
 
 const dateOk = (d) => (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null);
 
@@ -114,7 +114,9 @@ async function lire(pdf) {
     model: CONFIG.modele,
     max_tokens: 16000,
     tools: [OUTIL],
-    tool_choice: { type: 'tool', name: OUTIL.name },
+    // Les modèles récents (Sonnet 5.5, Opus 5.5…) refusent tool_choice « tool »/« any » (erreur 400) :
+    // on laisse « auto » et la consigne demande d'appeler l'outil.
+    tool_choice: { type: 'auto' },
     messages: [
       {
         role: 'user',
@@ -127,8 +129,14 @@ async function lire(pdf) {
   });
   if (res.stop_reason === 'max_tokens') throw new Error('Réponse tronquée (règlement trop long)');
   const bloc = res.content.find((b) => b.type === 'tool_use');
-  if (!bloc) throw new Error('Pas de réponse structurée');
+  if (!bloc) throw new Error("Pas de réponse structurée (l'outil n'a pas été appelé)");
   return bloc.input;
+}
+
+/** Un PDF déposé à la main et lu avec succès est retiré de pipeline/a-lire/. */
+async function retirerDepot(fichier) {
+  await rm(path.join(DEPOT, fichier), { force: true });
+  await rm(path.join(DEPOT, fichier.replace(/\.pdf$/i, '.url')), { force: true });
 }
 
 async function main() {
@@ -162,6 +170,8 @@ async function main() {
       const r = await lire(await readFile(path.join(INBOX, f)));
       const emission = r.emission || meta.emission || 'Inconnue';
       const doutes = [...(r.doutes ?? [])];
+      if (meta.depot && !meta.source_url && !pageReglements(r.chaine))
+        doutes.push(`PDF déposé à la main (${meta.depot}) sans lien d'origine : compléter « source_url ».`);
       if (!r.sessions?.length) doutes.push('Aucune session extraite.');
 
       for (const [i, s] of (r.sessions ?? []).entries()) {
@@ -184,7 +194,7 @@ async function main() {
           nombre_gagnants: s.nombre_gagnants ?? null,
           participation_gratuite: r.participation_gratuite ?? null,
           remboursement: { delai_jours: null, ...r.remboursement },
-          source_url: meta.url,
+          source_url: meta.source_url || (meta.depot ? pageReglements(r.chaine) || 'https://www.chancestv.fr/' : meta.url),
           source_hash: hash,
           extrait_le: new Date().toISOString(),
           verification: 'auto',
@@ -195,6 +205,7 @@ async function main() {
         total++;
       }
       state.documents[meta.url] = { hash, extrait_le: new Date().toISOString(), sessions: r.sessions?.length ?? 0 };
+      if (meta.depot) await retirerDepot(meta.depot);
       console.log(`  ✓ ${r.sessions?.length ?? 0} session(s)`);
     } catch (err) {
       echecs.push(`${meta.url} : ${err.message}`);

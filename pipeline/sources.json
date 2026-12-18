@@ -1,5 +1,5 @@
 {
-  "_aide": "type 'pdf' = URL directe d'un règlement ; type 'page' = page contenant directement les liens PDF (filtrés par pdfPattern) ; type 'index' = page listant une sous-page par jeu (filtrées par sousPagePattern), le PDF étant sur la sous-page ; 'paginationPattern' = liens vers les pages suivantes de l'index, suivis automatiquement. Vérifier robots.txt et CGU avant d'activer une source.",
+  "_aide": "type 'pdf' = URL directe d'un règlement ; type 'page' = page contenant directement les liens PDF (filtrés par pdfPattern) ; type 'index' = page listant une sous-page par jeu (filtrées par sousPagePattern), le PDF étant sur la sous-page ; 'paginationPattern' = liens vers les pages suivantes de l'index, suivis automatiquement. Vérifier robots.txt et CGU avant d'activer une source. 'pdfExclu' = motif des PDF à ignorer (documents qui ne sont pas des règlements de jeu). Sites qui bloquent les robots (M6) : déposer le PDF dans pipeline/a-lire/ ou ajouter une source de type 'pdf' avec l'adresse du PDF.",
   "sources": [
     {
       "id": "tlmvpsp-reglement-2026",
@@ -16,16 +16,18 @@
       "chaine": "TF1",
       "emission": null,
       "url": "https://www.tf1.fr/tf1/gagnants-reglements-remboursement-des-jeux-tv/news",
-      "pdfPattern": "photos\\.tf1\\.fr"
+      "pdfPattern": "photos\\.tf1\\.fr",
+      "pdfExclu": "cookies|partenaires|conditions-generales|politique|liste-|ppdp"
     },
     {
       "id": "m6-reglements-antenne",
-      "actif": true,
+      "actif": false,
       "type": "page",
       "chaine": "M6",
       "emission": null,
       "url": "https://etvous.m6.fr/jeux-concours-antenne-reglements",
-      "pdfPattern": "media\\.m6\\.fr"
+      "pdfPattern": "media\\.m6\\.fr",
+      "_note": "Désactivée : la page renvoie HTTP 403 aux robots (déc. 2026). Ne pas contourner. Rappel mensuel dans pipeline/veille.mjs."
     },
     {
       "id": "francetv-jeux-concours",
@@ -37,6 +39,15 @@
       "sousPagePattern": "/et-vous/jeux/jeux-concours-tv/[a-z0-9-]+-\\d+$",
       "pdfPattern": "static\\.francetelevisions\\.fr",
       "paginationPattern": "jeux-concours-tv\\?page=\\d+$"
+    },
+    {
+      "id": "exemple-m6-pdf-direct",
+      "actif": false,
+      "type": "pdf",
+      "chaine": "M6",
+      "emission": null,
+      "url": "https://media.m6.fr/ADRESSE-DU-REGLEMENT.pdf",
+      "_note": "Modèle : copier ce bloc, changer id et url, mettre actif à true. Si le robot signale HTTP 403, utiliser plutôt pipeline/a-lire/."
     }
   ]
 }

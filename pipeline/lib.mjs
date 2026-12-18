@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 export const PIPELINE = path.dirname(fileURLToPath(import.meta.url));
 export const RACINE = path.join(PIPELINE, '..');
 export const INBOX = path.join(PIPELINE, 'inbox'); // PDF à lire (non versionné)
+export const DEPOT = path.join(PIPELINE, 'a-lire'); // PDF déposés à la main (versionné, vidé par le robot)
 export const OUT = path.join(PIPELINE, 'out'); // sessions extraites, pas encore triées (non versionné)
 export const REVIEW = path.join(PIPELINE, 'review'); // sessions à relire (non versionné)
 export const DATA = path.join(RACINE, 'src', 'data', 'jeux'); // données publiées
@@ -48,4 +49,13 @@ export async function rapport(partiel) {
 export function memeContenu(a, b) {
   const net = ({ extrait_le, source_hash, confiance, verification, alertes, ...reste }) => reste;
   return JSON.stringify(net(a)) === JSON.stringify(net(b));
+}
+
+/** Page officielle des règlements d'une chaîne (lien « source » des PDF déposés à la main). */
+export function pageReglements(chaine) {
+  const c = (chaine || '').toLowerCase();
+  if (/\bm6\b|w9|6ter|gulli|paris premi/.test(c)) return 'https://etvous.m6.fr/jeux-concours-antenne-reglements';
+  if (/tf1|tmc|tfx|lci/.test(c)) return 'https://www.tf1.fr/tf1/gagnants-reglements-remboursement-des-jeux-tv/news';
+  if (/france|culturebox/.test(c)) return 'https://www.francetelevisions.fr/et-vous/jeux/jeux-concours-tv';
+  return null;
 }
