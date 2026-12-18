@@ -45,7 +45,7 @@
   "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A8glement%20du%20jeu%20Coupe%20de%20France%202025%202026%20(1).pdf",
   "source_hash": "bd189e3acdc20a6d77f97e778263e93d22f7a114fa6b35dc4d4f9af72ff8ff14",
   "extrait_le": "2026-12-18T16:22:18.263Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": [
     "Le gain est susceptible d'évoluer pendant la session : seul le gain final annoncé lors de la finale diffusée le 23/05/26 fait foi.",

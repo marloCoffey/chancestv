@@ -45,7 +45,7 @@
   "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A9glement%20100%20logique%202026-%20vscp%20(3)_0.pdf",
   "source_hash": "5c53dcaee76a9ac6eedd8b666fe59d236374f38df9dfff825ece002e75e1306d",
   "extrait_le": "2026-12-18T16:12:37.815Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": []
 }

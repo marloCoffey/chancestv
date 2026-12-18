@@ -45,7 +45,7 @@
   "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A8glement%20du%20jeu%20Roland%20Garros%20%202026%20%20vscp%20IDFACTO_0.pdf",
   "source_hash": "039cdf3bcb957411bf2bb10743209c12c5e02377012612b244e2039fd6cc5385",
   "extrait_le": "2026-12-18T16:05:41.016Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": [
     "Rente annoncée mais versée en une seule fois (virement unique de la totalité) dans un délai de 3 mois après réception du RIB, sous réserve des justificatifs de l'article 4.",

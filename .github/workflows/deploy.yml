@@ -23,6 +23,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow: ${{ steps.indexnow.outputs.corps }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,6 +35,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # IndexNow : repère les pages nouvelles ou modifiées depuis la dernière mise en ligne
+      - id: indexnow
+        continue-on-error: true
+        run: |
+          node pipeline/indexnow.mjs preparer
+          echo "corps=$(cat indexnow-corps.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -46,3 +54,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      # Prévient Bing & co. des pages modifiées. Un échec ici n'annule jamais la mise en ligne.
+      - name: IndexNow
+        if: needs.build.outputs.indexnow != ''
+        continue-on-error: true
+        env:
+          CORPS: ${{ needs.build.outputs.indexnow }}
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' --data "$CORPS")
+          echo "IndexNow : réponse HTTP $code (200 ou 202 = reçu)"

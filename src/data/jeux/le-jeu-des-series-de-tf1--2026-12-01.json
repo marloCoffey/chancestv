@@ -99,7 +99,7 @@
   "source_url": "https://photos.tf1.fr/0/0/reglement-general-annexe-le-jeu-des-serires-de-tf1-2026_10-bis-dec0b4-294e63-0@1x.pdf",
   "source_hash": "9c0285f77322798b48bec82fa25f753ff5e3966b623390944c097768c958f4fb",
   "extrait_le": "2026-12-18T16:20:56.170Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": [
     "Le règlement annonce 20 sessions/20 gagnants, mais les périodes listées (1er-11 déc., 14-18 déc., 21-24 déc. 2026) ne comptent que 18 jours ouvrés : incohérence à vérifier.",

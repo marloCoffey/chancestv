@@ -52,7 +52,7 @@
   "source_url": "https://photos.tf1.fr/0/0/reglement-general-annexe-petits-plats-en-equilibre-ndeg187-979852-eee578-0@1x.pdf",
   "source_hash": "4aea4fe43ed1d11c2ccd27486e473ebeaf9fac9d1ca418fa0fd238cd8aa6e16d",
   "extrait_le": "2026-12-18T16:11:18.892Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": [
     "Session Antenne uniquement : du 26/11/2026 au 28/11/2026",

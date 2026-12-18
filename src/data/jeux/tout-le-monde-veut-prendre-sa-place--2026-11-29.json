@@ -160,7 +160,7 @@
   "source_url": "https://static.francetelevisions.fr/inline-images/13%20-%20REGLEMENT%20%20%20tlmvpsp-du%2029%20novembre%20au%2031%20decembre%202026.pdf",
   "source_hash": "92e8d1dbda3dd4370d5730ce7ab96e34303e488f8d626548df13d98f33dd842e",
   "extrait_le": "2026-12-18T16:19:17.217Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": [
     "Seules les dotations et valeurs finales présentées dans l'émission font foi ; en cas de changement d'ordre de présentation des lots, seul le lot présenté le jour de la diffusion fait foi.",

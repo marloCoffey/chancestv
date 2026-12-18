@@ -46,7 +46,7 @@
   "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A8glement%20du%20jeu%20Festival%20Interceltique%202026.pdf",
   "source_hash": "fe4cf0e00a39262fece6a1317ab963b7ef0ecf086819bb1679e3f8f2ed65d1fa",
   "extrait_le": "2026-12-18T16:25:23.878Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": [
     "Le gagnant doit transmettre ses justificatifs (facture de téléphone, pièce d'identité, RIB de moins de 3 mois, attestations) dans les 10 jours ouvrés suivant le tirage au sort, dans le coffre-fort numérique de la SAS ID FACTO.",

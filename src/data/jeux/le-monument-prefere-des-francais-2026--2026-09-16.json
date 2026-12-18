@@ -45,7 +45,7 @@
   "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A8glement%20du%20jeu%20Le%20monument%20pr%C3%A9f%C3%A9r%C3%A9%20des%20fran%C3%A7ais%202026%20V2%20Morgane%20FL.pdf",
   "source_hash": "665bd103ba2c4e15637ef7b5059c5587065f1be3db26c2e7fb5e1ca450eae39c",
   "extrait_le": "2026-12-18T16:13:52.201Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": [
     "Versement par virement uniquement, dans un délai de 3 mois après réception du RIB et sous réserve des justificatifs de l'article 4.",

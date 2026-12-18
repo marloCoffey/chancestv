@@ -5,7 +5,7 @@ import path from 'node:path';
 import { controler } from './validate.mjs';
 import { DATA } from './lib.mjs';
 
-const fichier = readdirSync(DATA).find((f) => f.endsWith('2026-10-24.json'));
+const fichier = readdirSync(DATA).find((f) => f.startsWith('tout-le-monde-veut-prendre-sa-place--') && f.endsWith('2026-10-24.json'));
 const base = () => ({ ...JSON.parse(readFileSync(path.join(DATA, fichier), 'utf8')), verification: 'auto', confiance: {} });
 const ctx = { emissionsConnues: new Set(['tout-le-monde-veut-prendre-sa-place']), aujourdHui: new Date('2026-12-13') };
 

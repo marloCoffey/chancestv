@@ -75,7 +75,9 @@ const jsonLd = [
           {d.sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.titre}</a></li>)}
         </ul>
         <p class="meta">
-          Cet article informe, il ne remplace pas le règlement du jeu ni un conseil juridique. Une erreur ?{' '}
+          Cet article informe, il ne remplace pas le règlement du jeu ni un conseil juridique. Il reflète les
+          règlements disponibles à sa date de publication ou de mise à jour : un règlement plus récent a pu changer
+          les numéros, les lots, les délais ou l'adresse. En cas de doute, vérifiez le règlement en vigueur. Une erreur ?{' '}
           <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('Erreur : ' + d.titre)}`}>Signalez-la</a>.
         </p>
       </section>

@@ -20,8 +20,9 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
   <p class="lead">Les SMS envoyés aux jeux télévisés peuvent souvent être remboursés. Voici comment faire, avec une lettre pré-remplie pour chaque émission.</p>
 
   <div class="encart">
-    Ce guide est général. Les conditions varient d'un règlement à l'autre : vérifiez toujours la fiche de l'émission.
-    Ce site ne garantit aucun remboursement.
+    Ce guide est général. Les conditions varient d'un règlement à l'autre, et les adresses et délais repris ici
+    peuvent contenir une erreur ou avoir changé depuis (avenant, nouveau règlement). <strong>Vérifiez toujours le
+    règlement officiel</strong> du jeu auquel vous avez joué avant d'envoyer votre demande. Ce site ne garantit aucun remboursement.
   </div>
 
   <h2>En 4 étapes</h2>
@@ -37,6 +38,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
   <h2>Votre lettre pré-remplie</h2>
   <p>Choisissez l'émission : l'adresse et le délai du règlement s'ajoutent automatiquement.</p>
   <Lettre emissions={resumes} />
+  <p class="meta">Cette lettre est un modèle : relisez-la et comparez l'adresse et le délai avec le règlement officiel avant de l'envoyer.</p>
 
   <h2>Les adresses par émission</h2>
   <div class="tableau">

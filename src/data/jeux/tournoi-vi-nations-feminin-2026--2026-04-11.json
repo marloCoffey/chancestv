@@ -45,7 +45,7 @@
   "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A8glement%20du%20jeu%20Tournoi%20des%206%20nations%20%20feminin%202026%20%20vscp%20IDFACTO.pdf",
   "source_hash": "16649a5d7e250b784d886b085f977bcff343a00c668555c3a2ccbcc98853edae",
   "extrait_le": "2026-12-18T16:06:32.496Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": [
     "Dotation présentée comme une rente (2 000 €/mois pendant 1 an) mais versée en une seule fois",

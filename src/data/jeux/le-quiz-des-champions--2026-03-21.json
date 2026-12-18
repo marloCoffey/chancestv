@@ -51,7 +51,7 @@
   "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A9glement%20Le%20quiz%20des%20champions%20210326-%20vscp.pdf",
   "source_hash": "d30261ed28bcebc4c06dac9a56ae10d78d3c774c8e87c83a3bb456a99920fcd7",
   "extrait_le": "2026-12-18T16:24:24.037Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": [
     "Gain évolutif : le gain est susceptible d'évoluer tout au long du programme ; seul le gain final annoncé en fin de programme fait foi (10 000 € est le montant indiqué en annexe).",

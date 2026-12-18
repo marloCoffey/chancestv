@@ -50,7 +50,7 @@
   "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A9glement%20%20le%2031%20decembre%202026-%20vscp.pdf",
   "source_hash": "8f12cce72c2fd6c049a682b2299d048f7d9e44d9dd2c0f793537a9899789a6fd",
   "extrait_le": "2026-12-18T16:17:16.756Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": [
     "Gain évolutif : 2027 €/mois jusqu'en 2030, soit 72 972 € au total",

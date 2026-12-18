@@ -99,7 +99,7 @@
   "source_url": "https://photos.tf1.fr/0/0/reglement-general-annexe-kohlanta_all_stars_171126-v2-c611b4-9003fa-0@1x.pdf",
   "source_hash": "87056babb4ad73317aa9ccf32dae26e10d13d0048ff1fb4df28c8aecca571f29",
   "extrait_le": "2026-12-18T16:16:43.456Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": []
 }

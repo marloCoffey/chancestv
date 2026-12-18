@@ -45,7 +45,7 @@
   "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A9glement%20EUROVISION%202026-%20vSAS%20id%20facto.pdf",
   "source_hash": "98c737f0cf10f053acd7d0eeb4041111f26ada53d8821e743440c1200463cd6b",
   "extrait_le": "2026-12-18T16:20:03.481Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": [
     "Rente de 5 000€/mois pendant 1 an, mais versée en un seul versement de la totalité (60 000 €) par virement bancaire.",

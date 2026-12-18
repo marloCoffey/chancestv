@@ -45,7 +45,7 @@
   "source_url": "https://static.francetelevisions.fr/inline-images/06-%20R%C3%A8glement%20de%20jeu%20Duels%20en%20Familles%20-06%20JUILLET%202026%20au%2031%20AOUT%20%202026%20VIDFACTO.pdf",
   "source_hash": "6aaedc59d0fffeadabe6ba428b1a279f8338b4ff138c0d8ad2453496fe7618de",
   "extrait_le": "2026-12-18T16:14:53.604Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": [
     "Gain évolutif : seul le gain final annoncé le 29/05/26 fait foi",

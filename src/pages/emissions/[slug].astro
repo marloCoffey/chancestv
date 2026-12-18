@@ -24,6 +24,16 @@ const smsMultiples = ref.modes_participation.some((m) => m.type === 'sms' && /pl
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const sujetErreur = encodeURIComponent(`Erreur sur la fiche ${emission.nom}`);
 const corpsErreur = encodeURIComponent(`Page : ${url}\n\nL'erreur constatée :\n`);
+// Aucun jeu en cours ni à venir : un règlement plus récent existe peut-être sans que nous l'ayons trouvé.
+const sansSuite = !emission.jeux.some((j) => ['en-cours', 'a-venir'].includes(statut(j)));
+const pageChaine = /\bm6\b|w9|6ter/i.test(emission.chaine)
+  ? 'https://etvous.m6.fr/jeux-concours-antenne-reglements'
+  : /tf1|tmc|tfx/i.test(emission.chaine)
+    ? 'https://www.tf1.fr/tf1/gagnants-reglements-remboursement-des-jeux-tv/news'
+    : /france/i.test(emission.chaine)
+      ? 'https://www.francetelevisions.fr/et-vous/jeux/jeux-concours-tv'
+      : null;
+const origine = ref.verification === 'humaine' ? 'relues par nos soins' : 'extraites automatiquement (par une intelligence artificielle), sans relecture humaine';
 
 const faq = [
   {
@@ -79,6 +89,13 @@ const jsonLd = [
   </div>
 
   <h2 id="session-courante">{statut(courant) === 'en-cours' ? 'Session en cours' : statut(courant) === 'a-venir' ? 'Prochaine session' : 'Dernière session connue'}</h2>
+  {sansSuite && (
+    <div class="encart encart-info">
+      Aucun jeu en cours n'est connu pour cette émission : le dernier règlement que nous avons trouvé est terminé.
+      Si le jeu a repris, un nouveau règlement a peut-être été publié
+      {pageChaine ? <> : consultez la <a href={pageChaine} rel="nofollow noopener" target="_blank">page des règlements de la chaîne</a></> : ' sur le site de la chaîne'}.
+    </div>
+  )}
   <div class="carte">
     <h3 style="margin-top:0">{courant.titre}</h3>
     <dl class="fiche">
@@ -121,6 +138,12 @@ const jsonLd = [
   <Pub emplacement="haut" />
 
   <h2 id="remboursement">Se faire rembourser</h2>
+  <div class="encart">
+    <strong>Avant d'envoyer votre demande</strong>, vérifiez le délai, l'adresse et les justificatifs dans le{' '}
+    <a href={ref.source_url} rel="nofollow noopener" target="_blank">règlement officiel</a>. Les informations ci-dessous
+    sont {origine}, d'après le règlement consulté le {dateFr(ref.extrait_le.slice(0, 10))} : elles peuvent contenir une
+    erreur, et un avenant ou un règlement plus récent a pu les modifier. ChancesTV ne garantit aucun remboursement.
+  </div>
   <dl class="fiche carte">
     <dt>Délai</dt><dd>{rb.delai ?? 'non précisé'}</dd>
     <dt>Adresse</dt><dd>{rb.adresse ?? 'non précisée'}</dd>
@@ -162,7 +185,9 @@ const jsonLd = [
   <p class="meta" style="margin-top:2rem">
     Source : <a href={ref.source_url} rel="nofollow noopener" target="_blank">règlement officiel (PDF)</a> ·
     {ref.verification === 'humaine' ? 'données relues' : 'données extraites automatiquement, sans relecture'} ·
-    mise à jour le {dateFr(ref.extrait_le.slice(0, 10))}. Seul le règlement fait foi.{' '}
+    mise à jour le {dateFr(ref.extrait_le.slice(0, 10))}. Ces informations sont données à titre indicatif et peuvent
+    contenir des erreurs ou ne pas refléter le dernier règlement en vigueur : seul le règlement officiel fait foi.
+    En cas de doute, vérifiez auprès de l'organisateur.{' '}
     <a href={`mailto:${SITE.email}?subject=${sujetErreur}&body=${corpsErreur}`}>Signaler une erreur</a>
   </p>
 </Base>

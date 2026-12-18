@@ -56,7 +56,7 @@
   "source_url": "https://static.francetelevisions.fr/inline-images/reglement%20Carte%20aux%20tresors%202026%20vscp%20ID%20FACTO.pdf",
   "source_hash": "132c37def85c4a9b09c6ace4fa0a0241cfd4266f87ec4ff1d22766cfdca1809a",
   "extrait_le": "2026-12-18T16:06:20.312Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": [
     "Gain évolutif : le gain est susceptible d'évoluer tout au long de la diffusion ; seul le gain final annoncé fait foi.",

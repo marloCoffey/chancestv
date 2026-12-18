@@ -46,7 +46,7 @@
   "source_url": "https://photos.tf1.fr/0/0/reglement-general-annexe-stars-a-domicile-2026-27d705-b762ae-0@1x.pdf",
   "source_hash": "2ef36c2d20b6403dcb1abc591d4be1158db3fd67f2f060a8a4950fdbeaad2568",
   "extrait_le": "2026-12-18T16:09:19.182Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": [
     "Dotation intitulée « 5000€ PAR MOIS PENDANT 1 AN » mais détaillée comme un chèque de 60.000 € : la forme du versement (rente mensuelle ou somme unique) n'est pas clairement précisée.",

@@ -57,7 +57,7 @@
   "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A8glement%20Tour%20de%20France%20Femmes%202026.pdf",
   "source_hash": "94b9d6c9caebc2585eecb1d65292b15ee50e76433948426bf5f28cfeff523156",
   "extrait_le": "2026-12-18T16:19:30.117Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": [
     "Les dotations sont susceptibles d'évoluer pendant le Tour ; seules les dotations énoncées durant les étapes et l'émission « Vélo club » font foi (art. 4), et seule la dotation promue le jour du tirage au sort fait foi (art. 10).",

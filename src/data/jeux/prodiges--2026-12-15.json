@@ -45,7 +45,7 @@
   "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A9glement%20prodiges%20d%C3%A9cembre%202026%20-%20ID%20FACTO.pdf",
   "source_hash": "cb9091b095d0e0b03b4cf602668ffdc73de1a8cd8adc5d7354a6ea521f4d2763",
   "extrait_le": "2026-12-18T16:24:01.308Z",
-  "verification": "humaine",
+  "verification": "auto",
   "confiance": {},
   "alertes": [
     "Dotation présentée comme une rente (2 000 €/mois jusqu'en 2030) mais versée en une seule fois pour 72 000 €",
