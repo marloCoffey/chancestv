@@ -1,0 +1,145 @@
+{
+  "emission": "Fort Boyard",
+  "emission_slug": "fort-boyard",
+  "chaine": "France 2",
+  "organisateur": "FRANCE TELEVISIONS DISTRIBUTION",
+  "titre": "Session du 4 juillet au 29 août 2026",
+  "date_debut": "2026-07-04",
+  "date_fin": "2026-08-29",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3632",
+      "cout_eur": 0.99,
+      "detail": "Audiotel. Service : 0.99€ TTC/appel + prix appel. Répondre à la question posée par l'animateur Willy Rovelly et/ou sur le serveur téléphonique de FRANCE TELEVISIONS DISTRIBUTION, puis laisser ses coordonnées téléphoniques. Téléphone muni des touches numériques, étoile (*) et dièse (#)."
+    },
+    {
+      "type": "appel",
+      "numero": "3223",
+      "cout_eur": 1.5,
+      "detail": "Audiotel. Service : 1.50€ TTC + prix appel. Saisir le chiffre clé communiqué lors de la participation au 3632 sur le serveur téléphonique, puis laisser ses coordonnées téléphoniques. Téléphone muni des touches numériques, étoile (*) et dièse (#)."
+    },
+    {
+      "type": "sms",
+      "numero": "7 3003",
+      "cout_eur": 0.99,
+      "detail": "0.99€ TTC/envoi + prix d'1 sms. Envoyer 1 ou 2 en réponse à la question posée à l'antenne par Willy Rovelly, ou un mot clé, puis envoyer ses coordonnées téléphoniques sur le serveur interactif. Plusieurs SMS dans un ordre défini ; attendre l'accusé de réception entre chaque message."
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "IPTV Box Orange. Service : 0,99€ TTC/transaction. Sur TV connectée à une Box Orange, à l'apparition d'un pop-up à l'antenne, appuyer sur la touche « OK » de la télécommande, répondre à la question et laisser ses coordonnées téléphoniques."
+    }
+  ],
+  "lots": [
+    {
+      "description": "Tirage du 04/07/2026 : 1 console de jeux au choix (PS5 réf. 9323623, 649.99 € ttc, ou Switch 2 réf. 9307903, 429.98 € ttc) – contrepartie financière",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "Tirage du 04/07/2026 : 1 smartphone 5G Samsung A57 réf. 9336460, 482 € ttc",
+      "valeur_eur": 482,
+      "quantite": 1
+    },
+    {
+      "description": "Tirage du 11/07/2026 : 1 tablette Xiaomi Pad 8 réf. 9332482, 499.99 € ttc",
+      "valeur_eur": 499.99,
+      "quantite": 1
+    },
+    {
+      "description": "Tirage du 11/07/2026 : 1 smartphone 5G Samsung A57 réf. 9336460, 482 € ttc",
+      "valeur_eur": 482,
+      "quantite": 1
+    },
+    {
+      "description": "Tirage du 18/07/2026 : 1 tablette Xiaomi Pad 8 réf. 9332482, 499.99 € ttc",
+      "valeur_eur": 499.99,
+      "quantite": 1
+    },
+    {
+      "description": "Tirage du 18/07/2026 : 1 console de jeux au choix (PS5 réf. 9323623, 649.99 € ttc, ou Switch 2 réf. 9307903, 429.98 € ttc)",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "Tirage du 25/07/2026 : 1 ordinateur Acer Aspire 14 réf. 9305767, 649.99 € ttc",
+      "valeur_eur": 649.99,
+      "quantite": 1
+    },
+    {
+      "description": "Tirage du 25/07/2026 : 1 smartphone 5G Samsung A57 réf. 9336460, 482 € ttc",
+      "valeur_eur": 482,
+      "quantite": 1
+    },
+    {
+      "description": "Tirage du 01/08/2026 : 1 console de jeux au choix (PS5 réf. 9323623, 649.99 € ttc, ou Switch 2 réf. 9307903, 429.98 € ttc) – 2 gagnants annoncés mais un seul lot décrit",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "Tirage du 08/08/2026 : 1 ordinateur Acer Aspire 14 réf. 9305767, 649.99 € ttc",
+      "valeur_eur": 649.99,
+      "quantite": 1
+    },
+    {
+      "description": "Tirage du 08/08/2026 : 1 smartphone 5G Samsung A57 réf. 9336460, 482 € ttc",
+      "valeur_eur": 482,
+      "quantite": 1
+    },
+    {
+      "description": "Tirage du 22/08/2026 : 1 ordinateur Acer Aspire 14 réf. 9305767, 649.99 € ttc",
+      "valeur_eur": 649.99,
+      "quantite": 1
+    },
+    {
+      "description": "Tirage du 22/08/2026 : 1 voiture électrique/hybride au choix (BYD SEAL 6 DM-i Touring Boost hybride 39 990 € ou BYD ATTO 3 EVO Design électrique 38 990 €, prix catalogue au 02/07/26), remplacée par le versement de 40 000 € par virement",
+      "valeur_eur": 40000,
+      "quantite": 1
+    },
+    {
+      "description": "Tirage du 27/08/2026 : 1 tablette Xiaomi Pad 8 réf. 9332482, 499.99 € ttc",
+      "valeur_eur": 499.99,
+      "quantite": 1
+    },
+    {
+      "description": "Tirage du 27/08/2026 : 1 console de jeux au choix (PS5 réf. 9323623, 649.99 € ttc, ou Switch 2 réf. 9307903, 429.98 € ttc)",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "Tirage du 29/08/2026 : 1 console de jeux au choix (PS5 réf. 9323623, 649.99 € ttc, ou Switch 2 réf. 9307903, 429.98 € ttc)",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "Tirage du 29/08/2026 : 1 000 €/semaine pendant 1 an soit 52 000 €, versés en une seule fois par virement",
+      "valeur_eur": 52000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 18,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 70,
+    "possible": true,
+    "delai": "La demande de remboursement devra être faite au maximum 70 jours après la date de participation, cachet de la poste faisant foi. Le remboursement sera effectué par virement bancaire dans un délai de 3 (trois) à 6 (six) mois à compter de la réception de l'ensemble des justificatifs demandés.",
+    "adresse": "France Télévisions - Service Téléspectateurs, Jeux antenne « Fort Boyard 2026 », TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalites": "Frais remboursés : affranchissement (demande de règlement et de remboursement, au tarif lent en vigueur), frais de participation par téléphone, par sms et depuis l'IPTV. Un seul remboursement par participant, appel, par foyer, même nom, même adresse ; un seul joueur par courrier. Justificatifs : RIB au nom et adresse du gagnant.e produit par l'organisme bancaire (toute rature, inscription illisible ou manuscrite entraîne le rejet) ; facture détaillée de l'opérateur téléphonique faisant apparaître nom, prénom et numéro de téléphone utilisé, ainsi que la date et l'heure de l'appel ou du SMS ; pour tout appel depuis un mobile prépayé/recharge : copie recto/verso de la carte prépayée ou de la télé-recharge précisant la date et l'heure de la participation. Demandes incomplètes, hors délai ou manifestement abusives : nulles/rejetées."
+  },
+  "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A8glement%20Fort%20Boyard%202026%20vscp%202.pdf",
+  "source_hash": "a7a5756734713c0f2192eb050310f9c08f38bd0be0bf1576a3f5d0f6f4576a0b",
+  "extrait_le": "2026-12-18T16:22:06.624Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "9 tirages au sort : 04/07, 11/07, 18/07, 25/07, 01/08, 08/08, 22/08, 27/08 et 29/08/2026, 2 gagnants par tirage.",
+    "Pour les consoles, tablettes, ordinateurs et smartphones : le gagnant reçoit une contrepartie financière du montant exposé dans le règlement, versée par virement dans un délai de 3 mois après réception du RIB.",
+    "Voiture (22/08) : 40 000 € versés par virement en contrepartie du lot présenté, malgré des prix catalogue de 39 990 € / 38 990 €.",
+    "Rente (29/08) : 1 000 €/semaine pendant 1 an, soit 52 000 €, versés en une seule fois par virement.",
+    "Le gagnant doit fournir les justificatifs (facture de téléphone, pièce d'identité, RIB de moins de 3 mois, attestation de titularité du RIB) dans les 10 jours ouvrés suivant le tirage (art. 4) ; l'annexe parle de 10 jours à compter du tirage, sinon déchéance du gain.",
+    "Possibilité de « rebond » : appel/SMS en fin de participation pour multiplier ses chances par le coefficient annoncé.",
+    "Les participations lors des rediffusions ne sont pas prises en compte. Réservé aux majeurs résidant en France métropolitaine."
+  ]
+}

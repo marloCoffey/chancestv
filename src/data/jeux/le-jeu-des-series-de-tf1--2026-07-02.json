@@ -1,0 +1,107 @@
+{
+  "emission": "Le Jeu des séries de TF1",
+  "emission_slug": "le-jeu-des-series-de-tf1",
+  "chaine": "TF1",
+  "organisateur": "e-TF1 (SAS au capital de 1.000.000 €, RCS Nanterre 428 155 691, 1 quai du Point du Jour 92100 Boulogne-Billancourt)",
+  "titre": "Jeu du 2 juillet 2026 au 25 août 2026 (2 × 20.000 €)",
+  "date_debut": "2026-07-02",
+  "date_fin": "2026-08-25",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3280",
+      "cout_eur": 0.8,
+      "detail": "Service 0,80 €/minute + prix appel. Annexe : 1 appel au 3280 pour la Session Antenne et la Session Replay."
+    },
+    {
+      "type": "appel",
+      "numero": "3480",
+      "cout_eur": 0.99,
+      "detail": "Service 0,99 €/appel + prix appel"
+    },
+    {
+      "type": "appel",
+      "numero": "3680",
+      "cout_eur": 0.99,
+      "detail": "Service 0,99 €/appel + prix appel"
+    },
+    {
+      "type": "appel",
+      "numero": "3980",
+      "cout_eur": 0.99,
+      "detail": "Service 0,99 €/appel + prix appel"
+    },
+    {
+      "type": "appel",
+      "numero": "3213",
+      "cout_eur": 0.99,
+      "detail": "Service 0,99 €/appel + prix appel"
+    },
+    {
+      "type": "sms",
+      "numero": "71313",
+      "cout_eur": 0.99,
+      "detail": "0,99 €/SMS + prix SMS. Annexe : 3 SMS pour la Session Antenne, 2 SMS pour la Session complémentaire antenne."
+    },
+    {
+      "type": "sms",
+      "numero": "71414",
+      "cout_eur": 0.99,
+      "detail": "0,99 €/SMS + prix SMS"
+    },
+    {
+      "type": "sms",
+      "numero": "71500",
+      "cout_eur": 0.99,
+      "detail": "0,99 €/SMS + prix SMS"
+    },
+    {
+      "type": "sms",
+      "numero": "72500",
+      "cout_eur": 0.99,
+      "detail": "0,99 €/SMS + prix SMS"
+    },
+    {
+      "type": "sms",
+      "numero": "72525",
+      "cout_eur": 0.99,
+      "detail": "0,99 €/SMS + prix SMS. Annexe : 3 SMS pour la Session Replay, 2 SMS pour la Session complémentaire Replay."
+    },
+    {
+      "type": "sms",
+      "numero": "73030",
+      "cout_eur": 0.99,
+      "detail": "0,99 €/SMS + prix SMS"
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "Sur les box TV Orange : 0,99 € par participation (validation avec la télécommande)"
+    }
+  ],
+  "lots": [
+    {
+      "description": "Chèque de 20.000 € (vingt mille euros) – tirage du premier gagnant le lundi 17 août 2026 à 20h30, tirage du second gagnant le mardi 25 août 2026 à 20h30",
+      "valeur_eur": 20000,
+      "quantite": 2
+    }
+  ],
+  "nombre_gagnants": 2,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 90,
+    "possible": true,
+    "delai": "Demande à envoyer exclusivement par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi). Remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande, par virement bancaire.",
+    "adresse": "Remboursement Jeux TF1, H2A TRANSPERFECT CONNECT, 1 quai Gabriel Péri, 94340 JOINVILLE-LE-PONT",
+    "modalites": "Sont remboursés les frais de participation (base du montant figurant sur la facture ou le relevé détaillé, surcoûts éventuels compris), les frais d'affranchissement (tarif Lettre verte en vigueur) et les frais d'impression (0,05 € TTC par page, recto-verso = 1 page ; pages sans rapport avec la demande non remboursées). Une seule demande suffit pour l'ensemble des participations aux Jeux. Justificatifs : RIB complet (IBAN et BIC) au nom du titulaire de la facture ; copie de la page de la facture/du relevé détaillé avec les coordonnées complètes du titulaire et le numéro de ligne (ou pages du contrat si absentes) ; uniquement les pages faisant apparaître les numéros composés, dates, heures et montants facturés. Pour les cartes prépayées : relevé de consommation de l'opérateur. Aucun remboursement pour les accès via abonnement forfaitaire/illimité (Internet, SMS illimités). Toute demande incomplète, illisible, erronée ou hors délai est automatiquement rejetée."
+  },
+  "source_url": "https://photos.tf1.fr/0/0/reglement-general-annexe-le-jeu-des-serires-de-tf1-2026_10-bis-dec0b4-294e63-0@1x.pdf",
+  "source_hash": "9c0285f77322798b48bec82fa25f753ff5e3966b623390944c097768c958f4fb",
+  "extrait_le": "2026-12-18T16:20:56.169Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Deux tirages au sort distincts (17 et 25 août 2026). Sessions Antenne et Replay du 2 juillet au 25 août 2026."
+  ]
+}

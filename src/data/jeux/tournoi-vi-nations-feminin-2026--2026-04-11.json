@@ -1,0 +1,55 @@
+{
+  "emission": "Tournoi VI Nations Féminin 2026",
+  "emission_slug": "tournoi-vi-nations-feminin-2026",
+  "chaine": "France 2",
+  "organisateur": "FRANCE TELEVISIONS DISTRIBUTION",
+  "titre": "Session du 11 avril au 17 mai 2026",
+  "date_debut": "2026-04-11",
+  "date_fin": "2026-05-17",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3435",
+      "cout_eur": 0.99,
+      "detail": "Audiotel : service 0.99€ TTC/appel + prix appel. Suivre les modalités énoncées par le chroniqueur, répondre à la question posée à l'antenne et/ou sur le serveur téléphonique de FRANCE TELEVISIONS DISTRIBUTION puis laisser ses coordonnées téléphoniques. Téléphone muni des touches numériques, étoile (*) et dièse (#)."
+    },
+    {
+      "type": "sms",
+      "numero": "73003",
+      "cout_eur": 0.99,
+      "detail": "0.99€ TTC/envoi + prix d'1 sms. Suivre les modalités énoncées par le chroniqueur et/ou répondre à la question posée à l'antenne ou sur le serveur téléphonique puis laisser ses coordonnées téléphoniques. Plusieurs SMS à envoyer dans un ordre défini, en attendant l'accusé de réception entre chaque message."
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "IPTV Box Orange : service 0,99€ TTC/transaction. À l'apparition d'un pop-up à l'antenne, appuyer sur la touche « OK » de la télécommande de la Box, répondre à la question et laisser ses coordonnées téléphoniques."
+    }
+  ],
+  "lots": [
+    {
+      "description": "2 000 €/mois pendant 1 an, soit un total de 24 000 € ; versement en une seule fois par virement bancaire dans un délai de 3 mois après réception du RIB, sous réserve des justificatifs de l'article 4. Tirage au sort le 17/05/2026.",
+      "valeur_eur": 24000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": null,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 70,
+    "possible": true,
+    "delai": "La demande de remboursement devra être faite au maximum 70 jours après la date de participation, cachet de la poste faisant foi. Remboursement par virement bancaire dans un délai de 3 (trois) à 6 (six) mois à compter de la réception de l'ensemble des justificatifs demandés.",
+    "adresse": "France Télévisions - Service Téléspectateurs, Jeux antenne « Tournoi des 6 Nations Féminin » - RIB, TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalites": "Frais remboursés : affranchissement (demande de règlement et de remboursement, au tarif lent en vigueur), frais de participation par téléphone, par sms et depuis l'IPTV. Un seul remboursement par participant, appel, foyer (même nom, même adresse) ; un seul joueur par courrier. La demande doit être accompagnée d'un RIB, de la facture détaillée de l'opérateur téléphonique, du numéro de téléphone personnel utilisé, du jour, de la date et de l'heure de l'appel sur les serveurs interactifs de FRANCE TELEVISIONS DISTRIBUTION. Pour un appel depuis un mobile avec carte prépayée/recharge : RIB, copie recto/verso de la carte prépayée ou de la télé-recharge utilisée, avec date et heure de la participation. Demandes incomplètes, hors délai ou abusives nulles/non prises en considération."
+  },
+  "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A8glement%20du%20jeu%20Tournoi%20des%206%20nations%20%20feminin%202026%20%20vscp%20IDFACTO.pdf",
+  "source_hash": "16649a5d7e250b784d886b085f977bcff343a00c668555c3a2ccbcc98853edae",
+  "extrait_le": "2026-12-18T16:06:32.496Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Dotation présentée comme une rente (2 000 €/mois pendant 1 an) mais versée en une seule fois",
+    "Le gagnant doit envoyer ses justificatifs (dont RIB) sous 10 jours (ouvrés selon l'article 4) à compter du tirage au sort, sinon il est destitué de son gain",
+    "Possibilité de « rebond » pour multiplier ses chances de tirage au sort"
+  ]
+}

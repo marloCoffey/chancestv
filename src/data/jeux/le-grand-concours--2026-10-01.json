@@ -1,0 +1,53 @@
+{
+  "emission": "Le Grand Concours",
+  "emission_slug": "le-grand-concours",
+  "chaine": "TF1",
+  "organisateur": "e-TF1 (SAS au capital de 1.000.000 €, RCS Nanterre 428 155 691, 1 quai du Point du Jour 92100 Boulogne-Billancourt)",
+  "titre": "Session complémentaire du 1er octobre 2026 (6.000 €)",
+  "date_debut": "2026-10-01",
+  "date_fin": "2026-10-01",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3680",
+      "cout_eur": 0.99,
+      "detail": "1 appel au 3680 (session antenne) : service 0,99€/appel + prix appel"
+    },
+    {
+      "type": "sms",
+      "numero": "71414",
+      "cout_eur": 0.99,
+      "detail": "2 SMS au 71414 (sessions antenne et complémentaire) : 0,99€/SMS + prix SMS. Envoi d'une réponse ou d'un mot-clé selon les indications à l'antenne ; il faut attendre la réponse de chaque message avant d'envoyer le suivant."
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "Sur les box TV d'Orange (sessions antenne et complémentaire) : 0,99€ par participation"
+    }
+  ],
+  "lots": [
+    {
+      "description": "1 chèque de six mille euros (6.000€) – tirage au sort en fin d'émission du 1er octobre 2026",
+      "valeur_eur": 6000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 90,
+    "possible": true,
+    "delai": "Demande à envoyer par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi). Remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande, par virement bancaire.",
+    "adresse": "Remboursements Jeux TF1, H2A transperfect connect, 1 QUAI GABRIEL PERI, 94 340 JOINVILLE LE PONT",
+    "modalites": "Frais de participation remboursés sur la base de la facture ou du relevé détaillé (surcoûts inclus), ainsi que les frais d'affranchissement (tarif Lettre verte) et d'impression (0,05 € TTC par page, recto-verso = 1 page). Justificatifs exigés : RIB complet (IBAN et BIC) au nom du titulaire de la facture ; copie de la page de la facture indiquant les coordonnées complètes du titulaire et le numéro de téléphone, et des pages du relevé détaillé montrant les numéros composés, date/heure et montants facturés (cartes prépayées : relevé de l'opérateur ; contrat si la 1re page ne montre pas les coordonnées). Une seule demande suffit pour l'ensemble des jeux. Aucun remboursement pour les abonnements forfaitaires/illimités (internet illimité, SMS illimités). Demande incomplète, illisible, hors délai ou erronée : rejetée automatiquement. L'organisateur peut ne pas donner suite aux demandes frauduleuses ou manifestement abusives."
+  },
+  "source_url": "https://photos.tf1.fr/0/0/reglement-general-annexe-le-grand-concours-05-11-2026-ee6242-8abe0f-0@1x.pdf",
+  "source_hash": "c870667a5b66124fb8fdbfa0e9637dc32186a49f96157452f9d2c49a2b3f42e5",
+  "extrait_le": "2026-12-18T16:23:43.424Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Session complémentaire : participation via 2 SMS au 71414 ou box TV Orange (pas d'appel 3680)."
+  ]
+}

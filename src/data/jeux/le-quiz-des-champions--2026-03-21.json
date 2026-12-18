@@ -1,0 +1,63 @@
+{
+  "emission": "Le Quiz des champions",
+  "emission_slug": "le-quiz-des-champions",
+  "chaine": "France 2",
+  "organisateur": "FRANCE TELEVISIONS DISTRIBUTION",
+  "titre": "Session du 21 mars 2026",
+  "date_debut": "2026-03-21",
+  "date_fin": "2026-03-21",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3632",
+      "cout_eur": 0.99,
+      "detail": "Audiotel : suivre les modalités énoncées par l'animatrice à l'antenne et sur le serveur téléphonique de FRANCE TELEVISIONS DISTRIBUTION, puis laisser ses coordonnées téléphoniques. Téléphone muni des touches numériques, étoile (*) et dièse (#). Coût : 0,99 € TTC/appel + prix appel."
+    },
+    {
+      "type": "appel",
+      "numero": "3223",
+      "cout_eur": 1.5,
+      "detail": "Audiotel : après avoir suivi les modalités du serveur 3632, saisir le code puis laisser ses coordonnées téléphoniques pour multiplier une participation (rebond). Téléphone muni des touches numériques, étoile (*) et dièse (#). Coût : 1,50 € TTC/appel + prix appel."
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "IPTV Box Orange : à l'apparition d'un pop-up à l'antenne, appuyer sur « OK » de la télécommande de la Box, répondre à la question et laisser ses coordonnées téléphoniques. Coût : 0,99 € TTC/transaction."
+    },
+    {
+      "type": "sms",
+      "numero": "7 3003",
+      "cout_eur": 0.99,
+      "detail": "Suivre les modalités énoncées par l'animatrice à l'antenne et sur le serveur téléphonique, puis laisser ses coordonnées téléphoniques. Plusieurs SMS à envoyer dans un ordre défini, en attendant l'accusé de réception entre chaque message. Coût : 0,99 € TTC/envoi + prix d'1 SMS."
+    }
+  ],
+  "lots": [
+    {
+      "description": "10 000 € versés en un seul versement par virement bancaire (tirage au sort le 21/03/2026)",
+      "valeur_eur": 10000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 70,
+    "possible": true,
+    "delai": "Demande au maximum 70 jours après la date de participation, cachet de la poste faisant foi. Remboursement par virement bancaire dans un délai de 3 (trois) à 6 (six) mois à compter de la réception de l'ensemble des justificatifs demandés.",
+    "adresse": "France Télévisions - Service Téléspectateurs, Jeux antenne « le quiz des champions », TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalites": "Frais remboursés : affranchissement (demande de règlement et de remboursement, au tarif lent en vigueur), frais de participation par téléphone, par SMS et depuis l'IPTV. Un seul remboursement par participant, appel, foyer, même nom, même adresse ; un seul joueur par courrier. Justificatifs : RIB ; facture détaillée de l'opérateur téléphonique faisant apparaître le numéro utilisé, la date et l'heure de l'appel ou du SMS ; pour un mobile avec carte prépayée/recharge, copie recto/verso de la carte prépayée ou de la télé-recharge avec date et heure de participation. Demandes incomplètes, hors délai, non conformes ou manifestement abusives : nulles/non prises en considération."
+  },
+  "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A9glement%20Le%20quiz%20des%20champions%20210326-%20vscp.pdf",
+  "source_hash": "d30261ed28bcebc4c06dac9a56ae10d78d3c774c8e87c83a3bb456a99920fcd7",
+  "extrait_le": "2026-12-18T16:24:24.037Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Gain évolutif : le gain est susceptible d'évoluer tout au long du programme ; seul le gain final annoncé en fin de programme fait foi (10 000 € est le montant indiqué en annexe).",
+    "Diffusion sur France 2 le samedi 21 mars 2026 à partir de 21h09 ; rediffusions exclues.",
+    "Le gagnant doit envoyer les justificatifs sous 10 jours ouvrés suivant le tirage, sous peine de perdre son gain.",
+    "Versement par virement sous réserve de bonne réception du RIB, dans un délai de 3 mois à compter de la réception de tous les éléments demandés à l'article 4.",
+    "Tirage annulé en cas de déprogrammation ou de non-diffusion complète de la promotion du Jeu."
+  ]
+}

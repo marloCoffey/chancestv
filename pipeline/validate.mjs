@@ -66,6 +66,28 @@ export function controler(jeu, { doutes = [], emissionsConnues = new Set(), exis
   return raisons;
 }
 
+/**
+ * Deux versions d'une même session sont jugées identiques si les informations utiles au joueur
+ * n'ont pas changé (dates, coûts, lots, gagnants, délai et adresse de remboursement).
+ * Évite qu'un nouveau règlement qui reprend les sessions passées ne réécrive les fiches
+ * pour de simples différences de formulation.
+ */
+export function memesEssentiels(a, b) {
+  const norm = (t) => (t ?? '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const cle = (j) =>
+    JSON.stringify([
+      j.date_debut ?? null,
+      j.date_fin ?? null,
+      [...new Set((j.modes_participation ?? []).map((m) => m.cout_eur ?? null))].sort(),
+      (j.lots ?? []).map((l) => [l.valeur_eur ?? null, l.quantite ?? null]).sort(),
+      j.nombre_gagnants ?? null,
+      j.remboursement?.possible ?? null,
+      j.remboursement?.delai_jours ?? null,
+      norm(j.remboursement?.adresse),
+    ]);
+  return cle(a) === cle(b);
+}
+
 async function main() {
   let fichiers = [];
   try {
@@ -78,6 +100,14 @@ async function main() {
 
   const publies = await readdir(DATA).catch(() => []);
   const emissionsConnues = new Set(publies.map((f) => f.split('--')[0]));
+  // Nom d'affichage déjà utilisé pour chaque émission (évite « SLAM » à côté de « Slam »)
+  const nomsConnus = new Map();
+  for (const f of publies) {
+    const slug = f.split('--')[0];
+    if (nomsConnus.has(slug) || !f.endsWith('.json')) continue;
+    const j = await lireJson(path.join(DATA, f), null);
+    if (j?.emission) nomsConnus.set(slug, j.emission);
+  }
   const publiees = [];
   const relecture = [];
   let ignorees = 0;
@@ -86,7 +116,8 @@ async function main() {
     const { jeu, doutes } = await lireJson(path.join(OUT, f));
     const existant = await lireJson(path.join(DATA, f), null);
 
-    if (existant && memeContenu(existant, jeu)) {
+    if (nomsConnus.has(jeu.emission_slug)) jeu.emission = nomsConnus.get(jeu.emission_slug);
+    if (existant && (memeContenu(existant, jeu) || memesEssentiels(existant, jeu))) {
       ignorees++;
       continue;
     }

@@ -1,0 +1,55 @@
+{
+  "emission": "The floor à la conquête du sol",
+  "emission_slug": "the-floor-a-la-conquete-du-sol",
+  "chaine": "France 2",
+  "organisateur": "FRANCE TELEVISIONS DISTRIBUTION",
+  "titre": "Session du 26/09/26",
+  "date_debut": "2026-09-26",
+  "date_fin": "2026-09-26",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3632",
+      "cout_eur": 0.99,
+      "detail": "Audiotel : 0.99€ TTC/appel + prix appel. Suivre les modalités énoncées par l'animateur à l'antenne et/ou sur le serveur téléphonique, puis laisser ses coordonnées téléphoniques. Téléphone muni des touches numériques, étoile (*) et dièse (#)."
+    },
+    {
+      "type": "sms",
+      "numero": "7 3003",
+      "cout_eur": 0.99,
+      "detail": "0.99€ TTC/envoi + prix d'1 sms. Plusieurs messages à envoyer dans un ordre défini, en attendant l'accusé de réception de la plateforme entre chaque SMS."
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "IPTV Box Orange : 0,99€ TTC/transaction. À l'apparition d'un pop-up à l'antenne, appuyer sur « OK » de la télécommande de la Box, répondre à la question et laisser ses coordonnées téléphoniques."
+    }
+  ],
+  "lots": [
+    {
+      "description": "1 500 € /mois pendant 1 an (tirage le 26/09/26), versé en un seul virement de la totalité du gain dans un délai de 3 mois après réception du RIB",
+      "valeur_eur": null,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 70,
+    "possible": true,
+    "delai": "Demande au maximum 70 jours après la date de la participation, cachet de la poste faisant foi ; remboursement par virement bancaire dans un délai de 3 (trois) à 6 (six) mois à compter de la réception de l'ensemble des justificatifs demandés.",
+    "adresse": "France Télévisions - Service Téléspectateurs, Jeux antenne « TLMVPSP », TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalites": "Frais remboursés : affranchissement (demande de règlement et de remboursement, au tarif lent en vigueur), participation par téléphone, par sms, depuis l'IPTV. Un seul remboursement par participant, appel, foyer, même nom, même adresse ; un seul joueur par courrier. Justificatifs : RIB au nom et adresse du gagnant.e produit par l'organisme bancaire (toute rature, flou, inscription manuelle entraîne le rejet) ; facture détaillée de l'opérateur téléphonique faisant apparaître nom, prénom, numéro utilisé, date et heure de l'appel ou du SMS ; pour mobile carte prépayée/recharge : copie recto/verso de la carte ou télé-recharge avec date et heure. Demandes incomplètes, hors délai, non conformes ou manifestement abusives : nulles/non prises en considération."
+  },
+  "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A9glement%20A%20LA%20CONQUETE%20DU%20SOL%20septembre%20octobre%20%202026-%20vscp%20IDFACTO.pdf",
+  "source_hash": "be060578afc62de6f61e3f645aa8e69915884f68ca07d2f084be15e4fcd3fbb2",
+  "extrait_le": "2026-12-18T16:22:42.336Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Gain susceptible d'évoluer pendant l'émission : seul le gain final annoncé lors de la diffusion fait foi",
+    "Total non chiffré dans le règlement",
+    "Justificatifs sous 10 jours ouvrés"
+  ]
+}

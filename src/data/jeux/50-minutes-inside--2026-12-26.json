@@ -1,0 +1,54 @@
+{
+  "emission": "50 Minutes Inside",
+  "emission_slug": "50-minutes-inside",
+  "chaine": "TF1",
+  "organisateur": "e-TF1 (Société par Actions Simplifiée, RCS Nanterre 428 155 691, 1 quai du Point du Jour 92100 Boulogne-Billancourt)",
+  "titre": "Jeu au 03/12/26 – 5.000€ + 1.000€ par enfant – tirage du samedi 26 décembre 2026",
+  "date_debut": "2026-12-26",
+  "date_fin": "2026-12-26",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3680",
+      "cout_eur": 0.99,
+      "detail": "Session Antenne : 1 appel au 3680. Service 0,99€/appel + prix appel."
+    },
+    {
+      "type": "sms",
+      "numero": "71414",
+      "cout_eur": 0.99,
+      "detail": "Session Antenne : 2 SMS au 71414 ; Session(s) Complémentaire(s) : 2 SMS au 71414. 0,99€/SMS + prix SMS."
+    }
+  ],
+  "lots": [
+    {
+      "description": "Un chèque de cinq mille euros (5.000€) – tirage au sort le samedi 26 décembre 2026 après 50 MN INSIDE LE MAG sur TF1",
+      "valeur_eur": 5000,
+      "quantite": 1
+    },
+    {
+      "description": "Un chèque de mille euros (1.000€) pour chaque enfant du gagnant, dans la limite de dix (10) enfants (bénéficiaires)",
+      "valeur_eur": 1000,
+      "quantite": null
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 90,
+    "possible": true,
+    "delai": "Demande par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi) ; remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande (cachet de la poste faisant foi), par virement bancaire",
+    "adresse": "Remboursement Jeux TF1, H2A TRANSPERFECT CONNECT, 1 quai Gabriel Péri, 94340 JOINVILLE-LE-PONT",
+    "modalites": "Frais de participation remboursés sur la base de la facture ou du relevé de consommation détaillé, plus frais d'affranchissement (tarif Lettre verte) et frais d'impression (0,05 € TTC par page). Justificatifs exigés : RIB complet (IBAN et BIC) au nom du titulaire de la facture ; copie de la page de facture avec coordonnées complètes du titulaire et numéro de téléphone ; page(s) du relevé détaillé faisant apparaître les numéros composés, date, heure et montants facturés ; relevé opérateur pour cartes prépayées ; page du contrat si la 1ère page ne porte pas les coordonnées. Aucun remboursement pour les abonnements forfaitaires/illimités (internet, SMS illimités). Demande incomplète, illisible, erronée ou hors délai automatiquement rejetée."
+  },
+  "source_url": "https://photos.tf1.fr/0/0/50mn-inside_regl191-jusquau-090127-c2121f-28df3e-0@1x.pdf",
+  "source_hash": "5212db2c7010f9eb6467781193cd9a21b56d421a571b322505788837affc73fe",
+  "extrait_le": "2026-12-18T16:12:07.526Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Gain évolutif : 5.000€ + 1.000€ par enfant, maximum 10 enfants (soit jusqu'à 15.000€)",
+    "Justificatifs (copies des livrets de famille et cartes d'identité) à fournir à l'étude de Maîtres Simonin, Tranchant et Guerrier ; les bénéficiaires sont ensuite contactés par l'étude",
+    "Si un bénéficiaire est mineur, le chèque de 1.000€ est établi à l'ordre de ses parents ou tuteur(s)"
+  ]
+}

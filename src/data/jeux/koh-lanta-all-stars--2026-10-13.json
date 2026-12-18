@@ -1,0 +1,105 @@
+{
+  "emission": "Koh-Lanta – All Stars",
+  "emission_slug": "koh-lanta-all-stars",
+  "chaine": "TF1",
+  "organisateur": "e-TF1 (Société par Actions Simplifiée au capital de 1.000.000 €, RCS Nanterre 428 155 691, 1 quai du Point du Jour 92100 Boulogne-Billancourt)",
+  "titre": "Tirage du 13 octobre 2026 – 5.000 € (huitième épisode)",
+  "date_debut": "2026-10-13",
+  "date_fin": "2026-10-13",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3680",
+      "cout_eur": 0.99,
+      "detail": "Session Antenne : 1 appel. Service 0,99€/appel + prix appel."
+    },
+    {
+      "type": "appel",
+      "numero": "3280",
+      "cout_eur": 0.8,
+      "detail": "Session(s) complémentaire(s) : 1 appel. Service 0,80€/minute + prix appel (tarif à la minute, pas à l'appel)."
+    },
+    {
+      "type": "appel",
+      "numero": "3480",
+      "cout_eur": 0.99,
+      "detail": "Listé à l'article 7 : Service 0,99€/appel + prix appel. Non cité dans l'annexe."
+    },
+    {
+      "type": "appel",
+      "numero": "3980",
+      "cout_eur": 0.99,
+      "detail": "Listé à l'article 7 : Service 0,99€/appel + prix appel. Non cité dans l'annexe."
+    },
+    {
+      "type": "appel",
+      "numero": "3213",
+      "cout_eur": 0.99,
+      "detail": "Listé à l'article 7 : Service 0,99€/appel + prix appel. Non cité dans l'annexe."
+    },
+    {
+      "type": "sms",
+      "numero": "71414",
+      "cout_eur": 0.99,
+      "detail": "Session Antenne et sessions complémentaires : 2 SMS. 0,99€/SMS + prix SMS."
+    },
+    {
+      "type": "sms",
+      "numero": "72525",
+      "cout_eur": 0.99,
+      "detail": "Session Antenne Streaming et sessions complémentaires Streaming : 2 SMS. 0,99€/SMS + prix SMS."
+    },
+    {
+      "type": "sms",
+      "numero": "71313",
+      "cout_eur": 0.99,
+      "detail": "Listé à l'article 7 : 0,99€/SMS + prix SMS. Non cité dans l'annexe."
+    },
+    {
+      "type": "sms",
+      "numero": "71500",
+      "cout_eur": 0.99,
+      "detail": "Listé à l'article 7 : 0,99€/SMS + prix SMS. Non cité dans l'annexe."
+    },
+    {
+      "type": "sms",
+      "numero": "72500",
+      "cout_eur": 0.99,
+      "detail": "Listé à l'article 7 : 0,99€/SMS + prix SMS. Non cité dans l'annexe."
+    },
+    {
+      "type": "sms",
+      "numero": "73030",
+      "cout_eur": 0.99,
+      "detail": "Listé à l'article 7 : 0,99€/SMS + prix SMS. Non cité dans l'annexe."
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "Sur les box TV Orange (Session Antenne et sessions complémentaires) : 0.99€ par participation."
+    }
+  ],
+  "lots": [
+    {
+      "description": "5.000 € – tirage au sort le 13 octobre 2026 lors de la diffusion du huitième épisode",
+      "valeur_eur": 5000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 90,
+    "possible": true,
+    "delai": "Demande par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi) ; remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande (cachet de la poste faisant foi), par virement bancaire.",
+    "adresse": "Remboursement Jeux TF1, H2A transperfect connect, 1 QUAI GABRIEL PERI, 94340 JOINVILLE-LE-PONT",
+    "modalites": "Frais de participation remboursés, ainsi que frais d'affranchissement (tarif Lettre verte en vigueur) et d'impression (0,05 € TTC par page, recto-verso = une page). Justificatifs exigés par voie postale : RIB complet (IBAN et BIC) au nom du titulaire de la facture ; copie de la page de la facture/relevé détaillé avec coordonnées complètes du titulaire et numéro de téléphone attribué ; page(s) faisant apparaître les numéros composés, date et heure de participation et montants facturés. Pour les cartes prépayées : relevé de consommation obtenu auprès de l'opérateur. Demande incomplète, illisible, hors délai ou erronée automatiquement rejetée. Aucun remboursement pour les accès via abonnement forfaitaire/illimité (Internet illimité, SMS illimités). Une seule demande suffit pour l'ensemble des participations aux Jeux."
+  },
+  "source_url": "https://photos.tf1.fr/0/0/reglement-general-annexe-kohlanta_all_stars_171126-v2-c611b4-9003fa-0@1x.pdf",
+  "source_hash": "87056babb4ad73317aa9ccf32dae26e10d13d0048ff1fb4df28c8aecca571f29",
+  "extrait_le": "2026-12-18T16:16:43.456Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": []
+}

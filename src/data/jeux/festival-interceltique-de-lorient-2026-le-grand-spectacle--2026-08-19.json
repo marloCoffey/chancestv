@@ -1,0 +1,57 @@
+{
+  "emission": "Festival Interceltique de Lorient 2026 – Le grand spectacle",
+  "emission_slug": "festival-interceltique-de-lorient-2026-le-grand-spectacle",
+  "chaine": "France 3",
+  "organisateur": "FRANCE TELEVISIONS DISTRIBUTION",
+  "titre": "Session du 19 août 2026",
+  "date_debut": "2026-08-19",
+  "date_fin": "2026-08-19",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3243",
+      "cout_eur": 0.99,
+      "detail": "Audiotel : 0,99 € TTC/appel + prix appel. Suivre les modalités énoncées par l'animateur à l'antenne et sur le serveur téléphonique, puis laisser ses coordonnées téléphoniques. Téléphone muni des touches numériques, étoile (*) et dièse (#)."
+    },
+    {
+      "type": "sms",
+      "numero": "73003",
+      "cout_eur": 0.99,
+      "detail": "0,99 € TTC/envoi + prix d'un SMS. Plusieurs messages à envoyer dans un ordre défini, en attendant l'accusé de réception entre chaque message."
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "IPTV Box Orange : 0,99 € TTC/transaction. À l'apparition d'un pop-up à l'antenne, appuyer sur la touche « OK » de la télécommande, répondre à la question et laisser ses coordonnées téléphoniques."
+    }
+  ],
+  "lots": [
+    {
+      "description": "2 000 € en numéraire, versés uniquement par virement bancaire dans un délai de 3 mois après réception du RIB (tirage au sort le 19 août 2026)",
+      "valeur_eur": 2000,
+      "quantite": 4
+    }
+  ],
+  "nombre_gagnants": 4,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 70,
+    "possible": true,
+    "delai": "La demande de remboursement devra être faite au maximum 70 jours après la date de participation, cachet de la poste faisant foi. Remboursement par virement bancaire dans un délai de 3 (trois) à 6 (six) mois à compter de la réception de l'ensemble des justificatifs demandés.",
+    "adresse": "France Télévisions - Service Téléspectateurs, Jeux antenne « Festival Interceltique de Lorient 2026 – Le grand spectacle », TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalités": null,
+    "modalites": "Frais remboursés : affranchissement (demande de règlement et de remboursement, au tarif lent en vigueur), frais de participation par téléphone, par SMS et depuis l'IPTV. Un seul remboursement par participant, appel, foyer, même nom, même adresse ; un seul joueur par courrier. Justificatifs : RIB ; facture détaillée de l'opérateur faisant apparaître le numéro utilisé, la date et l'heure de l'appel ou du SMS ; pour mobile carte prépayée/recharge : copie recto/verso de la carte prépayée ou de la télérecharge avec date et heure. Demandes incomplètes, abusives ou hors délai nulles."
+  },
+  "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A8glement%20du%20jeu%20Festival%20Interceltique%202026.pdf",
+  "source_hash": "fe4cf0e00a39262fece6a1317ab963b7ef0ecf086819bb1679e3f8f2ed65d1fa",
+  "extrait_le": "2026-12-18T16:25:23.878Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Le gagnant doit transmettre ses justificatifs (facture de téléphone, pièce d'identité, RIB de moins de 3 mois, attestations) dans les 10 jours ouvrés suivant le tirage au sort, dans le coffre-fort numérique de la SAS ID FACTO.",
+    "Refus d'envoyer le RIB sous 10 jours : le gagnant est destitué de son gain.",
+    "Seules les participations pendant la diffusion du 19 août 2026 comptent, pas celles lors des rediffusions ou du replay.",
+    "Option « rebond » : possibilité de multiplier ses chances en appelant le numéro communiqué en fin de participation."
+  ]
+}
