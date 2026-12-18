@@ -1,0 +1,56 @@
+{
+  "emission": "Coupe de France",
+  "emission_slug": "coupe-de-france",
+  "chaine": "France 2 et France 3",
+  "organisateur": "FRANCE TELEVISIONS DISTRIBUTION",
+  "titre": "Session du 21 décembre 2025 au 23 mai 2026 (date de la finale)",
+  "date_debut": "2025-12-21",
+  "date_fin": "2026-05-23",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3435",
+      "cout_eur": 0.99,
+      "detail": "Audiotel : 0.99€ TTC/appel + prix appel. Suivre les instructions données à l'antenne et/ou depuis le serveur téléphonique, puis laisser ses coordonnées téléphoniques. Téléphone muni des touches numériques, étoile (*) et dièse (#)."
+    },
+    {
+      "type": "sms",
+      "numero": "7 3003",
+      "cout_eur": 0.99,
+      "detail": "0.99€ TTC/envoi + prix d'1 SMS. Plusieurs messages à envoyer selon un ordre défini, en attendant l'accusé de réception entre chaque message."
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "IPTV Box Orange : 0,99€ TTC/transaction. À l'apparition d'un pop-up à l'antenne, appuyer sur la touche « OK » de la télécommande, répondre à la question et laisser ses coordonnées téléphoniques."
+    }
+  ],
+  "lots": [
+    {
+      "description": "1 500 €/mois pendant 1 an soit un total de 18 000 € (versé en une seule fois par virement bancaire dans un délai de 3 mois après réception du RIB ; tirage au sort le 23/05/26)",
+      "valeur_eur": 18000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 70,
+    "possible": true,
+    "delai": "70 jours après la date de participation, cachet de la poste faisant foi ; remboursement par virement bancaire dans un délai de 3 (trois) à 6 (six) mois à compter de la réception de l'ensemble des justificatifs demandés",
+    "adresse": "France Télévisions - Service Téléspectateurs, Jeux antenne « Coupe de France », TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalites": "Frais remboursés : affranchissement (demande de règlement et de remboursement, au tarif lent en vigueur), frais de participation par téléphone, par SMS et depuis l'IPTV. Un seul remboursement par participant, appel, foyer, même nom, même adresse ; un seul joueur par courrier. Justificatifs : RIB ; facture détaillée de l'opérateur téléphonique faisant apparaître le numéro utilisé, la date et l'heure de l'appel ou du SMS ; pour un mobile avec carte prépayée/recharge : copie recto/verso de la carte prépayée ou de la télérecharge précisant la date et l'heure. Demandes incomplètes, hors délai, non conformes ou manifestement abusives nulles/non prises en considération."
+  },
+  "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A8glement%20du%20jeu%20Coupe%20de%20France%202025%202026%20(1).pdf",
+  "source_hash": "bd189e3acdc20a6d77f97e778263e93d22f7a114fa6b35dc4d4f9af72ff8ff14",
+  "extrait_le": "2026-12-18T16:22:18.263Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Le gain est susceptible d'évoluer pendant la session : seul le gain final annoncé lors de la finale diffusée le 23/05/26 fait foi.",
+    "Le gagnant doit envoyer ses justificatifs (facture téléphonique, pièce d'identité, RIB de moins de 3 mois, attestations) dans les 10 jours ouvrés suivant le tirage au sort.",
+    "Système de « rebond » possible : appel/SMS supplémentaire pour multiplier ses chances d'être tiré au sort.",
+    "Les participations lors des rediffusions ne sont pas prises en compte."
+  ]
+}

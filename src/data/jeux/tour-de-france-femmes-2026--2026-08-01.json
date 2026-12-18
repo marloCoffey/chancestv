@@ -1,0 +1,67 @@
+{
+  "emission": "Tour de France Femmes 2026",
+  "emission_slug": "tour-de-france-femmes-2026",
+  "chaine": "France Télévisions",
+  "organisateur": "FRANCE TELEVISIONS DISTRIBUTION",
+  "titre": "Session du 1er au 9 août 2026",
+  "date_debut": "2026-08-01",
+  "date_fin": "2026-08-09",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3435",
+      "cout_eur": 0.99,
+      "detail": "Audiotel : répondre à la question posée par le commentateur et/ou sur le serveur téléphonique puis laisser ses coordonnées téléphoniques. Téléphone muni des touches numériques, étoile (*) et dièse (#). Service 0,99 € TTC/appel + prix de l'appel."
+    },
+    {
+      "type": "appel",
+      "numero": "3632",
+      "cout_eur": 0.99,
+      "detail": "Audiotel : saisir le chiffre clé communiqué lors de la participation au 3435 puis laisser ses coordonnées téléphoniques. Service 0,99 € TTC + prix de l'appel."
+    },
+    {
+      "type": "sms",
+      "numero": "7 3003",
+      "cout_eur": 0.99,
+      "detail": "Envoyer 1 ou 2 en réponse à la question posée à l'antenne par le commentateur, puis envoyer ses coordonnées téléphoniques. 0,99 € TTC/envoi + prix d'un SMS. Plusieurs SMS nécessaires ; attendre l'accusé de réception entre chaque message."
+    },
+    {
+      "type": "sms",
+      "numero": "7 3003",
+      "cout_eur": 0.99,
+      "detail": "Envoyer le mot clé TOUR proposé à l'antenne par le commentateur, puis envoyer ses coordonnées téléphoniques. 0,99 € TTC/envoi + prix d'un SMS. Plusieurs SMS nécessaires ; attendre l'accusé de réception entre chaque message."
+    },
+    {
+      "type": "autre",
+      "numero": "Box Orange",
+      "cout_eur": 0.99,
+      "detail": "IPTV : depuis une TV connectée à une Box Orange, appuyer sur la touche « OK » de la télécommande à l'apparition du pop-up à l'antenne, répondre à la question et laisser ses coordonnées téléphoniques. Service 0,99 € TTC/transaction."
+    }
+  ],
+  "lots": [
+    {
+      "description": "2 000 € / mois pendant 1 an soit 24 000 € (dotation numéraire, versement par virement bancaire dans un délai de 3 mois à compter de la réception du RIB ; tirage au sort le 09/08/2026)",
+      "quantite": 1,
+      "valeur_eur": 24000
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 70,
+    "possible": true,
+    "delai": "La demande de remboursement devra être faite au maximum 70 jours après la date de participation, cachet de la poste faisant foi. Le remboursement sera effectué par virement bancaire dans un délai de 3 (trois) à 6 (six) mois à compter de la réception de l'ensemble des justificatifs demandés.",
+    "adresse": "France Télévisions - Service Téléspectateurs, Jeux antenne « Tour de France Femmes 2026 », TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalites": "Frais remboursés : affranchissement (demande de règlement et de remboursement, au tarif lent en vigueur), frais de participation par téléphone, par SMS et depuis l'IPTV. Un seul remboursement par participant, appel, par foyer, même nom, même adresse ; un seul joueur par courrier. Justificatifs : RIB au nom et adresse du gagnant.e produit par l'organisme bancaire (toute rature, flou, inscription manuelle entraîne le rejet) ; facture détaillée de l'opérateur téléphonique (page de garde comprise) faisant apparaître nom, prénom, numéro utilisé, date et heure de l'appel ou du SMS ; pour mobile carte prépayée/recharge : copie recto/verso de la carte ou de la télérecharge avec date et heure de participation. Demandes incomplètes, hors délai ou abusives non prises en compte."
+  },
+  "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A8glement%20Tour%20de%20France%20Femmes%202026.pdf",
+  "source_hash": "94b9d6c9caebc2585eecb1d65292b15ee50e76433948426bf5f28cfeff523156",
+  "extrait_le": "2026-12-18T16:19:30.117Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Les dotations sont susceptibles d'évoluer pendant le Tour ; seules les dotations énoncées durant les étapes et l'émission « Vélo club » font foi (art. 4), et seule la dotation promue le jour du tirage au sort fait foi (art. 10).",
+    "Justificatifs à fournir sous 10 jours ouvrés suivant le tirage au sort, sinon le gagnant est destitué de son gain.",
+    "Possibilité de « rebond » : multiplication des chances de tirage au sort via un numéro audiotel/SMS communiqué en fin de participation."
+  ]
+}

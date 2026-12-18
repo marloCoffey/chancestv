@@ -1,0 +1,57 @@
+{
+  "emission": "The Voice Kids",
+  "emission_slug": "the-voice-kids",
+  "chaine": "TF1",
+  "organisateur": "e-TF1 (Société par Actions Simplifiée au capital de 1.000.000 €, RCS Nanterre 428 155 691, 1 quai du Point du Jour 92100 Boulogne-Billancourt)",
+  "titre": "Session du soir de la finale (Session complémentaire 1 du 5 au 26 septembre 2026) – 20.000 €",
+  "date_debut": "2026-09-05",
+  "date_fin": null,
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3680",
+      "cout_eur": 0.99,
+      "detail": "Session Antenne : 1 appel au 3680 : Service 0,99€/appel + prix appel"
+    },
+    {
+      "type": "sms",
+      "numero": "71414",
+      "cout_eur": 0.99,
+      "detail": "Sessions Antenne et complémentaires : 2 SMS au 71414 : 0,99€/SMS + prix SMS"
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "Sur les box TV d'Orange (Sessions Antenne et complémentaires) : 0.99€ par participation"
+    }
+  ],
+  "lots": [
+    {
+      "description": "Chèque de vingt mille euros (20.000€) – tirage au sort au cours de l'émission le soir de la finale (date de la finale non précisée)",
+      "valeur_eur": 20000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 90,
+    "possible": true,
+    "delai": "Demande à envoyer exclusivement par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi) ; remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande, par virement bancaire.",
+    "adresse": "Remboursement Jeux TF1, H2A TELEMARKETING, 21 Rue de Stalingrad, 94110 ARCUEIL",
+    "modalites": "Remboursement des frais de participation, ainsi que des frais d'affranchissement (tarif Lettre verte en vigueur) et d'impression (0,05 € TTC par page, recto-verso = une page ; pages sans rapport avec la demande non remboursées). Justificatifs exigés : RIB complet (IBAN et BIC) au nom du titulaire de la facture/relevé ; copie de la page de la facture et du relevé détaillé avec coordonnées complètes du titulaire et numéro de téléphone ; pages faisant apparaître les numéros composés, date et heure de participation et montants facturés (relevé de consommation de l'opérateur pour les cartes prépayées/télé-recharges ; pages du contrat si la 1re page n'indique pas les coordonnées complètes). Aucun remboursement pour les abonnements forfaitaires/illimités (internet, SMS illimités). Demande incomplète, illisible, hors délai ou non conforme : rejetée automatiquement. Une seule demande suffit pour l'ensemble des participations aux jeux de la Société Organisatrice.",
+    "}": null
+  },
+  "source_url": "https://photos.tf1.fr/0/0/reglement-du-jeu-the-voice-kids-2026-n23-f1e7a2-289cc9-0@1x.pdf",
+  "source_hash": "68d7fbe66c180dae47a0e5d289ad88acc25066a68f8ed5c83f507429e4c2e058",
+  "extrait_le": "2026-12-18T16:14:19.608Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Modalité du Jeu au 01/09/2026",
+    "Session Antenne : le soir de la finale",
+    "Session Complémentaire 1 : du samedi 05 septembre 2026 au samedi 26 septembre 2026 (la date de début 2026-09-05 correspond à cette session complémentaire)",
+    "Date de la finale non indiquée"
+  ]
+}

@@ -3,59 +3,58 @@
   "emission_slug": "star-academy",
   "chaine": "TF1",
   "organisateur": "e-TF1",
-  "titre": "Prime du 10 octobre 2026",
+  "titre": "Sessions du 10 octobre 2026 au 2 janvier 2027 – 4000€ par mois pendant 25 mois",
   "date_debut": "2026-10-10",
-  "date_fin": "2026-10-10",
+  "date_fin": "2027-01-02",
   "modes_participation": [
     {
       "type": "appel",
       "numero": "3213",
       "cout_eur": 0.99,
-      "detail": "0,99 € TTC par appel + prix de l'appel"
+      "detail": "Sessions Antenne et replay : 1 appel au 3213. Service 0,99€/appel + prix appel (TTC)."
     },
     {
       "type": "sms",
       "numero": "72525",
-      "cout_eur": 1.98,
-      "detail": "2 SMS par participation : 2 × 0,99 € TTC + prix des SMS"
+      "cout_eur": 0.99,
+      "detail": "Sessions Antenne, replay, complémentaires, TF1+ et complémentaires TF1+ : 2 SMS au 72525. 0,99€/SMS + prix SMS (TTC), soit 2 SMS par participation."
     },
     {
       "type": "autre",
       "numero": null,
       "cout_eur": 0.99,
-      "detail": "Box TV Orange : 0,99 € TTC par participation"
+      "detail": "Sur les box TV Orange (Sessions Antenne et Complémentaires) : 0.99€ par participation."
     },
     {
       "type": "appel",
       "numero": "3280",
-      "cout_eur": null,
-      "detail": "Sessions complémentaires : 0,80 € TTC par minute + prix de l'appel"
+      "cout_eur": 0.8,
+      "detail": "Sessions complémentaires : 1 appel au 3280. Service 0,80€/minute + prix appel (TTC)."
     }
   ],
   "lots": [
     {
-      "description": "25 000 € (tirage du 10/10/26)",
-      "valeur_eur": 25000,
+      "description": "4000€ par mois pendant 25 mois, versés sous forme d'un chèque de 100.000€ (cent mille euros). Tirage au sort le 2 janvier 2027.",
+      "valeur_eur": 100000,
       "quantite": 1
     }
   ],
   "nombre_gagnants": 1,
   "participation_gratuite": null,
   "remboursement": {
-    "possible": true,
-    "delai": "Demande à envoyer par courrier au plus tard 90 jours après la date de la première participation (cachet de la poste faisant foi). Une seule demande couvre toutes les participations aux jeux d'e-TF1 jusqu'à 90 jours. Remboursement par virement dans un délai maximal de 6 mois.",
     "delai_jours": 90,
+    "possible": true,
+    "delai": "Demande à envoyer exclusivement par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi). Remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande (cachet de la poste faisant foi), par virement bancaire.",
     "adresse": "Remboursement Jeux TF1, H2A TRANSPERFECT CONNECT, 1 quai Gabriel Péri, 94340 JOINVILLE-LE-PONT",
-    "modalites": "Sont remboursés les frais de participation (sur la base du montant facturé), l'affranchissement au tarif Lettre verte et l'impression (0,05 € par page). Joindre : un RIB complet (IBAN et BIC) au nom du titulaire de la ligne ; la page de la facture avec les coordonnées complètes du titulaire et le numéro de ligne ; uniquement les pages du relevé détaillé où figurent les numéros composés pour jouer, avec date, heure et montant. Pour une carte prépayée, demander un relevé de consommation à l'opérateur. Selon le règlement, un accès via un forfait illimité (SMS ou internet illimités) ne donne lieu à aucun remboursement. Toute demande incomplète ou hors délai est rejetée."
+    "modalites": "Sont remboursés les frais de participation (sur la base de la facture ou du relevé de consommation détaillé, surcoûts éventuels inclus), les frais d'affranchissement (tarif Lettre verte en vigueur) et d'impression (0,05 € TTC par page, recto-verso = 1 page ; pages sans rapport avec la demande non remboursées). Justificatifs exigés : RIB complet (IBAN et BIC) au nom du titulaire de la facture ; copie de la page de la facture/relevé détaillé avec coordonnées complètes du titulaire (nom, prénom, adresse) et numéro de téléphone (sinon pages du contrat avec l'opérateur) ; page(s) de la facture et du relevé détaillé montrant les numéros composés, dates et heures de participation et montants facturés. Pour les cartes prépayées/télé-recharge : relevé de consommation obtenu auprès de l'opérateur. Pas de remboursement pour les accès via abonnement forfaitaire/illimité (Internet illimité, SMS illimités). Demande hors délai, incomplète, illisible, inexploitable ou erronée automatiquement rejetée. Une seule demande suffit pour l'ensemble des participations aux Jeux."
   },
-  "source_url": "https://www.tf1.fr/tf1/gagnants-reglements-remboursement-des-jeux-tv/news#reglement-star-academy-n3",
-  "source_hash": "674fe56e667473229c6e65d8e8acc02df3523ad060f2d5b81ddd5df62d6ded52",
-  "extrait_le": "2026-12-13T20:15:00.000Z",
+  "source_url": "https://photos.tf1.fr/0/0/reglement-general-et-annexe-des-jeux-star-academy-2026_2027-4-580f0f-cbc3ba-0@1x.pdf",
+  "source_hash": "8fec2699b6b3d77c9127c75cdb11c27ca79b129c68c54603d9da48a9db66e220",
+  "extrait_le": "2026-12-18T16:17:50.805Z",
   "verification": "humaine",
   "confiance": {},
   "alertes": [
-    "Participation par SMS : 2 messages à 0,99 € chacun, soit 1,98 € par participation (hors prix des SMS).",
-    "Une seule participation effective par question est retenue pour le tirage, quel que soit le moyen utilisé : rejouer à la même question n'ajoute pas de chance.",
-    "Exception : ce jeu est ouvert au replay pour certaines sessions (indiquées dans le règlement)."
+    "Gain présenté comme une rente (4000€ par mois pendant 25 mois) mais le règlement indique un chèque de 100.000€.",
+    "Session complémentaire : du 10/10/2026 au 26/12/2026 ; session Antenne : du 27 décembre 2026 au 2 janvier 2027 durant le prime, prime du 2 janvier 2027."
   ]
 }

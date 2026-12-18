@@ -1,0 +1,172 @@
+{
+  "emission": "Tout le monde veut prendre sa place",
+  "emission_slug": "tout-le-monde-veut-prendre-sa-place",
+  "chaine": "France 2",
+  "organisateur": "FRANCE TELEVISIONS DISTRIBUTION",
+  "titre": "Session du 29 novembre au 26 décembre 2026 (tirages en décembre)",
+  "date_debut": "2026-11-29",
+  "date_fin": "2026-12-26",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3632",
+      "cout_eur": 0.99,
+      "detail": "Audiotel : 0.99€ TTC/appel + prix de l'appel. Suivre les modalités énoncées par l'animateur à l'antenne et/ou sur le serveur téléphonique, puis laisser ses coordonnées téléphoniques. Le téléphone doit avoir les touches numériques, étoile (*) et dièse (#)."
+    },
+    {
+      "type": "sms",
+      "numero": "7 21 21",
+      "cout_eur": 0.99,
+      "detail": "0.99€ TTC/envoi + prix d'1 SMS. Plusieurs SMS à envoyer dans l'ordre défini par l'organisateur, en attendant l'accusé de réception entre chaque message."
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "IPTV Box Orange (TV connectée) : service 0,99€ TTC/transaction. Appuyer sur la touche « OK » de la télécommande à l'apparition du pop-up à l'antenne, répondre à la question et laisser ses coordonnées téléphoniques."
+    }
+  ],
+  "lots": [
+    {
+      "description": "01/12/2026 : 7 000 €",
+      "valeur_eur": 7000,
+      "quantite": 1
+    },
+    {
+      "description": "02/12/2026 : 6 000 €",
+      "valeur_eur": 6000,
+      "quantite": 1
+    },
+    {
+      "description": "03/12/2026 : 5 000 €",
+      "valeur_eur": 5000,
+      "quantite": 1
+    },
+    {
+      "description": "04/12/2026 : 1 TV 4K QLED Xiaomi A Pro 65 165 cm 4K UHD 2026 Gris anthracite (valeur Fnac 560 € TTC au 27/11/26) ou modèle équivalent selon disponibilité ; contrepartie financière possible de 500 € au choix du gagnant",
+      "valeur_eur": 560,
+      "quantite": 5
+    },
+    {
+      "description": "06/12/2026 : 10 000 €",
+      "valeur_eur": 10000,
+      "quantite": 1
+    },
+    {
+      "description": "07/12/2026 : 1 Système Home Cinéma Sony Bravia Theatre Quad Dolby Atmos Bluetooth Gris (valeur indicative Fnac au 27/11/26 : 1 999 € TTC) ou modèle équivalent",
+      "valeur_eur": 1999,
+      "quantite": null
+    },
+    {
+      "description": "07/12/2026 : 1 Vidéoprojecteur portable Xgimi Elfin Flip Laser 4K Marro (valeur indicative Fnac au 27/11/26 : 999 € TTC) ou modèle équivalent. Contrepartie financière possible fixée à 2 500 € au choix du gagnant.",
+      "valeur_eur": 999,
+      "quantite": null
+    },
+    {
+      "description": "08/12/2026 : voyage(s) pendant 1 an au choix du gagnant, valeur totale de 8 000 € (versée sous forme de virement numéraire)",
+      "valeur_eur": 8000,
+      "quantite": 1
+    },
+    {
+      "description": "09/12/2026 : l'année de naissance du gagnant en euros multipliée par 5",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "10/12/2026 : 1 console de jeux au choix : PS5 (réf. 9323623 ; 649.99 € TTC) ou Switch 2 (réf. 9307903 ; 429.98 € TTC) ; contrepartie financière possible dont le montant n'est pas précisé",
+      "valeur_eur": null,
+      "quantite": 5
+    },
+    {
+      "description": "10/12/2026 : 6e gagnant, lot non décrit dans le texte (le tableau indique 3 000 € pour le 10)",
+      "valeur_eur": 3000,
+      "quantite": 1
+    },
+    {
+      "description": "11/12/2026 : 5 000 € + 1 000 € par enfant (descendant direct, dans la limite de 4, soit 9 000 € maximum ; copie certifiée conforme du livret de famille exigée)",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "11/12/2026 : 3 000 €",
+      "valeur_eur": 3000,
+      "quantite": 1
+    },
+    {
+      "description": "13/12/2026 (gagnant issu de la session des 12 et 13 décembre) : 1 voiture électrique d'une valeur de 21 600 € + 1 an d'énergie estimée à 900 €, remplacée par une contrepartie financière de 22 500 €",
+      "valeur_eur": 22500,
+      "quantite": 1
+    },
+    {
+      "description": "14/12/2026 : 6 000 €",
+      "valeur_eur": 6000,
+      "quantite": 1
+    },
+    {
+      "description": "15/12/2026 : 5 000 €",
+      "valeur_eur": 5000,
+      "quantite": 1
+    },
+    {
+      "description": "16/12/2026 : 1 500 € chacun",
+      "valeur_eur": 1500,
+      "quantite": 5
+    },
+    {
+      "description": "17/12/2026 : 10 000 €",
+      "valeur_eur": 10000,
+      "quantite": 1
+    },
+    {
+      "description": "17/12/2026 : 3 000 €",
+      "valeur_eur": 3000,
+      "quantite": 1
+    },
+    {
+      "description": "18/12/2026 : voyage en Laponie d'une valeur totale de 7 000 € (versée sous forme de virement numéraire)",
+      "valeur_eur": 7000,
+      "quantite": 1
+    },
+    {
+      "description": "24/12/2026 : 3 000 €",
+      "valeur_eur": 3000,
+      "quantite": 1
+    },
+    {
+      "description": "26/12/2026 : 3 000 €",
+      "valeur_eur": 3000,
+      "quantite": 1
+    },
+    {
+      "description": "26/12/2026 (gagnant issu de la session du 29/11 au 26/12/26) : 10 000 €/mois pendant 1 an (gain évolutif, total non chiffré)",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "31/12/2026 : 2 027 € chacun",
+      "valeur_eur": 2027,
+      "quantite": 10
+    }
+  ],
+  "nombre_gagnants": null,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 70,
+    "possible": true,
+    "delai": "La demande de remboursement devra être faite au maximum 70 jours après la date de participation, cachet de la poste faisant foi. Le remboursement sera effectué par virement bancaire dans un délai de 3 (trois) à 6 (six) mois à compter de la réception de l'ensemble des justificatifs demandés.",
+    "adresse": "France Télévisions - Service Téléspectateurs, Jeux antenne « TLMVPSP », TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalites": "Frais remboursés : affranchissement (demande de règlement et de remboursement, au tarif lent en vigueur), frais de participation par téléphone, par SMS et depuis l'IPTV. Un seul remboursement par participant, appel, foyer (même nom, même adresse) ; une demande par courrier ne doit concerner qu'un seul joueur. Pièces exigées : RIB au nom et adresse du/de la gagnant.e produit par l'organisme bancaire (toute rature, flou, inscription manuelle entraîne le rejet) ; facture détaillée de l'opérateur téléphonique (dans sa globalité) faisant apparaître nom, prénom, numéro utilisé ainsi que la date et l'heure de l'appel ou du SMS ; pour un mobile avec carte prépayée/recharge, copie recto/verso de la carte ou de la télé-recharge précisant la date et l'heure de la participation. Demandes incomplètes, hors délai, non conformes ou manifestement abusives rejetées/nulles. Le règlement est envoyé gratuitement sur simple demande."
+  },
+  "source_url": "https://static.francetelevisions.fr/inline-images/13%20-%20REGLEMENT%20%20%20tlmvpsp-du%2029%20novembre%20au%2031%20decembre%202026.pdf",
+  "source_hash": "92e8d1dbda3dd4370d5730ce7ab96e34303e488f8d626548df13d98f33dd842e",
+  "extrait_le": "2026-12-18T16:19:17.217Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Seules les dotations et valeurs finales présentées dans l'émission font foi ; en cas de changement d'ordre de présentation des lots, seul le lot présenté le jour de la diffusion fait foi.",
+    "Gain évolutif du 26/12 : seul le gain final annoncé dans l'émission du 26/12/2026 fait foi ; versé en un unique virement.",
+    "Lots matériels : livraison en France métropolitaine uniquement ; lot définitivement perdu en cas de retour pour adresse erronée ou absence (2 passages) ; remplacement possible par une référence équivalente.",
+    "Dates de tirage : 01, 02, 03, 04, 06, 07, 08, 09, 10, 11, 13, 14, 15, 16, 17, 18, 24, 26 et 31 décembre 2026.",
+    "Virement bancaire dans un délai de 3 mois après réception du RIB ; sans RIB ou documents de l'article 4 sous 10 jours, le gagnant est destitué de son gain."
+  ]
+}

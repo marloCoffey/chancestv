@@ -1,0 +1,62 @@
+{
+  "emission": "Petits plats en équilibre",
+  "emission_slug": "petits-plats-en-equilibre",
+  "chaine": "TF1",
+  "organisateur": "e-TF1 (Société par Actions Simplifiée au capital de 1.000.000 €, RCS Nanterre 428 155 691, 1 quai du Point du Jour 92100 Boulogne-Billancourt)",
+  "titre": "Jeu 10.000 € par mois pendant 10 ans – du 6 juillet au 6 septembre 2026",
+  "date_debut": "2026-07-06",
+  "date_fin": "2026-09-06",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3980",
+      "cout_eur": 0.99,
+      "detail": "Session Antenne : 1 appel au 3980, service 0,99€/appel + prix appel"
+    },
+    {
+      "type": "sms",
+      "numero": "73030",
+      "cout_eur": 0.99,
+      "detail": "Session Antenne et Sessions complémentaires : 2 SMS au 73030, 0,99€/SMS + prix SMS (réponse directe ou mot-clé selon les indications à l'antenne)"
+    },
+    {
+      "type": "appel",
+      "numero": "3280",
+      "cout_eur": 0.8,
+      "detail": "Sessions complémentaires : 1 appel au 3280, service 0,80€/minute + prix appel (tarif à la minute, pas à l'appel)"
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "Sur les box TV d'Orange (Session Antenne et Sessions complémentaires) : 0,99€ par participation"
+    }
+  ],
+  "lots": [
+    {
+      "description": "Au choix : 10.000€ par mois pendant dix (10) ans, de septembre 2026 à septembre 2036 inclus (chèque adressé mensuellement par voie postale), OU somme globale compensatoire de 900.000€ versée en une fois, immédiatement, par chèque. Choix à formuler par courrier postal à Maîtres Simonin, Tranchant et Guerrier, Commissaires de Justice, 92 rue de la Victoire, 75009 Paris – tirage au sort le 06/09/2026",
+      "valeur_eur": null,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 90,
+    "possible": true,
+    "delai": "Demande par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi) ; remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande (cachet de la poste faisant foi), par virement bancaire",
+    "adresse": "Remboursement Jeux TF1, H2A transperfect connect, 1 QUAI GABRIEL PERI, 94340 JOINVILLE LE PONT",
+    "modalites": "Remboursement des frais de participation, des frais d'affranchissement (tarif Lettre verte) et d'impression (0,05 € TTC par page, recto-verso = 1 page). Une seule demande suffit pour toutes les participations aux Jeux jusqu'à 90 jours. Pièces exigées : RIB complet (IBAN et BIC) au nom du titulaire de la facture ; copie de la page de facture/relevé détaillé avec coordonnées complètes du titulaire et numéro de téléphone ; uniquement les pages montrant les numéros composés, date, heure et montants facturés (contrat opérateur si la 1ère page n'indique pas les coordonnées ; relevé de l'opérateur pour cartes prépayées). Pas de remboursement pour les accès via abonnement forfaitaire/illimité (Internet illimité, SMS illimités). Demande incomplète, illisible, erronée ou hors délai : rejet automatique. L'organisateur peut ne pas donner suite aux demandes frauduleuses ou manifestement abusives.",
+    "modalites_note": null
+  },
+  "source_url": "https://photos.tf1.fr/0/0/reglement-general-annexe-petits-plats-en-equilibre-ndeg187-979852-eee578-0@1x.pdf",
+  "source_hash": "4aea4fe43ed1d11c2ccd27486e473ebeaf9fac9d1ca418fa0fd238cd8aa6e16d",
+  "extrait_le": "2026-12-18T16:11:18.894Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Gain évolutif (rente mensuelle) ou alternative en capital de 900.000€ ; total de la rente non annoncé dans le règlement",
+    "Session Antenne uniquement : du 06/07 au 06/09/2026",
+    "Modalité du jeu au 25/06/26"
+  ]
+}

@@ -2,8 +2,8 @@
   "emission": "Tout le monde veut prendre sa place",
   "emission_slug": "tout-le-monde-veut-prendre-sa-place",
   "chaine": "France 2",
-  "organisateur": "France Télévisions Distribution",
-  "titre": "Session du 13 au 26 septembre 2026",
+  "organisateur": "FRANCE TELEVISIONS DISTRIBUTION",
+  "titre": "Session du 13 au 26 septembre 2026 (tirage avancé par avenant)",
   "date_debut": "2026-09-13",
   "date_fin": "2026-09-26",
   "modes_participation": [
@@ -11,24 +11,24 @@
       "type": "appel",
       "numero": "3632",
       "cout_eur": 0.99,
-      "detail": "0,99 € TTC par appel + prix de l'appel"
+      "detail": "Audiotel : 0.99€ TTC/appel + prix de l'appel. Suivre les modalités énoncées par l'animateur à l'antenne et/ou sur le serveur téléphonique, puis laisser ses coordonnées téléphoniques. Le téléphone doit avoir les touches numériques, étoile (*) et dièse (#)."
     },
     {
       "type": "sms",
       "numero": "7 21 21",
       "cout_eur": 0.99,
-      "detail": "0,99 € TTC par envoi + prix d'un SMS. Une participation nécessite l'envoi de plusieurs SMS successifs."
+      "detail": "0.99€ TTC/envoi + prix d'1 SMS. Plusieurs SMS à envoyer dans l'ordre défini par l'organisateur, en attendant l'accusé de réception entre chaque message."
     },
     {
       "type": "autre",
       "numero": null,
       "cout_eur": 0.99,
-      "detail": "TV connectée à une Box Orange (IPTV) : 0,99 € TTC par transaction"
+      "detail": "IPTV Box Orange (TV connectée) : service 0,99€ TTC/transaction. Appuyer sur la touche « OK » de la télécommande à l'apparition du pop-up à l'antenne, répondre à la question et laisser ses coordonnées téléphoniques."
     }
   ],
   "lots": [
     {
-      "description": "1 000 €/mois pendant 1 an (tirage du 26/09/26)",
+      "description": "Tirage du 26/09/2026 (issus de la session du 13/09 au 26/09/26) : 1 000 €/mois pendant 1 an soit 12 000 € chacun (gain évolutif)",
       "valeur_eur": 12000,
       "quantite": 5
     }
@@ -36,20 +36,20 @@
   "nombre_gagnants": 5,
   "participation_gratuite": null,
   "remboursement": {
-    "possible": true,
-    "delai": "Demande à envoyer au plus tard 70 jours après la date de participation (cachet de la poste faisant foi). Remboursement par virement sous 3 à 6 mois après réception des justificatifs.",
     "delai_jours": 70,
-    "adresse": "France Télévisions – Service Téléspectateurs, Jeux antenne « TLMVPSP », TSA 17430, 86963 FUTUROSCOPE CEDEX",
-    "modalites": "Sont remboursés les frais de participation (appel, SMS, IPTV) et l'affranchissement au tarif lent. Joindre : un RIB édité par la banque (sans rature ni mention manuscrite) ; la facture détaillée complète de l'opérateur faisant apparaître nom, prénom, numéro utilisé, date et heure des participations ; pour une ligne prépayée, la copie recto/verso de la carte ou de la recharge. Un seul remboursement par participant et par foyer (même nom, même adresse), un seul joueur par courrier."
+    "possible": true,
+    "delai": "La demande de remboursement devra être faite au maximum 70 jours après la date de participation, cachet de la poste faisant foi. Le remboursement sera effectué par virement bancaire dans un délai de 3 (trois) à 6 (six) mois à compter de la réception de l'ensemble des justificatifs demandés.",
+    "adresse": "France Télévisions - Service Téléspectateurs, Jeux antenne « TLMVPSP », TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalites": "Frais remboursés : affranchissement (demande de règlement et de remboursement, au tarif lent en vigueur), frais de participation par téléphone, par SMS et depuis l'IPTV. Un seul remboursement par participant, appel, foyer (même nom, même adresse) ; une demande par courrier ne doit concerner qu'un seul joueur. Pièces exigées : RIB au nom et adresse du/de la gagnant.e produit par l'organisme bancaire (toute rature, flou, inscription manuelle entraîne le rejet) ; facture détaillée de l'opérateur téléphonique (dans sa globalité) faisant apparaître nom, prénom, numéro utilisé ainsi que la date et l'heure de l'appel ou du SMS ; pour un mobile avec carte prépayée/recharge, copie recto/verso de la carte ou de la télé-recharge précisant la date et l'heure de la participation. Demandes incomplètes, hors délai, non conformes ou manifestement abusives rejetées/nulles. Le règlement est envoyé gratuitement sur simple demande."
   },
-  "source_url": "https://static.francetelevisions.fr/inline-images/12%20-%20REGLEMENT%20%20%20tlmvpsp-du%2018%20octobre%20%20au%2028%20novembre%202026.pdf",
-  "source_hash": "d247e68b100e993e366631542644ced56c2615d460e54fcb6abba74041dabc98",
-  "extrait_le": "2026-12-13T13:00:00.000Z",
+  "source_url": "https://static.francetelevisions.fr/inline-images/13%20-%20REGLEMENT%20%20%20tlmvpsp-du%2029%20novembre%20au%2031%20decembre%202026.pdf",
+  "source_hash": "92e8d1dbda3dd4370d5730ce7ab96e34303e488f8d626548df13d98f33dd842e",
+  "extrait_le": "2026-12-18T16:19:17.217Z",
   "verification": "humaine",
   "confiance": {},
   "alertes": [
-    "Tirage avancé du 28/09 au 26/09/26 par avenant.",
-    "Gain susceptible d'évoluer pendant la session.",
-    "Mécanisme « rebond » : en fin de participation, il peut être proposé de rejouer pour multiplier ses chances (coefficient annoncé à l'antenne), ce qui multiplie aussi le coût."
+    "Avenant : session initialement prévue du 13/09/26 au 28/09/26 ; le tirage au sort est avancé du 28/09 au 26/09/26.",
+    "Gain évolutif : seul le gain final annoncé le 26/09/2026 fait foi.",
+    "Versement en une seule fois par virement, dans un délai de 3 mois après réception du RIB."
   ]
 }

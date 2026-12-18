@@ -1,8 +1,8 @@
 {
-  "emission": "Slam",
+  "emission": "SLAM",
   "emission_slug": "slam",
   "chaine": "France 3",
-  "organisateur": "France Télévisions Distribution",
+  "organisateur": "FRANCE TELEVISIONS DISTRIBUTION",
   "titre": "Session du 4 mai au 3 juillet 2026",
   "date_debut": "2026-05-04",
   "date_fin": "2026-07-03",
@@ -11,49 +11,51 @@
       "type": "appel",
       "numero": "3243",
       "cout_eur": 0.99,
-      "detail": "0,99 € TTC par appel + prix de l'appel"
+      "detail": "Audiotel (du lundi au vendredi). Service 0.99€ TTC/appel + prix appel. Suivre les modalités énoncées par l'animateur, répondre à la question posée à l'antenne et/ou sur le serveur téléphonique, puis laisser ses coordonnées téléphoniques. Téléphone muni des touches numériques, étoile (*) et dièse (#)."
     },
     {
       "type": "sms",
-      "numero": "7 10 20",
+      "numero": "71020",
       "cout_eur": 0.99,
-      "detail": "0,99 € TTC par envoi + prix d'un SMS. Une participation nécessite l'envoi de plusieurs SMS successifs."
+      "detail": "0.99€ TTC/envoi + prix d'1 sms. Participation par SMS nécessitant plusieurs messages selon un ordre défini, en attendant l'accusé de réception entre chaque message."
     },
     {
       "type": "autre",
       "numero": null,
       "cout_eur": 0.99,
-      "detail": "TV connectée à une Box Orange (IPTV) : 0,99 € TTC par transaction"
+      "detail": "IPTV Box Orange : 0,99€ TTC/transaction. À l'apparition d'un pop-up à l'antenne, appuyer sur la touche « OK » de la télécommande de la Box, répondre à la question et laisser ses coordonnées téléphoniques."
     }
   ],
   "lots": [
     {
-      "description": "Téléviseur 4K 65 pouces, valeur 560 € TTC (tirages des 20/05, 29/05 et 24/06/26)",
-      "valeur_eur": 560,
-      "quantite": 3
+      "description": "15 000 € sur l'ensemble de la session (tirage au sort le 03/07/26 ; tirages également les 20/05/26, 29/05/26, 24/06/26)",
+      "quantite": 1,
+      "valeur_eur": 15000
     },
     {
-      "description": "15 000 € (fin de session, 03/07/26)",
-      "valeur_eur": 15000,
-      "quantite": 1
+      "description": "1 TV 4K QLED Xiaomi A Pro 65 165 cm 4K UHD 2026 Gris anthracite (valeur 560 € TTC au 04/05/26) ou modèle équivalent selon disponibilité ; tirages des 20/05/26, 29/05/26 et 24/06/26 ; contrepartie financière possible de 560 €",
+      "quantite": 3,
+      "valeur_eur": 560
     }
   ],
   "nombre_gagnants": 4,
   "participation_gratuite": null,
   "remboursement": {
-    "possible": true,
-    "delai": "Demande à envoyer au plus tard 70 jours après la date de participation (cachet de la poste faisant foi). Remboursement par virement sous 3 à 6 mois après réception des justificatifs.",
     "delai_jours": 70,
-    "adresse": "France Télévisions – Service Téléspectateurs, Jeux antenne « SLAM », TSA 17430, 86963 FUTUROSCOPE CEDEX",
-    "modalites": "Sont remboursés les frais de participation (appel, SMS, IPTV) et l'affranchissement au tarif lent. Joindre : un RIB au nom et à l'adresse du demandeur, édité par la banque, sans rature ni mention manuscrite ; la facture détaillée de l'opérateur faisant apparaître la date et l'heure de l'appel ou du SMS ; pour une ligne prépayée, la copie recto/verso de la carte ou de la recharge. Un seul remboursement par participant et par foyer (même adresse), une seule demande par courrier. Les demandes incomplètes, hors délai ou manifestement abusives sont rejetées."
+    "possible": true,
+    "delai": "Demande à faire au maximum 70 jours après la date de participation, cachet de la poste faisant foi. Remboursement par virement bancaire dans un délai de 3 (trois) à 6 (six) mois à compter de la réception de l'ensemble des justificatifs demandés.",
+    "adresse": "France Télévisions - Service Téléspectateurs, Jeux antenne « SLAM », TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalites": "Frais remboursés : affranchissement (demande de règlement et de remboursement, au tarif lent en vigueur), frais de participation par téléphone, par sms et depuis l'IPTV. Un seul remboursement par participant, appel, foyer, même nom, même adresse ; un seul joueur par courrier. Justificatifs : RIB au nom et adresse du gagnant.e produit par l'organisme bancaire (toute rature, flou, inscription manuelle entraîne le rejet) ; facture détaillée de l'opérateur téléphonique faisant apparaître nom, prénom et numéro utilisé, date et heure de l'appel ou du SMS ; pour mobile carte prépayée/recharge : copie recto/verso de la carte ou télérecharge avec date et heure. Demandes incomplètes, hors délai, non conformes ou abusives : nulles/non prises en considération."
   },
   "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A8glement%20du%20jeu%20Slam%20du%202%20novembre%20au%2023%20decembre%20%202026%20%20vscp%20IDFACTO.pdf",
-  "source_hash": "manuel-hash-non-calcule",
-  "extrait_le": "2026-12-13T20:05:00.000Z",
+  "source_hash": "a75d3c58d2055674f638b602c1f036ada54406a7f42438e37dab7fb456e057c9",
+  "extrait_le": "2026-12-18T16:21:33.929Z",
   "verification": "humaine",
   "confiance": {},
   "alertes": [
-    "Mécanisme « rebond » : en fin de participation, il peut être proposé de rejouer pour multiplier ses chances (coefficient annoncé en fin de jeu), ce qui multiplie aussi le coût.",
-    "Gagnants : justificatifs à déposer sous 10 jours ouvrés après le tirage. Les rentes mensuelles sont versées en une seule fois."
+    "Gain évolutif : seul le gain final annoncé lors de la dernière émission diffusée le 03/07/26 fait foi",
+    "Quantité de TV (3) déduite des trois dates de tirage 20/05, 29/05, 24/06 ; non explicitée",
+    "Contrepartie financière de 560 € possible à la place de la TV ; livraison uniquement en France métropolitaine (contrepartie financière pour îles et outre-mer)",
+    "En cas de changement d'ordre de présentation des lots, seul le lot présenté le jour de la diffusion fait foi"
   ]
 }

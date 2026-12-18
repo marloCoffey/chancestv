@@ -1,0 +1,55 @@
+{
+  "emission": "Miss France",
+  "emission_slug": "miss-france",
+  "chaine": "TF1",
+  "organisateur": "e-TF1",
+  "titre": "Session Antenne du 12 décembre 2026 – suite au troisième appel au jeu (40.000 €)",
+  "date_debut": "2026-12-12",
+  "date_fin": "2026-12-12",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3480",
+      "cout_eur": 0.99,
+      "detail": "1 appel au 3480 : Service 0,99€/appel + prix appel (Session Antenne)"
+    },
+    {
+      "type": "sms",
+      "numero": "71414",
+      "cout_eur": 0.99,
+      "detail": "2 SMS au 71414 : 0,99€/SMS + prix SMS (Session Antenne)"
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "Sur les box TV d'Orange : 0.99€ par participation (Session Antenne)"
+    }
+  ],
+  "lots": [
+    {
+      "description": "Un chèque de 40.000 € (quarante mille euros) – tirage au sort au cours de l'émission « MISS FRANCE » du 12 décembre 2026",
+      "valeur_eur": 40000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 90,
+    "possible": true,
+    "delai": "Demande à envoyer exclusivement par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi). Remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande (cachet de la poste faisant foi), par virement bancaire.",
+    "adresse": "Remboursement Jeux TF1, H2A TRANSPERFECT CONNECT, 1 quai Gabriel Péri, 94340 JOINVILLE-LE-PONT",
+    "modalites": "Sont remboursés les frais de participation (sur la base de la facture ou du relevé détaillé, surcoûts inclus), les frais d'affranchissement (tarif Lettre verte en vigueur) et d'impression (0,05 € TTC par page, recto-verso = une page). Justificatifs exigés : RIB complet (IBAN et BIC) au nom du titulaire de la facture ; copie de la page de la facture/du relevé détaillé avec les coordonnées complètes du titulaire de la ligne et le numéro attribué ; page(s) faisant apparaître les numéros composés, date, heure et montants facturés (pour une carte prépayée : relevé de consommation de l'opérateur). Une seule demande suffit pour l'ensemble des jeux. Aucun remboursement pour les accès via abonnement forfaitaire/illimité (Internet illimité, SMS illimités). Demande incomplète, illisible, hors délai ou non conforme : rejetée automatiquement."
+  },
+  "source_url": "https://photos.tf1.fr/0/0/reglement-general-miss-france-2026-2027-ed502a-85686d-0@1x.pdf",
+  "source_hash": "72df31b3cb8b8c855a03f4749d17bd4b56e469af4755d53423b841f54bfa224c",
+  "extrait_le": "2026-12-18T16:15:14.411Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Participation après le troisième appel au jeu diffusé à l'antenne de TF1 le 12 décembre 2026",
+    "Une seule Participation Effective par question posée est prise en compte pour le tirage au sort",
+    "Jeu non ouvert aux rediffusions en replay ni au visionnage en différé"
+  ]
+}

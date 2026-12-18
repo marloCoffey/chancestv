@@ -2,7 +2,7 @@
   "emission": "Tout le monde veut prendre sa place",
   "emission_slug": "tout-le-monde-veut-prendre-sa-place",
   "chaine": "France 2",
-  "organisateur": "France Télévisions Distribution",
+  "organisateur": "FRANCE TELEVISIONS DISTRIBUTION",
   "titre": "Session du 18 octobre au 15 novembre 2026",
   "date_debut": "2026-10-18",
   "date_fin": "2026-11-15",
@@ -11,39 +11,39 @@
       "type": "appel",
       "numero": "3632",
       "cout_eur": 0.99,
-      "detail": "0,99 € TTC par appel + prix de l'appel"
+      "detail": "Audiotel : 0.99€ TTC/appel + prix de l'appel. Suivre les modalités énoncées par l'animateur à l'antenne et/ou sur le serveur téléphonique, puis laisser ses coordonnées téléphoniques. Le téléphone doit avoir les touches numériques, étoile (*) et dièse (#)."
     },
     {
       "type": "sms",
       "numero": "7 21 21",
       "cout_eur": 0.99,
-      "detail": "0,99 € TTC par envoi + prix d'un SMS. Une participation nécessite l'envoi de plusieurs SMS successifs."
+      "detail": "0.99€ TTC/envoi + prix d'1 SMS. Plusieurs SMS à envoyer dans l'ordre défini par l'organisateur, en attendant l'accusé de réception entre chaque message."
     },
     {
       "type": "autre",
       "numero": null,
       "cout_eur": 0.99,
-      "detail": "TV connectée à une Box Orange (IPTV) : 0,99 € TTC par transaction"
+      "detail": "IPTV Box Orange (TV connectée) : service 0,99€ TTC/transaction. Appuyer sur la touche « OK » de la télécommande à l'apparition du pop-up à l'antenne, répondre à la question et laisser ses coordonnées téléphoniques."
     }
   ],
   "lots": [
     {
-      "description": "2 000 € (tirages des 19, 29 et 31 octobre)",
+      "description": "Tirages des 19, 29 et 31 octobre 2026 : 2 000 € par tirage",
       "valeur_eur": 2000,
       "quantite": 3
     },
     {
-      "description": "3 000 € (tirages des 22, 24 et 27 octobre)",
+      "description": "Tirages des 22, 24 et 27 octobre 2026 : 3 000 € par tirage",
       "valeur_eur": 3000,
       "quantite": 3
     },
     {
-      "description": "13 fois l'année de naissance du gagnant, en euros (13 novembre)",
+      "description": "13 novembre 2026 : 13 × l'année de naissance du gagnant (en euros)",
       "valeur_eur": null,
       "quantite": 1
     },
     {
-      "description": "80 000 € (tirage du 15/11/26)",
+      "description": "Tirage du 15/11/2026 (gagnant issu de la session du 18/10 au 15/11/26) : 80 000 € (gain évolutif)",
       "valeur_eur": 80000,
       "quantite": 1
     }
@@ -51,20 +51,21 @@
   "nombre_gagnants": 8,
   "participation_gratuite": null,
   "remboursement": {
-    "possible": true,
-    "delai": "Demande à envoyer au plus tard 70 jours après la date de participation (cachet de la poste faisant foi). Remboursement par virement sous 3 à 6 mois après réception des justificatifs.",
     "delai_jours": 70,
-    "adresse": "France Télévisions – Service Téléspectateurs, Jeux antenne « TLMVPSP », TSA 17430, 86963 FUTUROSCOPE CEDEX",
-    "modalites": "Sont remboursés les frais de participation (appel, SMS, IPTV) et l'affranchissement au tarif lent. Joindre : un RIB édité par la banque (sans rature ni mention manuscrite) ; la facture détaillée complète de l'opérateur faisant apparaître nom, prénom, numéro utilisé, date et heure des participations ; pour une ligne prépayée, la copie recto/verso de la carte ou de la recharge. Un seul remboursement par participant et par foyer (même nom, même adresse), un seul joueur par courrier."
+    "possible": true,
+    "delai": "La demande de remboursement devra être faite au maximum 70 jours après la date de participation, cachet de la poste faisant foi. Le remboursement sera effectué par virement bancaire dans un délai de 3 (trois) à 6 (six) mois à compter de la réception de l'ensemble des justificatifs demandés.",
+    "adresse": "France Télévisions - Service Téléspectateurs, Jeux antenne « TLMVPSP », TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalites": "Frais remboursés : affranchissement (demande de règlement et de remboursement, au tarif lent en vigueur), frais de participation par téléphone, par SMS et depuis l'IPTV. Un seul remboursement par participant, appel, foyer (même nom, même adresse) ; une demande par courrier ne doit concerner qu'un seul joueur. Pièces exigées : RIB au nom et adresse du/de la gagnant.e produit par l'organisme bancaire (toute rature, flou, inscription manuelle entraîne le rejet) ; facture détaillée de l'opérateur téléphonique (dans sa globalité) faisant apparaître nom, prénom, numéro utilisé ainsi que la date et l'heure de l'appel ou du SMS ; pour un mobile avec carte prépayée/recharge, copie recto/verso de la carte ou de la télé-recharge précisant la date et l'heure de la participation. Demandes incomplètes, hors délai, non conformes ou manifestement abusives rejetées/nulles. Le règlement est envoyé gratuitement sur simple demande."
   },
-  "source_url": "https://static.francetelevisions.fr/inline-images/12%20-%20REGLEMENT%20%20%20tlmvpsp-du%2018%20octobre%20%20au%2028%20novembre%202026.pdf",
-  "source_hash": "d247e68b100e993e366631542644ced56c2615d460e54fcb6abba74041dabc98",
-  "extrait_le": "2026-12-13T13:00:00.000Z",
+  "source_url": "https://static.francetelevisions.fr/inline-images/13%20-%20REGLEMENT%20%20%20tlmvpsp-du%2029%20novembre%20au%2031%20decembre%202026.pdf",
+  "source_hash": "92e8d1dbda3dd4370d5730ce7ab96e34303e488f8d626548df13d98f33dd842e",
+  "extrait_le": "2026-12-18T16:19:17.217Z",
   "verification": "humaine",
   "confiance": {},
   "alertes": [
-    "Le lot du 13 novembre (13 × l'année de naissance) a une valeur variable, et cette date ne figure pas dans la liste des tirages de la session.",
-    "Gain du 15/11 susceptible d'évoluer pendant la session.",
-    "Mécanisme « rebond » : en fin de participation, il peut être proposé de rejouer pour multiplier ses chances (coefficient annoncé à l'antenne), ce qui multiplie aussi le coût."
+    "Gain évolutif : seul le gain final annoncé dans l'émission du 15/11/2026 fait foi.",
+    "Le tirage du 13 novembre figure dans le texte mais pas dans la liste des dates de tirage.",
+    "Cette session chevauche la session du 24 octobre au 28 novembre 2026.",
+    "Virement bancaire uniquement, dans un délai de 3 mois après réception du RIB."
   ]
 }

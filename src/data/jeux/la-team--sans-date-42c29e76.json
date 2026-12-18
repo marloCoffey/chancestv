@@ -1,0 +1,91 @@
+{
+  "emission": "La Team",
+  "emission_slug": "la-team",
+  "chaine": "Twitch Slash FTV",
+  "organisateur": "FRANCE TÉLÉVISIONS",
+  "titre": "Session du mercredi 16 décembre, de 17h30 à 19h00 (Jeu « La Team 14 »)",
+  "date_debut": null,
+  "date_fin": null,
+  "modes_participation": [
+    {
+      "type": "internet",
+      "numero": null,
+      "cout_eur": null,
+      "detail": "Participation pendant le direct sur la chaîne Twitch Slash FTV, selon les modalités communiquées à l'antenne et/ou dans le chat Twitch. Les modalités précises ne sont pas détaillées dans le règlement. Une seule participation par personne."
+    }
+  ],
+  "lots": [
+    {
+      "description": "Jeux de société type Petit Bac / Skyjo / Flip 7 (lot de 4 jeux)",
+      "valeur_eur": null,
+      "quantite": 4
+    },
+    {
+      "description": "Manette de jeu Xbox",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "Manette de jeu Nintendo",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "Manette de jeu Playstation",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "Jeu vidéo Kalanoor (développé à Madagascar)",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "Jeu vidéo console (d'une valeur de 80 € maximum)",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "Casque audio gaming",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "Set de briques Lego (d'une valeur d'environ 50 €)",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "Ocarina",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "Jeu vidéo The Legend of Zelda Ocarina of Time",
+      "valeur_eur": null,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": "Le Jeu est accessible gratuitement lors du direct sur Twitch Slash FTV, gratuit et sans obligation d'achat.",
+  "remboursement": {
+    "delai_jours": null,
+    "possible": null,
+    "delai": null,
+    "adresse": null,
+    "modalites": null
+  },
+  "source_url": "https://static.francetelevisions.fr/inline-images/Re%CC%80glement%20du%20jeu-concours%20%C2%AB%20La%20team%2014%20%C2%BB.pdf",
+  "source_hash": "42c29e7699d7a196d7ef8110b6ce23c2bed88cefc4547a1e4024d8571f0497b6",
+  "extrait_le": "2026-12-18T16:10:12.258Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Jeu en direct : 2 spectateurs sont tirés au sort et représentés par un chroniqueur ou un duo de chroniqueurs lors du « Quiz de l'actu » ; le spectateur du chroniqueur/duo vainqueur est gagnant « par procuration » et fait tourner la « Roue de la Chance », qui détermine son lot.",
+    "Les performances et erreurs du chroniqueur représentant sont opposables au spectateur, sans contestation possible.",
+    "Un même compte ne peut être tiré au sort qu'une fois par émission ; une seule participation gagnante par personne, famille et foyer.",
+    "Sans réponse du gagnant sous 48 heures après contact, il est réputé renoncer à sa dotation, remise en jeu lors d'une prochaine émission « La Team ».",
+    "Dotations nominatives, non échangeables ni convertibles en espèces ; France Télévisions peut les remplacer par une dotation de valeur équivalente.",
+    "Réclamations : dans les 3 mois suivant la clôture du Jeu, à France Télévisions – France TV & Vous – Jeu « La Team », TSA 17430, 86963 FUTUROSCOPE CEDEX."
+  ]
+}

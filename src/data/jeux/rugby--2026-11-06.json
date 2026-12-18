@@ -1,0 +1,54 @@
+{
+  "emission": "RUGBY",
+  "emission_slug": "rugby",
+  "chaine": "TF1",
+  "organisateur": "e-TF1 (Société par Actions Simplifiée au capital de 1.000.000 €, RCS Nanterre 428 155 691, 1 quai du Point du Jour 92100 Boulogne-Billancourt)",
+  "titre": "Tirage du 07/11/2026 (France – Fidji) – 6.000 € par mois pendant 1 an – Session Antenne",
+  "date_debut": "2026-11-06",
+  "date_fin": "2026-11-07",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3680",
+      "cout_eur": 0.99,
+      "detail": "1 appel au 3680 (Session Antenne) : Service 0,99€/appel + prix appel"
+    },
+    {
+      "type": "sms",
+      "numero": "71414",
+      "cout_eur": 0.99,
+      "detail": "2 SMS au 71414 (Session Antenne et Sessions Complémentaires) : 0,99€/SMS + prix SMS"
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "Sur les box TV d'Orange (Session Antenne et Sessions Complémentaires) : 0,99€ par participation"
+    }
+  ],
+  "lots": [
+    {
+      "description": "1 gagnant de 6.000 euros par mois pendant 1 an, soit un chèque global de 72.000 euros – tirage au sort le 07/11/26 durant le match France - Fidji (Nations Championship 2026, TF1)",
+      "valeur_eur": 72000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 90,
+    "possible": true,
+    "delai": "Demande par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi) ; remboursement dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande (cachet de la poste faisant foi), par virement bancaire",
+    "adresse": "Remboursements Jeux TF1, H2A transperfect connect, 1 QUAI GABRIEL PERI, 94340 JOINVILLE LE PONT",
+    "modalites": "Frais de participation remboursés sur la base de la facture/relevé détaillé, ainsi que frais d'affranchissement (tarif Lettre verte) et d'impression (0,05 € TTC par page, recto-verso = 1 page). Pièces exigées : RIB complet (IBAN et BIC) au nom du titulaire de la facture ; copie de la page avec coordonnées complètes du titulaire de la ligne et numéro attribué ; uniquement les pages de la facture/relevé détaillé montrant les numéros composés, date, heure et montants facturés ; pour cartes prépayées/télé-recharge, relevé de consommation de l'opérateur ; si la 1ère page n'indique pas les coordonnées complètes, pages du contrat. Une seule demande suffit pour l'ensemble des participations aux Jeux. Aucun remboursement pour les accès via abonnement forfaitaire/illimité (Internet illimité, SMS illimités). Demande incomplète, illisible, erronée ou hors délai automatiquement rejetée."
+  },
+  "source_url": "https://photos.tf1.fr/0/0/reglement-rugby-n10-jusquau-29-11-26-67af69-3301a9-0@1x.pdf",
+  "source_hash": "5cf3419d658faea0db0df4daa4f195dbac1c331517503eb5dfffa16f71a98f42",
+  "extrait_le": "2026-12-18T16:13:30.657Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Gain en rente : 6.000 € par mois pendant 1 an, chèque global de 72.000 €",
+    "Modalité du Jeu au 05/11/26"
+  ]
+}

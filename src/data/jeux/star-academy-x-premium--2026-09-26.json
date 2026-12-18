@@ -1,0 +1,56 @@
+{
+  "emission": "Star Academy X Premium",
+  "emission_slug": "star-academy-x-premium",
+  "chaine": "TF1",
+  "organisateur": "E-TF1",
+  "titre": "Session du 26 septembre au 18 octobre 2026",
+  "date_debut": "2026-09-26",
+  "date_fin": "2026-10-18",
+  "modes_participation": [
+    {
+      "type": "internet",
+      "numero": null,
+      "cout_eur": null,
+      "detail": "Se rendre sur la plateforme TF1+ (https://www.tf1.fr), se connecter ou créer un compte TF1+, puis souscrire à un abonnement TF1+ PREMIUM (jeu avec obligation d'achat). Les abonnés Orange, Bouygues Télécom, Free et SFR sont exclus. Une seule inscription par participant."
+    }
+  ],
+  "lots": [
+    {
+      "description": "2 accès coupe file à l'Appart de la Star Academy, pop-up immersif dans l'univers du Château à Paris (Showroom République Valmy, 27 boulevard Jules Ferry 75011 Paris, valables du 17 au 31 octobre 2026) – pas de valeur marchande, hors commerce",
+      "quantite": 1,
+      "valeur_eur": null
+    },
+    {
+      "description": "2 places pour la tournée Star Academy 2027, en Catégorie 1, date et ville au choix (hors Paris), sous réserve de disponibilité",
+      "quantite": 1,
+      "valeur_eur": 65
+    },
+    {
+      "description": "2 accès VIP (places assises en gradins, cocktails et accès coupe file) pour assister au Prime de la Star Academy du 31 octobre 2026 à 18 heures, Studio 217, 18 Rue du Grain, 93300 Aubervilliers – pas de valeur marchande, hors commerce",
+      "quantite": 1,
+      "valeur_eur": null
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 90,
+    "possible": true,
+    "delai": "Demande par écrit et par voie postale exclusivement, au plus tard quatre-vingt-dix (90) jours calendaires après la date de participation au Jeu (cachet de la poste faisant foi) ; remboursement envoyé dans un délai de 3 (trois) mois maximum après réception de la demande. Le même article mentionne aussi une demande « dans les 3 (trois) mois suivant la fin du Jeu ».",
+    "adresse": "e-TF1, Service des jeux TF1+ [Indiquer nom du jeu], 1 quai du Point du Jour, 92100 Boulogne-Billancourt",
+    "modalites": "Remboursement des frais de connexion limité à 5 (cinq) fois le temps raisonnable de connexion nécessaire pour participer (5 minutes en haut débit, 10 minutes en bas débit). La demande doit préciser le Jeu concerné, les nom, prénom et adresse complète du participant, la date et l'heure de la ou des participations, et être accompagnée de la facture détaillée complète de l'opérateur fournisseur d'accès internet au nom du participant. Aucune suite aux demandes incomplètes ou tardives. Remboursement par chèque bancaire au nom indiqué sur la facture. Remboursement sur la base du nombre de participation(s) autorisée(s). Connexions illimitées ou lignes professionnelles non prises en compte. Frais d'affranchissement remboursés dans la limite d'un timbre tarif national lent moins de 20 grammes, sur demande expresse dans le même courrier. Les conditions sont identiques en cas de demande par courriel. Le règlement ne traite pas du remboursement du prix de l'abonnement TF1+ PREMIUM."
+  },
+  "source_url": "https://photos.tf1.fr/0/0/25-09-2026-reglement-de-jeu-star-academy-x-premium-vdef-081fb7-58563e-0@1x.pdf",
+  "source_hash": "e8188004759d7753979f462f2260db3e9931f8c0c0c45967d6262bb38b89aaf9",
+  "extrait_le": "2026-12-18T16:24:36.570Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Jeu avec obligation d'achat : souscription à un abonnement TF1+ PREMIUM requise.",
+    "Un seul gagnant remporte l'ensemble des trois lots, tiré au sort ; le gagnant est contacté par email à partir du 19 octobre 2026 à 12 h et dispose de 48 heures pour répondre, sinon le lot est attribué à un suppléant.",
+    "Abonnés Orange, Bouygues Télécom, Free et SFR exclus ; jeu ouvert à partir de 16 ans révolus.",
+    "Frais de transport, hébergement et restauration à la charge du gagnant ; gagnant accompagné de la personne de son choix.",
+    "Le gagnant accepte d'être filmé/photographié si l'événement est filmé (autorisation de 2 ans, reconductible tacitement).",
+    "La valeur de 65 € TTC concerne les 2 places de la tournée (Événements) ; les deux autres lots n'ont pas de valeur marchande."
+  ]
+}

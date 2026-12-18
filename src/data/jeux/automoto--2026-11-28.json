@@ -1,0 +1,67 @@
+{
+  "emission": "AUTOMOTO",
+  "emission_slug": "automoto",
+  "chaine": "TF1",
+  "organisateur": "e-TF1 (Société par Actions Simplifiée au capital de 1.000.000 €, RCS Nanterre 428 155 691, siège : 1 quai du Point du Jour 92100 Boulogne-Billancourt)",
+  "titre": "Session du 28 novembre au 20 décembre 2026 (Modalité du Jeu au 28/11/2026)",
+  "date_debut": "2026-11-28",
+  "date_fin": "2026-12-20",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3680",
+      "cout_eur": 0.99,
+      "detail": "Session Antenne : 1 appel. Service 0,99€/appel + prix appel."
+    },
+    {
+      "type": "sms",
+      "numero": "71414",
+      "cout_eur": 0.99,
+      "detail": "Session Antenne : 2 SMS (séquence envoi/réponse). 0,99€/SMS + prix SMS."
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "Session Antenne : sur les box TV d'Orange. 0.99€ par participation."
+    },
+    {
+      "type": "sms",
+      "numero": "72525",
+      "cout_eur": 0.99,
+      "detail": "Session Réseaux Sociaux : 2 SMS. 0,99€/SMS + prix SMS."
+    }
+  ],
+  "lots": [
+    {
+      "description": "1 Ford Mustang Bullit 2020, avec 1 an d'essence, 6 mois de garantie, 1 an d'assurance et la carte grise",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "1 chèque de 5.000€ (cinq mille euros)",
+      "valeur_eur": 5000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 90,
+    "possible": true,
+    "delai": "Demande à envoyer exclusivement par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi). Remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande (cachet de la poste faisant foi), par virement bancaire.",
+    "adresse": "Remboursement Jeux TF1, H2A transperfect connect, 1 QUAI GABRIEL PERI, 94 340 JOINVILLE LE PONT",
+    "modalites": "Sont remboursés les frais de participation, ainsi que les frais d'affranchissement (tarif économique, dit Tarif Lettre verte) et d'impression (0,05 € TTC par page, recto-verso = une page). Justificatifs exigés : RIB complet (IBAN et BIC) au nom du titulaire de la facture ; copie de la page de la facture/relevé détaillé avec coordonnées complètes du titulaire et numéro de téléphone ; pages faisant apparaître les numéros composés, date, heure et montants facturés (pour cartes prépayées : relevé de consommation de l'opérateur). Pas de remboursement pour les accès via abonnement forfaitaire/illimité (Internet illimité, SMS illimités). Demande incomplète, illisible, hors délai ou erronée : rejetée automatiquement. Une seule demande suffit pour l'ensemble des participations aux Jeux."
+  },
+  "source_url": "https://photos.tf1.fr/0/0/automoto-reglement-general-annexe-2026-974890-a9ef4b-0@1x.pdf",
+  "source_hash": "c67b9e7c59c10ed6e4bfb713f1112ccdf7c76f48b196eb44553790474183e9d3",
+  "extrait_le": "2026-12-18T16:23:04.074Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Tirage au sort à la fin de l'émission « AUTOMOTO » du 20 décembre 2026.",
+    "Le gagnant remporte la Ford Mustang Bullit de 2020 ET un chèque de 5.000€.",
+    "Sessions concernées : Antenne, Replay, Réseaux Sociaux (même période).",
+    "Une Participation Effective par question posée est prise en compte pour le tirage au sort."
+  ]
+}

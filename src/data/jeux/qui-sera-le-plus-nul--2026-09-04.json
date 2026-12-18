@@ -1,0 +1,55 @@
+{
+  "emission": "Qui sera le plus nul",
+  "emission_slug": "qui-sera-le-plus-nul",
+  "chaine": "TF1",
+  "organisateur": "e-TF1",
+  "titre": "Session Antenne (soir de la finale) et Session Complémentaire 1 (du 4 septembre au 9 octobre 2026) – chèque de 30.000 € (Modalité du Jeu au 14/09/2026)",
+  "date_debut": "2026-09-04",
+  "date_fin": "2026-10-09",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3680",
+      "cout_eur": 0.99,
+      "detail": "1 appel (Session Antenne) : Service 0,99€/appel + prix appel"
+    },
+    {
+      "type": "sms",
+      "numero": "71414",
+      "cout_eur": 0.99,
+      "detail": "2 SMS (Session Antenne et sessions complémentaires) : 0,99€/SMS + prix SMS"
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "Sur les box TV d'Orange (Session Antenne et sessions complémentaires) : 0.99€ par participation"
+    }
+  ],
+  "lots": [
+    {
+      "description": "Un chèque de trente mille euros (30.000€) ; tirage au sort le soir de la diffusion de la finale de « Qui sera le plus nul » sur l'antenne TF1",
+      "quantite": 1,
+      "valeur_eur": 30000
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 90,
+    "possible": true,
+    "delai": "Demande par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi) ; remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande (cachet de la poste faisant foi), par virement bancaire",
+    "adresse": "Remboursement Jeux TF1, H2A TELEMARKETING, 21 Rue de Stalingrad, 94110 ARCUEIL",
+    "modalites": "Frais de participation remboursés sur la base du montant de la facture ou du relevé de consommation détaillé (y compris surcoûts éventuels), ainsi que frais d'affranchissement (tarif Lettre verte en vigueur) et d'impression (0,05 € TTC par page, recto-verso = une page ; pages sans rapport avec la demande non remboursées). Justificatifs exigés : RIB complet (IBAN et BIC) au nom du titulaire de la facture et du relevé de consommation ; copie de la page de la facture/relevé détaillé avec les coordonnées complètes du titulaire (nom, prénom, adresse postale) et le numéro de téléphone attribué (sinon pages du contrat avec l'opérateur) ; uniquement les pages faisant apparaître les numéros composés/opérations, avec date, heure et montants facturés. Cartes prépayées : relevé de consommation obtenu auprès de l'opérateur. Une seule demande suffit pour l'ensemble des participations aux jeux de la Société Organisatrice. Demande incomplète, illisible, hors délai, etc. : rejetée automatiquement. Abonnements forfaitaires/illimités (Internet illimité, SMS illimités) : aucun remboursement. Envoi exclusivement par voie postale."
+  },
+  "source_url": "https://photos.tf1.fr/0/0/reglement-qui-sera-le-plus-nul-2026-3e8b79-06810f-0@1x.pdf",
+  "source_hash": "f4560d74b22ea7e7edab1dd3a47974099ba256a8fa8b0d54425f7b082ea35881",
+  "extrait_le": "2026-12-18T16:25:10.502Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Session Antenne : à partir du soir de la diffusion de la finale (date non précisée). Session Complémentaire 1 : du vendredi 4 septembre au 9 octobre 2026 (dates de début et fin reprises de la Session Complémentaire).",
+    "Les sessions complémentaires sont accessibles uniquement par 2 SMS au 71414 et sur les box TV d'Orange.",
+    "Une Participation Effective par question posée à l'antenne/sur les supports est prise en compte pour le tirage."
+  ]
+}

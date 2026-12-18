@@ -1,0 +1,46 @@
+{
+  "emission": "Le village préféré des français 2026",
+  "emission_slug": "le-village-prefere-des-francais-2026",
+  "chaine": "France 3",
+  "organisateur": "MORGANE PRODUCTION (SAS, RCS Nanterre n° 404 205 866, 6 rue Escudier 92100 Boulogne-Billancourt) et FRANCE TELEVISIONS DISTRIBUTION (SA, RCS Paris B 379 518 368, 10 rue Lucien Bossoutrot, 75015 Paris)",
+  "titre": "Vote du 16 février au 6 mars 2026",
+  "date_debut": "2026-02-16",
+  "date_fin": "2026-03-06",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3245",
+      "cout_eur": 0.8,
+      "detail": "Vote par téléphone via serveur vocal en tapant le numéro du village (1 à 14), depuis la France métropolitaine et les DOM. Service 0,80 € MAX par minute + prix de l'appel. Paliers tarifaires indicatifs, susceptibles de modifications selon les opérateurs locaux. Réservé aux personnes physiques de 13 ans minimum résidant en France."
+    },
+    {
+      "type": "internet",
+      "numero": null,
+      "cout_eur": null,
+      "detail": "Vote via le module « Vote le village préféré des français 2026 » sur la page dédiée de france.tv. Un seul vote par adresse IP pris en compte. Un seul village par participation."
+    }
+  ],
+  "lots": [],
+  "nombre_gagnants": 1,
+  "participation_gratuite": "Vote sur internet via france.tv (le règlement ne le qualifie toutefois pas explicitement de gratuit)",
+  "remboursement": {
+    "delai_jours": null,
+    "possible": false,
+    "delai": null,
+    "adresse": null,
+    "modalites": "La participation exclut toute demande de remboursement de l'appel."
+  },
+  "source_url": "https://static.francetelevisions.fr/inline-images/REGLEMENT%20VOTING%20LE%20VILLAGE%20PREFEREE%20DES%20FRANCAIS%20REGLEMENT%202026%20VDEF_0.pdf",
+  "source_hash": "a1329c93991187bd86f74810c50353064f5dc49a1e3b71b09b69ab7469390835",
+  "extrait_le": "2026-12-18T16:21:08.417Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Il s'agit d'un vote, pas d'un jeu avec dotation : les participants ne peuvent prétendre à aucune dotation. Le village gagnant reçoit le titre « Le village préféré des français 2026 ».",
+    "Ouverture du vote le 16 février à 10h, clôture le 6 mars à 23h59 (l'année n'est pas écrite explicitement, 2026 déduit du titre).",
+    "14 villages en compétition : Marcolès, Nolay, Locquirec, La Ferté-Vidame, Vescovato, Dambach-la-Ville, Cacao, Chaumont-en-Vexin, Dampierre-en-Yvelines, Blangy-le-Château, La Flotte, Saint-Martin-de-Londres, Saulges, Bormes-les-Mimosas Village.",
+    "En cas d'égalité, les villages à égalité sont déclarés gagnants conjointement (le nombre de gagnants peut donc être supérieur à 1).",
+    "Votes téléphone et internet additionnés ; décompte sous le contrôle de la SCP ID FACTO, commissaire de justice (26/27 rue des Poissonniers, 92200 Neuilly-sur-Seine).",
+    "Les organisateurs peuvent modifier l'horaire, la périodicité, ou annuler le vote ; en cas d'annulation avant désignation, aucun village ne reçoit le titre."
+  ]
+}

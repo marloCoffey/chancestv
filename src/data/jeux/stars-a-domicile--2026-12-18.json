@@ -1,0 +1,56 @@
+{
+  "emission": "Stars à domicile",
+  "emission_slug": "stars-a-domicile",
+  "chaine": "TF1",
+  "organisateur": "e-TF1",
+  "titre": "Session Antenne du 18 décembre 2026",
+  "date_debut": "2026-12-18",
+  "date_fin": "2026-12-18",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3680",
+      "cout_eur": 0.99,
+      "detail": "1 appel au 3680 : Service 0,99€/appel + prix appel"
+    },
+    {
+      "type": "sms",
+      "numero": "71414",
+      "cout_eur": 0.99,
+      "detail": "2 SMS au 71414 : 0,99€/SMS + prix SMS"
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "Sur les box TV d'Orange : 0.99€ par participation"
+    }
+  ],
+  "lots": [
+    {
+      "description": "Chèque de 60.000 € (soixante mille euros) ; la dotation est aussi présentée comme « 5000€ PAR MOIS PENDANT 1 AN ». Tirage au sort au cours de l'émission « Stars à domicile » du 18 décembre 2026.",
+      "valeur_eur": 60000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": null,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 90,
+    "possible": true,
+    "delai": "Demande à envoyer exclusivement par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi). Remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande (cachet de la poste faisant foi), par virement bancaire.",
+    "adresse": "Remboursement Jeux TF1, H2A TRANSPERFECT CONNECT, 1 quai Gabriel Péri, 94340 JOINVILLE-LE-PONT",
+    "modalites": "Justificatifs : RIB complet (IBAN et BIC) au nom du titulaire de la facture et du relevé de consommation utilisé pour participer ; copie de la page de la facture faisant apparaître les coordonnées complètes du titulaire de la ligne/accès internet/offre TV (nom, prénom, adresse postale complète) et le numéro de téléphone attribué (sinon pages du contrat avec l'opérateur) ; uniquement la ou les pages de la facture et du relevé détaillé montrant les numéros composés, la date et l'heure de participation et les montants facturés. Cartes prépayées : relevé de consommation obtenu auprès de l'opérateur. Sont aussi remboursés les frais d'affranchissement (tarif Lettre verte) et d'impression (0,05 € TTC par page, recto-verso = une page). Aucun remboursement pour les accès via abonnement forfaitaire/illimité (Internet illimité, SMS illimités). Demande incomplète, illisible, hors délai ou erronée : rejetée automatiquement. Une seule demande suffit pour l'ensemble des participations aux Jeux de la Société Organisatrice.",
+    "modalites_note": null
+  },
+  "source_url": "https://photos.tf1.fr/0/0/reglement-general-annexe-stars-a-domicile-2026-27d705-b762ae-0@1x.pdf",
+  "source_hash": "2ef36c2d20b6403dcb1abc591d4be1158db3fd67f2f060a8a4950fdbeaad2568",
+  "extrait_le": "2026-12-18T16:09:19.182Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Dotation intitulée « 5000€ PAR MOIS PENDANT 1 AN » mais détaillée comme un chèque de 60.000 € : la forme du versement (rente mensuelle ou somme unique) n'est pas clairement précisée.",
+    "Une seule Participation Effective par question posée à l'antenne et/ou sur les supports est prise en compte pour le tirage au sort.",
+    "Participation uniquement en direct : les rediffusions en replay ou le décalé du direct (timeshifting) ne sont pas pris en compte."
+  ]
+}
