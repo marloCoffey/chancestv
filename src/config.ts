@@ -6,7 +6,7 @@ export const SITE = {
   email: 'contact@chancestv.fr',
   // Éditeur (mentions légales, obligatoire)
   editeur: {
-    nom: 'Coffeygeek',
+    nom: 'Marvin Tayale (EI, nom commercial Coffeygeek)',
     statut: 'Entrepreneur individuel – SIRET 977 592 989 00015',
     adresse: '110 rue Mohammed V, 59250, Halluin',
   },
