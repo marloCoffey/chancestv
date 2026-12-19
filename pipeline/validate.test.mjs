@@ -51,3 +51,11 @@ test('format invalide bloque', () => {
   delete j.chaine;
   assert.match(controler(j, ctx)[0], /Format invalide/);
 });
+
+test('une liste renvoyée en texte JSON est reconvertie', async () => {
+  const { normaliser } = await import('./extract.mjs');
+  const r = normaliser({ sessions: '[{"titre":"A","lots":"[{\\"valeur_eur\\":10}]"}]', doutes: 'Date de fin illisible' });
+  assert.equal(r.sessions.length, 1);
+  assert.equal(r.sessions[0].lots[0].valeur_eur, 10);
+  assert.deepEqual(r.doutes, ['Date de fin illisible']);
+});

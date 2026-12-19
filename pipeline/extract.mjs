@@ -108,11 +108,13 @@ Réponds UNIQUEMENT en appelant l'outil enregistrer_reglement, sans texte autour
 const dateOk = (d) => (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null);
 
 async function lire(pdf) {
-  if (process.env.EXTRACT_FIXTURE) return lireJson(process.env.EXTRACT_FIXTURE);
+  if (process.env.EXTRACT_FIXTURE) return normaliser(await lireJson(process.env.EXTRACT_FIXTURE));
   const client = new Anthropic();
-  const res = await client.messages.create({
+  // En flux (stream) : permet une réponse longue sans délai d'attente, utile pour les gros règlements
+  // qui décrivent des dizaines de sessions (ex. Les 12 coups de midi).
+  const res = await client.messages.stream({
     model: CONFIG.modele,
-    max_tokens: 16000,
+    max_tokens: 48000,
     tools: [OUTIL],
     // Les modèles récents (Sonnet 5.5, Opus 5.5…) refusent tool_choice « tool »/« any » (erreur 400) :
     // on laisse « auto » et la consigne demande d'appeler l'outil.
@@ -126,11 +128,46 @@ async function lire(pdf) {
         ],
       },
     ],
-  });
+  }).finalMessage();
   if (res.stop_reason === 'max_tokens') throw new Error('Réponse tronquée (règlement trop long)');
   const bloc = res.content.find((b) => b.type === 'tool_use');
   if (!bloc) throw new Error("Pas de réponse structurée (l'outil n'a pas été appelé)");
-  return bloc.input;
+  return normaliser(bloc.input);
+}
+
+/**
+ * Sans tool_choice forcé, le modèle renvoie parfois une liste sous forme de texte JSON
+ * (« "sessions": "[{...}]" ») : on la reconvertit. Une valeur unique devient une liste d'un élément.
+ */
+export function normaliser(r) {
+  const liste = (v) => {
+    if (typeof v === 'string') {
+      try {
+        v = JSON.parse(v);
+      } catch {
+        return v.trim() ? [v] : []; // simple phrase (ex. un doute) : gardée telle quelle
+      }
+    }
+    if (v == null) return [];
+    return Array.isArray(v) ? v : [v];
+  };
+  const objet = (v) => {
+    if (typeof v === 'string') {
+      try {
+        return JSON.parse(v);
+      } catch {
+        return {};
+      }
+    }
+    return v ?? {};
+  };
+  const res = { ...r };
+  res.sessions = liste(r.sessions).filter((x) => x && typeof x === 'object').map((s) => ({ ...s, lots: liste(s?.lots), alertes: liste(s?.alertes) }));
+  res.modes_participation = liste(r.modes_participation);
+  res.doutes = liste(r.doutes);
+  res.remboursement = objet(r.remboursement);
+  res.confiance = objet(r.confiance);
+  return res;
 }
 
 /** Un PDF déposé à la main et lu avec succès est retiré de pipeline/a-lire/. */
@@ -218,7 +255,9 @@ async function main() {
   console.log(`\n${total} session(s) extraite(s), ${echecs.length} échec(s).`);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]))) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
