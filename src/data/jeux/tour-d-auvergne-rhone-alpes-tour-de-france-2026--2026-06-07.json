@@ -1,0 +1,60 @@
+{
+  "emission": "Tour d’Auvergne Rhône-Alpes // Tour de France 2026",
+  "emission_slug": "tour-d-auvergne-rhone-alpes-tour-de-france-2026",
+  "chaine": "France Télévisions",
+  "organisateur": "FRANCE TELEVISIONS DISTRIBUTION",
+  "titre": "Session du 7 juin au 26 juillet 2026 (tirage au sort le 14/06/26)",
+  "date_debut": "2026-06-07",
+  "date_fin": "2026-07-26",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3435",
+      "cout_eur": 0.99,
+      "detail": "Audiotel : 0.99€ TTC/appel + prix appel. Suivre les modalités énoncées par le chroniqueur, répondre à la question posée à l'antenne et/ou sur le serveur téléphonique, puis laisser ses coordonnées téléphoniques. Téléphone muni des touches numériques, étoile (*) et dièse (#)."
+    },
+    {
+      "type": "sms",
+      "numero": "7 3003",
+      "cout_eur": 0.99,
+      "detail": "0.99€ TTC/envoi + prix d'1 sms. Plusieurs SMS à envoyer dans un ordre défini, en attendant l'accusé de réception entre chaque message."
+    },
+    {
+      "type": "autre",
+      "numero": "Box Orange (IPTV)",
+      "cout_eur": 0.99,
+      "detail": "0,99€ TTC/transaction. Sur TV connectée à une Box Orange, appuyer sur la touche « OK » de la télécommande à l'apparition du pop-up à l'antenne, répondre à la question et laisser ses coordonnées téléphoniques."
+    }
+  ],
+  "lots": [
+    {
+      "description": "1 vélo électrique avec casque (référence non contractuelle : Vélo de ville électrique connecté Elops 920 E Connect LF blanc, Decathlon 1 799,99 € au 05/06/26). Remplacé par le versement de sa valeur numéraire, 2 100 €, par virement bancaire sous 3 mois après réception du RIB. Session du 07/06 au 14/06/26 ; tirage au sort le 14/06/26.",
+      "valeur_eur": 2100,
+      "quantite": 2
+    },
+    {
+      "description": "20 000 € versés par virement bancaire sous 3 mois après réception du RIB. Gagnant issu de la session du 07/06 au 05/07/26 (Tour d’Auvergne Rhône-Alpes du 07/06 au 14/06 + Tour de France du 04/07 au 05/07/26).",
+      "valeur_eur": 20000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": null,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 70,
+    "possible": true,
+    "delai": "La demande de remboursement devra être faite au maximum 70 jours après la date de participation, cachet de la poste faisant foi. Remboursement par virement bancaire dans un délai de 3 (trois) à 6 (six) mois à compter de la réception de l'ensemble des justificatifs demandés.",
+    "adresse": "France Télévisions - Service Téléspectateurs, Jeux antenne « Tour d’Auvergne Rhône-Alpes // Tour de France 2026 » - RIB, TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalites": "Frais remboursés : affranchissement (demande de règlement et de remboursement, au tarif lent en vigueur), frais de participation par téléphone, par sms et depuis l'IPTV. Justificatifs : RIB, facture détaillée de l'opérateur téléphonique, numéro de téléphone personnel utilisé, jour, date et heure de l'appel sur les serveurs interactifs. Pour un appel depuis mobile carte prépayée/recharge : RIB, copie recto/verso de la carte prépayée ou de la télé-recharge utilisée, avec date et heure de la participation. Un seul remboursement par participant, appel, foyer (même nom, même adresse) ; un seul joueur par courrier. Demandes incomplètes, hors délai, non conformes ou manifestement abusives : nulles/non prises en considération."
+  },
+  "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A8glement%20du%20jeu%20TARA%20TDF%20%202026%20%20vscp%20IDFACTO.pdf",
+  "source_hash": "38d3557c1cd087eea081db8cd376308fd0ad9a4453f511f5222d3c8b1651d8a3",
+  "extrait_le": "2026-12-19T10:07:41.105Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Le vélo électrique est remplacé par sa valeur en numéraire (2 100 €).",
+    "Justificatifs à envoyer dans les 10 jours ouvrés suivant le tirage (article 4) ; en cas de refus d'envoi du RIB sous 10 jours, le gagnant est destitué de son gain.",
+    "Le lot de 20 000 € concerne la session du 07/06 au 05/07/26 (Tour d’Auvergne Rhône-Alpes + Tour de France), alors que la session globale annoncée va jusqu'au 26/07/26."
+  ]
+}

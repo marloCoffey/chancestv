@@ -1,0 +1,55 @@
+{
+  "emission": "Cyclisme - Les championnats du monde 2026",
+  "emission_slug": "cyclisme-les-championnats-du-monde-2026",
+  "chaine": "France Télévisions",
+  "organisateur": "FRANCE TELEVISIONS DISTRIBUTION",
+  "titre": "Session du 20 au 27 septembre 2026",
+  "date_debut": "2026-09-20",
+  "date_fin": "2026-09-27",
+  "modes_participation": [
+    {
+      "type": "sms",
+      "numero": "7 3003",
+      "cout_eur": 0.99,
+      "detail": "0.99€ TTC/envoi + prix d'1 sms. Envoyer le mot clé VELOS proposé à l'antenne par le commentateur, puis envoyer ses coordonnées téléphoniques sur le serveur interactif de FRANCE TELEVISIONS DISTRIBUTION. Plusieurs messages selon un ordre défini ; attendre l'accusé de réception entre chaque SMS."
+    },
+    {
+      "type": "internet",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "IPTV Box Orange (service : 0,99€ TTC/transaction). À l'apparition d'un pop-up à l'antenne, appuyer sur la touche « OK » de la télécommande de la Box, répondre à la question et laisser ses coordonnées téléphoniques."
+    },
+    {
+      "type": "appel",
+      "numero": "3435",
+      "cout_eur": null,
+      "detail": "Répondre correctement à une question posée sur serveur interactif de FRANCE TELEVISIONS DISTRIBUTION. Coût de l'appel non précisé dans le règlement. Possibilité de « rebond » (numéro audiotel et/ou SMS communiqué en fin de participation) pour multiplier ses chances."
+    }
+  ],
+  "lots": [
+    {
+      "description": "1 vélo électrique ou mécanique au choix du gagnant (remis sous forme du montant correspondant, versé par virement bancaire dans un délai de 3 mois après réception du RIB). Tirage au sort le 27/09/26",
+      "valeur_eur": 2500,
+      "quantite": 4
+    }
+  ],
+  "nombre_gagnants": 4,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 70,
+    "possible": true,
+    "delai": "Demande au maximum 70 jours après la date de participation, cachet de la poste faisant foi ; remboursement par virement bancaire dans un délai de 3 (trois) à 6 (six) mois à compter de la réception de l'ensemble des justificatifs demandés.",
+    "adresse": "France Télévisions - Service Téléspectateurs, Jeux antenne « Cyclisme -Les championnats du monde 2026 », TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalites": "Frais remboursés : affranchissement (demande de règlement et de remboursement, tarif lent en vigueur), frais de participation par téléphone, par SMS et depuis l'IPTV. Un seul remboursement par participant, appel, foyer (même nom, même adresse) ; un seul joueur par courrier. Justificatifs : RIB au nom et adresse du demandeur produit par l'organisme bancaire (sans rature, flou ni inscription manuelle) ; facture détaillée complète de l'opérateur (page de garde comprise) avec nom, prénom, numéro utilisé, date et heure de l'appel ou du SMS ; pour mobile carte prépayée/recharge : copie recto/verso de la carte ou télé-recharge avec date et heure de participation. Demandes incomplètes, hors délai, non conformes ou abusives nulles/rejetées."
+  },
+  "source_url": "https://static.francetelevisions.fr/inline-images/Avenant%20R%C3%A8glement%20CYCLISME%20CHAMPIONNAT%20DU%20MONDE%202026.pdf",
+  "source_hash": "c72be93a23955f23681f15b4357e841f939daff3ee9ff1ba478d21b15c2af06c",
+  "extrait_le": "2026-12-19T10:09:03.656Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Le lot est attribué en contrepartie du vélo présenté : versement de la valeur numéraire de 2 500 € par virement, pas de vélo physique.",
+    "Le gagnant doit envoyer RIB et justificatifs de l'article 4 sous 10 jours (ouvrés selon l'article 4) à compter du tirage, sinon il est destitué de son gain.",
+    "La dotation peut évoluer ; seule la dotation promue le jour du tirage au sort fait foi."
+  ]
+}
