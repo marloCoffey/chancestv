@@ -224,6 +224,36 @@
       "hash": "c72be93a23955f23681f15b4357e841f939daff3ee9ff1ba478d21b15c2af06c",
       "extrait_le": "2026-12-19T10:09:03.657Z",
       "sessions": 1
+    },
+    "https://static.francetelevisions.fr/inline-images/avenant%202%20R%C3%A8glement%20de%20jeu%20Affaire%20Conclue%20-%2030%20novembre%202026%20au%20%2015%20janvier%202027.pdf": {
+      "hash": "1c179eb42f00bfa77058b5a67cf3c5a8f171251f8486ef7b879be3cde6efb6df",
+      "extrait_le": "2026-12-19T15:55:32.013Z",
+      "sessions": 0
+    },
+    "https://photos.tf1.fr/0/0/12cdm_reglt-207-maj-au-15122026-43bb38-bd4136-0@1x.pdf": {
+      "hash": "1d0a4c1470f99cb6dfb87701bbc5d8c2a9bd9d0108bc3a55e11f10bb20e4b2e2",
+      "extrait_le": "2026-12-19T15:57:55.289Z",
+      "sessions": 71
+    },
+    "https://static.francetelevisions.fr/inline-images/R%C3%A9glement%20MOT%20DE%20PASSE%20-%20dotation%20du%20%2030%20novembre%202026%20au%2001%20janvier%202027%20SAS%20ID%20FACTO.pdf": {
+      "hash": "7fcc494e510d8698aed279492a433063ac4e2985ada29e3525510b3b291c02dd",
+      "extrait_le": "2026-12-19T15:58:16.677Z",
+      "sessions": 1
+    },
+    "https://static.francetelevisions.fr/inline-images/Avenant%20R%C3%A8glement%20Tour%20de%20France%20%20homme%202026%20V%20ID%20Facto.pdf": {
+      "hash": "86d6352034a94a27fd7d140e0fc4736467465d742fabe9277e5829ef1d306b72",
+      "extrait_le": "2026-12-19T15:58:48.531Z",
+      "sessions": 0
+    },
+    "https://static.francetelevisions.fr/inline-images/02-R%C3%A8glement%20du%20jeu%20Tournoi%20des%206%20nations%20%202026%20%20vscp%20IDFACTO.pdf": {
+      "hash": "89a4c019be1f0b45180be1123093e54756b790d1d8d2645cbd4a12e2e5464500",
+      "extrait_le": "2026-12-19T15:59:14.998Z",
+      "sessions": 5
+    },
+    "https://static.francetelevisions.fr/inline-images/R%C3%A8glement%20du%20village%20pr%C3%A9f%C3%A9r%C3%A9%20des%20fran%C3%A7ais%202026_0.pdf": {
+      "hash": "f1c516d206d0e4d768abb05c4dafb574c341915d6fd6c193f893753fe8d95aef",
+      "extrait_le": "2026-12-19T15:59:27.345Z",
+      "sessions": 1
     }
   }
 }
