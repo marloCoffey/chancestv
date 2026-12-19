@@ -1,0 +1,66 @@
+{
+  "emission": "Les 12 coups de midi",
+  "emission_slug": "les-12-coups-de-midi",
+  "chaine": "TF1",
+  "organisateur": "e-TF1 (Société par Actions Simplifiée au capital de 1.000.000 €, RCS Nanterre 428 155 691, 1 quai du Point du Jour 92100 Boulogne-Billancourt)",
+  "titre": "Session du 13 septembre 2026 (voiture électrique)",
+  "date_debut": "2026-09-13",
+  "date_fin": "2026-09-13",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3680",
+      "cout_eur": 0.99,
+      "detail": "Session Antenne : 1 appel, service 0,99 €/appel + prix de l'appel (TTC)"
+    },
+    {
+      "type": "sms",
+      "numero": "71313",
+      "cout_eur": 1.98,
+      "detail": "Session Antenne et sessions complémentaires : 2 SMS (mot-clé, ex. MIDI ou ETOILE), soit 2 x 0,99 € + prix du SMS"
+    },
+    {
+      "type": "appel",
+      "numero": "3280",
+      "cout_eur": null,
+      "detail": "Sessions complémentaires : 1 appel, service 0,80 €/minute + prix de l'appel (TTC)"
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "Sur les box TV d'Orange (Session Antenne et sessions complémentaires) : 0,99 € par participation"
+    },
+    {
+      "type": "sms",
+      "numero": "72525",
+      "cout_eur": 1.98,
+      "detail": "Sessions TF1+ et sessions complémentaires TF1+ : 2 SMS, 0,99 €/SMS + prix du SMS"
+    }
+  ],
+  "lots": [
+    {
+      "description": "Voiture E-VITARA 61 KWH STYLE+ (39.150 €) + chèque global de 1.500 € (carte grise + 1 an d'assurance) ; OU de façon alternative un chèque compensatoire de 39.000 € ; tirage au sort le 13/09/2026",
+      "valeur_eur": 40650,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 90,
+    "possible": true,
+    "delai": "Demande à envoyer exclusivement par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi). Remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande (cachet de la poste faisant foi), par virement bancaire.",
+    "adresse": "Remboursements Jeux TF1, H2A Transperfect Connect, 1 quai Gabriel Péri, 94340 JOINVILLE-LE-PONT",
+    "modalites": "Remboursement des frais de participation, des frais d'affranchissement (tarif Lettre verte en vigueur) et d'impression (0,05 € TTC par page, recto-verso = 1 page ; pages sans rapport avec la demande non remboursées). Pièces exigées : RIB complet (IBAN et BIC) au nom du titulaire de la facture ; copie de la page de la facture/relevé détaillé avec coordonnées complètes du titulaire et numéro de téléphone ; pages faisant apparaître les numéros composés, date et heure de participation et montants facturés (contrat opérateur si la 1re page n'indique pas les coordonnées complètes) ; pour les cartes prépayées, relevé de consommation de l'opérateur. Aucun remboursement pour les accès via abonnement forfaitaire/illimité (Internet illimité, SMS illimités). Demande incomplète, illisible, erronée ou hors délai automatiquement rejetée. Une seule demande suffit pour l'ensemble des participations aux Jeux.",
+    "adresse_note": null
+  },
+  "source_url": "https://photos.tf1.fr/0/0/12cdm_reglt-207-maj-au-15122026-43bb38-bd4136-0@1x.pdf",
+  "source_hash": "1d0a4c1470f99cb6dfb87701bbc5d8c2a9bd9d0108bc3a55e11f10bb20e4b2e2",
+  "extrait_le": "2026-12-19T15:57:55.277Z",
+  "verification": "auto",
+  "confiance": {},
+  "alertes": [
+    "Modalité au 04/09/2026"
+  ]
+}

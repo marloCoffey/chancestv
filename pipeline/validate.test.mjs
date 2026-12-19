@@ -59,3 +59,10 @@ test('une liste renvoyée en texte JSON est reconvertie', async () => {
   assert.equal(r.sessions[0].lots[0].valeur_eur, 10);
   assert.deepEqual(r.doutes, ['Date de fin illisible']);
 });
+
+test('coût : 2 SMS et tarif à la minute', async () => {
+  const { corrigerCout } = await import('./extract.mjs');
+  assert.equal(corrigerCout({ type: 'sms', cout_eur: 0.99, detail: '2 SMS, 0,99 €/SMS' }).cout_eur, 1.98);
+  assert.equal(corrigerCout({ type: 'appel', cout_eur: 0.8, detail: '0,80 €/minute' }).cout_eur, null);
+  assert.equal(corrigerCout({ type: 'sms', cout_eur: 1.98, detail: '2 SMS' }).cout_eur, 1.98);
+});

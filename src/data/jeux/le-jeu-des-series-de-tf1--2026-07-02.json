@@ -10,7 +10,7 @@
     {
       "type": "appel",
       "numero": "3280",
-      "cout_eur": 0.8,
+      "cout_eur": null,
       "detail": "Service 0,80 €/minute + prix appel. Annexe : 1 appel au 3280 pour la Session Antenne et la Session Replay."
     },
     {
@@ -40,7 +40,7 @@
     {
       "type": "sms",
       "numero": "71313",
-      "cout_eur": 0.99,
+      "cout_eur": 2.97,
       "detail": "0,99 €/SMS + prix SMS. Annexe : 3 SMS pour la Session Antenne, 2 SMS pour la Session complémentaire antenne."
     },
     {
@@ -64,7 +64,7 @@
     {
       "type": "sms",
       "numero": "72525",
-      "cout_eur": 0.99,
+      "cout_eur": 2.97,
       "detail": "0,99 €/SMS + prix SMS. Annexe : 3 SMS pour la Session Replay, 2 SMS pour la Session complémentaire Replay."
     },
     {

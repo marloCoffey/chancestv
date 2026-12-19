@@ -37,7 +37,7 @@ const OUTIL = {
           properties: {
             type: { type: 'string', enum: ['sms', 'appel', 'internet', 'courrier', 'autre'] },
             numero: str,
-            cout_eur: { ...num, description: 'Coût TTC du service par envoi/appel, hors prix opérateur' },
+            cout_eur: { ...num, description: "Coût TTC d'UNE participation complète, hors prix opérateur : si une participation demande 2 SMS à 0,99 €, indiquer 1.98. Si le service est facturé à la minute, indiquer null et préciser le tarif dans detail." },
             detail: str,
           },
         },
@@ -136,6 +136,20 @@ async function lire(pdf) {
 }
 
 /**
+ * Filet de sécurité sur le coût d'une participation :
+ * « 2 SMS » à 0,99 € → 1,98 € ; tarif « à la minute » → null (coût réel inconnu, il dépend de la durée).
+ */
+export function corrigerCout(m) {
+  if (!m || typeof m !== 'object') return m;
+  const d = (m.detail ?? '').toString();
+  if (/minute|\/\s*min\b/i.test(d)) return { ...m, cout_eur: null };
+  const n = d.match(/\b(\d)\s*SMS\b/i);
+  if (m.type === 'sms' && n && Number(n[1]) > 1 && m.cout_eur && m.cout_eur < 1)
+    return { ...m, cout_eur: Math.round(m.cout_eur * Number(n[1]) * 100) / 100 };
+  return m;
+}
+
+/**
  * Sans tool_choice forcé, le modèle renvoie parfois une liste sous forme de texte JSON
  * (« "sessions": "[{...}]" ») : on la reconvertit. Une valeur unique devient une liste d'un élément.
  */
@@ -163,7 +177,7 @@ export function normaliser(r) {
   };
   const res = { ...r };
   res.sessions = liste(r.sessions).filter((x) => x && typeof x === 'object').map((s) => ({ ...s, lots: liste(s?.lots), alertes: liste(s?.alertes) }));
-  res.modes_participation = liste(r.modes_participation);
+  res.modes_participation = liste(r.modes_participation).map(corrigerCout);
   res.doutes = liste(r.doutes);
   res.remboursement = objet(r.remboursement);
   res.confiance = objet(r.confiance);

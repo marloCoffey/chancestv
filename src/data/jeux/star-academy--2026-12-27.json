@@ -16,7 +16,7 @@
     {
       "type": "sms",
       "numero": "72525",
-      "cout_eur": 0.99,
+      "cout_eur": 1.98,
       "detail": "Sessions Antenne, replay, complémentaires, TF1+ et complémentaires TF1+ : 2 SMS au 72525. 0,99€/SMS + prix SMS (TTC), soit 2 SMS par participation."
     },
     {
@@ -28,7 +28,7 @@
     {
       "type": "appel",
       "numero": "3280",
-      "cout_eur": 0.8,
+      "cout_eur": null,
       "detail": "Sessions complémentaires : 1 appel au 3280. Service 0,80€/minute + prix appel (TTC)."
     }
   ],

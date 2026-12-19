@@ -16,13 +16,13 @@
     {
       "type": "sms",
       "numero": "73030",
-      "cout_eur": 0.99,
+      "cout_eur": 1.98,
       "detail": "Session Antenne et Sessions complémentaires : 2 SMS au 73030, 0,99€/SMS + prix SMS (réponse directe ou mot-clé selon les indications à l'antenne)"
     },
     {
       "type": "appel",
       "numero": "3280",
-      "cout_eur": 0.8,
+      "cout_eur": null,
       "detail": "Sessions complémentaires : 1 appel au 3280, service 0,80€/minute + prix appel (tarif à la minute, pas à l'appel)"
     },
     {

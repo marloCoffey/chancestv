@@ -16,7 +16,7 @@
     {
       "type": "appel",
       "numero": "3280",
-      "cout_eur": 0.8,
+      "cout_eur": null,
       "detail": "Session(s) complémentaire(s) : 1 appel. Service 0,80€/minute + prix appel (tarif à la minute, pas à l'appel)."
     },
     {
@@ -40,13 +40,13 @@
     {
       "type": "sms",
       "numero": "71414",
-      "cout_eur": 0.99,
+      "cout_eur": 1.98,
       "detail": "Session Antenne et sessions complémentaires : 2 SMS. 0,99€/SMS + prix SMS."
     },
     {
       "type": "sms",
       "numero": "72525",
-      "cout_eur": 0.99,
+      "cout_eur": 1.98,
       "detail": "Session Antenne Streaming et sessions complémentaires Streaming : 2 SMS. 0,99€/SMS + prix SMS."
     },
     {

@@ -1,0 +1,59 @@
+{
+  "emission": "Tournoi des 6 Nations",
+  "emission_slug": "tournoi-des-6-nations",
+  "chaine": "France 2",
+  "organisateur": "FRANCE TELEVISIONS DISTRIBUTION",
+  "titre": "Session du 20 février 2026 – match France/Italie",
+  "date_debut": "2026-02-20",
+  "date_fin": "2026-02-20",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3435",
+      "cout_eur": 0.99,
+      "detail": "Audiotel : service 0.99 € TTC/appel + prix appel. Suivre les modalités énoncées par le chroniqueur, répondre à la question posée à l'antenne et/ou sur le serveur téléphonique de FRANCE TELEVISIONS DISTRIBUTION, puis laisser ses coordonnées téléphoniques. Le téléphone doit avoir les touches numériques, étoile (*) et dièse (#)."
+    },
+    {
+      "type": "sms",
+      "numero": "73003",
+      "cout_eur": 0.99,
+      "detail": "0.99 € TTC/envoi + prix d'1 SMS. Plusieurs SMS à envoyer selon un ordre défini ; attendre l'accusé de réception entre chaque message. Suivre les modalités du chroniqueur et/ou répondre à la question posée, puis laisser ses coordonnées téléphoniques."
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "IPTV Box Orange : service 0,99 € TTC/transaction. À l'apparition d'un pop-up à l'antenne, appuyer sur la touche « OK » de la télécommande de la Box, répondre à la question et laisser ses coordonnées téléphoniques."
+    }
+  ],
+  "lots": [
+    {
+      "description": "1ère mi-temps : 25 000 € au départ, gain évolutif ; seul le gain final annoncé en fin de 1ère mi-temps fait foi (tirage au sort le 20/02/26)",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "2ème mi-temps : 1 000 €/semaine pendant 1 an soit un total de 52 000 €, versés en une seule fois par virement (tirage au sort le 20/02/26)",
+      "valeur_eur": 52000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 2,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 70,
+    "possible": true,
+    "delai": "La demande de remboursement devra être faite au maximum 70 jours après la date de participation, cachet de la poste faisant foi. Remboursement par virement bancaire dans un délai de 3 (trois) à 6 (six) mois à compter de la réception de l'ensemble des justificatifs demandés.",
+    "adresse": "France Télévisions - Service Téléspectateurs, Jeux antenne « Tournoi des 6 Nations » - RIB, TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalites": "Frais remboursés : affranchissement (demande de règlement et de remboursement, au tarif lent en vigueur), participation par téléphone, par SMS, depuis l'IPTV. Justificatifs : RIB, facture détaillée de l'opérateur téléphonique, numéro de téléphone personnel utilisé, jour, date et heure de l'appel sur les serveurs interactifs. Pour un mobile avec carte prépayée/recharge : RIB, copie recto/verso de la carte prépayée ou de la télé-recharge utilisée, avec date et heure de la participation. Un seul remboursement par participant, appel, foyer, même nom, même adresse ; un seul joueur par courrier. Demandes incomplètes, hors délai, non conformes ou manifestement abusives nulles/non prises en considération. Remboursement par virement bancaire."
+  },
+  "source_url": "https://static.francetelevisions.fr/inline-images/02-R%C3%A8glement%20du%20jeu%20Tournoi%20des%206%20nations%20%202026%20%20vscp%20IDFACTO.pdf",
+  "source_hash": "89a4c019be1f0b45180be1123093e54756b790d1d8d2645cbd4a12e2e5464500",
+  "extrait_le": "2026-12-19T15:59:14.998Z",
+  "verification": "auto",
+  "confiance": {},
+  "alertes": [
+    "Gain évolutif en 1ère mi-temps : montant de départ 25 000 €, seul le gain final annoncé en fin de 1ère mi-temps fait foi.",
+    "Versement par virement dans un délai de 3 mois après réception du RIB et des justificatifs ; RIB et documents à envoyer sous 10 jours à compter du tirage, sous peine de perdre le gain."
+  ]
+}

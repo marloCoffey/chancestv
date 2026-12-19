@@ -101,7 +101,13 @@ jobs:
           node pipeline/veille.mjs
           if [ -f veille.md ]; then
             gh label create veille --color 0E8A16 --force >/dev/null 2>&1 || true
-            gh issue create --title "Veille des règlements – $(date +%d/%m/%Y)" --label veille --body-file veille.md
+            titre="Veille des règlements – $(date +%d/%m/%Y)"
+            # Une seule issue par jour, même si la collecte est relancée à la main
+            if gh issue list --label veille --state all --limit 20 --json title --jq '.[].title' | grep -Fxq "$titre"; then
+              echo "Veille déjà signalée aujourd'hui."
+            else
+              gh issue create --title "$titre" --label veille --body-file veille.md
+            fi
           fi
 
   deploiement:

@@ -16,7 +16,7 @@
     {
       "type": "sms",
       "numero": "71414",
-      "cout_eur": 0.99,
+      "cout_eur": 1.98,
       "detail": "Session Antenne : 2 SMS (séquence envoi/réponse). 0,99€/SMS + prix SMS."
     },
     {
@@ -28,7 +28,7 @@
     {
       "type": "sms",
       "numero": "72525",
-      "cout_eur": 0.99,
+      "cout_eur": 1.98,
       "detail": "Session Réseaux Sociaux : 2 SMS. 0,99€/SMS + prix SMS."
     }
   ],
