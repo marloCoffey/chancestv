@@ -209,6 +209,21 @@
       "hash": "fe4cf0e00a39262fece6a1317ab963b7ef0ecf086819bb1679e3f8f2ed65d1fa",
       "extrait_le": "2026-12-18T16:25:23.878Z",
       "sessions": 1
+    },
+    "https://static.francetelevisions.fr/inline-images/R%C3%A8glement%20du%20jeu%20Paris%20Roubaix%202026%20%20vscp%20IDFACTO_0.pdf": {
+      "hash": "35825794e7b49ae7390ab03e881499440ba5d8428e12441e59e23a56658e4c3b",
+      "extrait_le": "2026-12-19T10:07:26.994Z",
+      "sessions": 1
+    },
+    "https://static.francetelevisions.fr/inline-images/R%C3%A8glement%20du%20jeu%20TARA%20TDF%20%202026%20%20vscp%20IDFACTO.pdf": {
+      "hash": "38d3557c1cd087eea081db8cd376308fd0ad9a4453f511f5222d3c8b1651d8a3",
+      "extrait_le": "2026-12-19T10:07:41.105Z",
+      "sessions": 1
+    },
+    "https://static.francetelevisions.fr/inline-images/Avenant%20R%C3%A8glement%20CYCLISME%20CHAMPIONNAT%20DU%20MONDE%202026.pdf": {
+      "hash": "c72be93a23955f23681f15b4357e841f939daff3ee9ff1ba478d21b15c2af06c",
+      "extrait_le": "2026-12-19T10:09:03.657Z",
+      "sessions": 1
     }
   }
 }
