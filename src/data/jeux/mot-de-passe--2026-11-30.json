@@ -2,7 +2,7 @@
   "emission": "Mot de passe",
   "emission_slug": "mot-de-passe",
   "chaine": "France 3",
-  "organisateur": "France Télévisions Distribution",
+  "organisateur": "FRANCE TELEVISIONS DISTRIBUTION",
   "titre": "Session du 30 novembre 2026 au 1er janvier 2027",
   "date_debut": "2026-11-30",
   "date_fin": "2027-01-01",
@@ -11,50 +11,54 @@
       "type": "appel",
       "numero": "3243",
       "cout_eur": 0.99,
-      "detail": "0,99 € TTC par appel + prix de l'appel"
+      "detail": "Audiotel : 0.99€ TTC/appel + prix appel. Suivre les modalités annoncées à l'antenne et sur le serveur téléphonique, puis laisser ses coordonnées téléphoniques. Téléphone muni des touches numériques, étoile (*) et dièse (#)."
     },
     {
       "type": "sms",
-      "numero": "7 30 03",
+      "numero": "73003",
       "cout_eur": 0.99,
-      "detail": "0,99 € TTC par envoi + prix d'un SMS. Une participation nécessite l'envoi de plusieurs SMS successifs."
+      "detail": "0.99€ TTC/envoi + prix d'1 SMS. Plusieurs SMS à envoyer dans un ordre défini, en attendant l'accusé de réception entre chaque message. Numéro écrit « 7 3003 » dans le règlement."
     },
     {
       "type": "autre",
       "numero": null,
       "cout_eur": 0.99,
-      "detail": "TV connectée à une Box Orange (IPTV) : 0,99 € TTC par transaction"
+      "detail": "IPTV Box Orange : 0,99€ TTC/transaction. À l'apparition d'un pop-up à l'antenne, appuyer sur « OK » de la télécommande de la Box, répondre à la question et laisser ses coordonnées téléphoniques."
     }
   ],
   "lots": [
     {
-      "description": "Téléviseur 4K QLED 65 pouces, valeur 560 € TTC, contrepartie financière possible de 500 € (tirages des 30/11, 01/12, 02/12, 03/12, 04/12/26 et 01/01/27)",
+      "description": "1 TV 4K QLED Xiaomi A Pro 65 165 cm 4K UHD 2026 Gris anthracite (valeur 560 € TTC constatée au 27/11/26) ou modèle équivalent selon disponibilité ; 1 gagnant par jour, tirages au sort les 30/11, 01/12, 02/12, 03/12 et 04/12 (2026)",
       "valeur_eur": 560,
-      "quantite": 6
+      "quantite": 5
     },
     {
-      "description": "2 027 €/mois pendant 1 an, soit 24 324 €, versés en une seule fois",
+      "description": "2027 €/mois pendant 1 an soit un total de 24 324 €, versé en un seul versement par virement bancaire ; tirage au sort le 01/01/27",
       "valeur_eur": 24324,
       "quantite": 1
     }
   ],
-  "nombre_gagnants": 7,
+  "nombre_gagnants": 6,
   "participation_gratuite": null,
   "remboursement": {
-    "possible": true,
-    "delai": "Demande à envoyer au plus tard 70 jours après la date de participation (cachet de la poste faisant foi). Remboursement par virement sous 3 à 6 mois après réception des justificatifs.",
     "delai_jours": 70,
-    "adresse": "France Télévisions – Service Téléspectateurs, Jeux antenne « Mot de passe », TSA 17430, 86963 FUTUROSCOPE CEDEX",
-    "modalites": "Sont remboursés les frais de participation et l'affranchissement au tarif lent. Joindre : un RIB ; la facture détaillée de l'opérateur faisant apparaître le numéro, la date et l'heure de l'appel ou du SMS ; pour une ligne prépayée, la copie recto/verso de la carte ou de la recharge. Un seul remboursement par participant et par foyer (même nom, même adresse), une seule personne par courrier. Les demandes incomplètes, hors délai ou manifestement abusives sont rejetées."
+    "possible": true,
+    "delai": "70 jours maximum après la date de participation, cachet de la poste faisant foi ; remboursement par virement bancaire dans un délai de 3 (trois) à 6 (six) mois à compter de la réception de l'ensemble des justificatifs demandés",
+    "adresse": "France Télévisions - Service Téléspectateurs, Jeux antenne « Mot de passe », TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalites": "Frais remboursés : affranchissement (demande de règlement et de remboursement, au tarif lent en vigueur), frais de participation par téléphone, par SMS et depuis l'IPTV. Un seul remboursement par participant, appel, foyer (même nom, même adresse) ; un seul joueur par courrier. Justificatifs : RIB ; facture détaillée de l'opérateur faisant apparaître le numéro utilisé ainsi que la date et l'heure de l'appel ou du SMS ; pour un mobile avec carte prépayée/recharge, copie recto/verso de la carte ou de la télérecharge utilisée, avec date de l'appel et heure de participation. Demandes incomplètes, hors délai, non conformes ou manifestement abusives : nulles / non prises en considération."
   },
   "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A9glement%20MOT%20DE%20PASSE%20-%20dotation%20du%20%2030%20novembre%202026%20au%2001%20janvier%202027%20SAS%20ID%20FACTO.pdf",
-  "source_hash": "manuel-hash-non-calcule",
-  "extrait_le": "2026-12-13T19:50:00.000Z",
+  "source_hash": "7fcc494e510d8698aed279492a433063ac4e2985ada29e3525510b3b291c02dd",
+  "extrait_le": "2026-12-19T15:58:16.676Z",
   "verification": "humaine",
   "confiance": {},
   "alertes": [
-    "Mécanisme « rebond » : en fin de participation, il peut être proposé de rejouer pour multiplier ses chances (coefficient annoncé dans les messages de fin de jeu), ce qui multiplie aussi le coût.",
-    "Gros lot (24 324 €) : le gagnant doit envoyer ses justificatifs et son RIB sous 10 jours ouvrés, sinon le gain est perdu. Versement en une fois sous 3 mois.",
-    "Lots livrés uniquement en France métropolitaine."
+    "Dates de tirage : 30/11, 01/12, 02/12, 03/12, 04/12 (2026) et 01/01/2027.",
+    "TV : le gagnant peut obtenir à la place une contrepartie financière fixée à 500 €.",
+    "TV : livraison uniquement en France métropolitaine ; pour les îles et l'outre-mer, contrepartie financière correspondant à la valeur du lot.",
+    "Rente de 24 324 € : versement en une seule fois par virement, sous réserve de bonne réception du RIB, dans un délai de 3 mois à compter de la réception de tous les éléments demandés à l'article 4.",
+    "Justificatifs à déposer dans le coffre-fort ID FACTO sous 10 jours ouvrés après le tirage, sinon le gagnant perd son gain.",
+    "En cas de changement d'ordre de présentation des lots, seul le lot présenté le jour de la diffusion fait foi.",
+    "Possibilité de « rebond » pour multiplier ses chances d'être tiré au sort (coefficient annoncé à la fin du jeu)."
   ]
 }
