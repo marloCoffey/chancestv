@@ -1,0 +1,59 @@
+{
+  "emission": "Star Academy",
+  "emission_slug": "star-academy",
+  "chaine": "TF1",
+  "organisateur": "e-TF1",
+  "titre": "Session Antenne – chèque de 25.000€ (1ère demi-finale) (modalité au 21/12/2026)",
+  "date_debut": null,
+  "date_fin": null,
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3213",
+      "cout_eur": 0.99,
+      "detail": "1 appel au 3213 : Service 0,99€/appel + prix appel. Sessions Antenne et replay."
+    },
+    {
+      "type": "appel",
+      "numero": "3280",
+      "cout_eur": null,
+      "detail": "1 appel au 3280 : Service 0,80€/minute + prix appel (facturé à la minute). Sessions complémentaires."
+    },
+    {
+      "type": "sms",
+      "numero": "72525",
+      "cout_eur": 1.98,
+      "detail": "2 SMS au 72525 par participation, à 0,99€/SMS + prix SMS. Sessions Antenne, replay, complémentaires, TF1+ et complémentaires TF1+."
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "Sur les box TV d'Orange : 0,99€ par participation. Sessions Antenne et complémentaires."
+    }
+  ],
+  "lots": [
+    {
+      "description": "1 chèque de 25.000€ (vingt-cinq mille euros). Tirage au sort le soir de la première demi-finale, durant le prime.",
+      "valeur_eur": 25000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 1,
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 90,
+    "possible": true,
+    "delai": "Demande à envoyer exclusivement par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi). Remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande (cachet de la poste faisant foi), par virement bancaire.",
+    "adresse": "Remboursement Jeux TF1, H2A TRANSPERFECT CONNECT, 1 quai Gabriel Péri, 94340 JOINVILLE-LE-PONT",
+    "modalites": "Sont remboursés les frais de participation, ainsi que les frais d'affranchissement (tarif Lettre verte) et d'impression (0,05 € TTC par page, recto-verso = 1 page). Justificatifs exigés : RIB complet (IBAN et BIC) au nom du titulaire de la facture ; copie de la page de la facture indiquant les coordonnées complètes du titulaire de la ligne et le numéro attribué ; page(s) de la facture et du relevé détaillé faisant apparaître les numéros composés, la date et l'heure de participation et les montants facturés (contrat de l'opérateur si la 1ère page n'indique pas les coordonnées). Pour une carte prépayée ou télé-recharge, relevé de consommation obtenu auprès de l'opérateur. Une seule demande suffit pour toutes les participations aux Jeux. Pas de remboursement pour les accès via abonnement forfaitaire illimité (Internet illimité, SMS illimités). Demande incomplète, illisible, erronée ou hors délai : rejetée automatiquement."
+  },
+  "source_url": "https://photos.tf1.fr/0/0/reglement-general-et-annexe-des-jeux-star-academy-2026_2027-5-d2a3e3-50a7ff-0@1x.pdf",
+  "source_hash": "19b496d52b96b136d0ba354f8e8a481c8d6746983d45ce9b38422a660b15e729",
+  "extrait_le": "2026-12-22T11:40:23.204Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Période : lors de la diffusion du prime de la 1ère demi-finale sur TF1. Date exacte non précisée."
+  ]
+}
