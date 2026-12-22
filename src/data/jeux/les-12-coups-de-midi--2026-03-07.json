@@ -2,8 +2,8 @@
   "emission": "Les 12 coups de midi",
   "emission_slug": "les-12-coups-de-midi",
   "chaine": "TF1",
-  "organisateur": "e-TF1",
-  "titre": "Session spéciale Rugby : 3 × 15 000 €",
+  "organisateur": "e-TF1 (SAS au capital de 1.000.000 €, RCS Nanterre n° 428 155 691, 1 quai du Point du Jour 92100 Boulogne-Billancourt)",
+  "titre": "Session spéciale Rugby – 7 mars 2026 – 3 chèques de 15.000 €",
   "date_debut": "2026-03-07",
   "date_fin": "2026-03-07",
   "modes_participation": [
@@ -11,24 +11,36 @@
       "type": "appel",
       "numero": "3680",
       "cout_eur": 0.99,
-      "detail": "0,99 € TTC par appel + prix de l'appel (session antenne)"
+      "detail": "Session Antenne : 1 appel au 3680, 0,99 € l'appel + prix de l'appel (TTC)."
+    },
+    {
+      "type": "appel",
+      "numero": "3280",
+      "cout_eur": null,
+      "detail": "Session(s) Complémentaire(s) : 1 appel au 3280, service 0,80 €/minute + prix de l'appel (facturation à la minute)."
     },
     {
       "type": "sms",
       "numero": "71313",
       "cout_eur": 1.98,
-      "detail": "2 SMS par participation : 2 × 0,99 € TTC + prix des SMS"
+      "detail": "Sessions Antenne et Complémentaires : 2 SMS au 71313 (mot-clé MIDI ou ETOILE selon la session), 2 x 0,99 € + prix des SMS."
+    },
+    {
+      "type": "sms",
+      "numero": "72525",
+      "cout_eur": 1.98,
+      "detail": "Sessions TF1+ et Complémentaires TF1+ : 2 SMS au 72525 (0,99 €/SMS + prix du SMS selon l'article 7)."
     },
     {
       "type": "autre",
       "numero": null,
       "cout_eur": 0.99,
-      "detail": "Box TV Orange : 0,99 € TTC par participation"
+      "detail": "Sur les box TV d'Orange : 0,99 € par participation (Sessions Antenne et Complémentaires)."
     }
   ],
   "lots": [
     {
-      "description": "15 000 € (tirage du 07/03/26)",
+      "description": "Chèque de 15.000 € ; tirage au sort le 07/03/2026",
       "valeur_eur": 15000,
       "quantite": 3
     }
@@ -36,21 +48,16 @@
   "nombre_gagnants": 3,
   "participation_gratuite": null,
   "remboursement": {
-    "possible": true,
-    "delai": "Demande à envoyer par courrier au plus tard 90 jours après la date de la première participation (cachet de la poste faisant foi). Une seule demande couvre toutes les participations aux jeux d'e-TF1 jusqu'à 90 jours. Remboursement par virement dans un délai maximal de 6 mois.",
     "delai_jours": 90,
-    "adresse": "Remboursement Jeux TF1, H2A TELEMARKETING, 21 Rue de Stalingrad, 94110 ARCUEIL",
-    "modalites": "Sont remboursés les frais de participation (sur la base du montant facturé), l'affranchissement au tarif Lettre verte et l'impression (0,05 € par page). Joindre : un RIB complet (IBAN et BIC) au nom du titulaire de la ligne ; la page de la facture avec les coordonnées complètes du titulaire et le numéro de ligne ; uniquement les pages du relevé détaillé où figurent les numéros composés pour jouer, avec date, heure et montant. Pour une carte prépayée, demander un relevé de consommation à l'opérateur. Selon le règlement, un accès via un forfait illimité (SMS ou internet illimités) ne donne lieu à aucun remboursement. Toute demande incomplète ou hors délai est rejetée."
+    "possible": true,
+    "delai": "Demande à envoyer exclusivement par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi). Remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande (cachet de la poste faisant foi), par virement bancaire, sous réserve de la réception de l'ensemble des informations demandées, et sauf cas de force majeure.",
+    "adresse": "Remboursements Jeux TF1, H2A Transperfect Connect, 1 quai Gabriel Péri, 94340 JOINVILLE-LE-PONT",
+    "modalites": "Sont remboursés les frais de participation (sur la base du montant figurant sur la facture ou le relevé de consommation détaillé, surcoûts éventuels compris), les frais d'affranchissement (tarif économique dit Lettre verte en vigueur) et les frais d'impression (0,05 € TTC par page, recto-verso = 1 page ; pages sans rapport avec la demande non remboursées). Justificatifs : RIB complet (IBAN et BIC) au nom du titulaire de la facture ; copie de la page de la facture avec coordonnées complètes du titulaire (nom, prénom, adresse) et numéro de téléphone ; copie des seules pages de la facture / du relevé détaillé faisant apparaître les numéros composés, date et heure de participation et montants facturés (pour une carte prépayée : relevé de consommation de l'opérateur). Une seule demande suffit pour l'ensemble des participations aux jeux. Pas de remboursement pour les accès via un abonnement forfaitaire illimité (Internet illimité, SMS illimités). Toute demande incomplète, illisible, erronée ou hors délai est automatiquement rejetée."
   },
-  "source_url": "https://photos.tf1.fr/0/0/12cdm_reglt-181-maj-au-27022026-a9d63f-6c1300-0@1x.pdf",
-  "source_hash": "4e81a332ddc50252a8f20f24781f6627ed78db315c10f5ad51e2cf0004f73e26",
-  "extrait_le": "2026-12-13T19:40:00.000Z",
+  "source_url": "https://photos.tf1.fr/0/0/12cdm_reglt-207bis-maj-au-15122026-c91988-624b45-0@1x.pdf",
+  "source_hash": "f4d4bebf46002ff161295ba9b3afc79df34901668366a0a6524e752beb951480",
+  "extrait_le": "2026-12-22T11:43:36.097Z",
   "verification": "humaine",
   "confiance": {},
-  "alertes": [
-    "Participation par SMS : 2 messages à 0,99 € chacun, soit 1,98 € par participation (hors prix des SMS).",
-    "Une seule participation effective par question est retenue pour le tirage, quel que soit le moyen utilisé : rejouer à la même question n'ajoute pas de chance.",
-    "Le jeu n'est pas ouvert au replay ni au direct décalé : seules les participations pendant la diffusion en direct comptent.",
-    "Adresse de remboursement : les règlements TF1 plus récents (novembre-décembre 2026) indiquent une nouvelle adresse, Remboursement Jeux TF1, H2A TRANSPERFECT CONNECT, 1 quai Gabriel Péri, 94340 JOINVILLE-LE-PONT. Vérifiez le règlement en vigueur avant d'envoyer votre demande."
-  ]
+  "alertes": []
 }
