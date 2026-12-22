@@ -254,6 +254,21 @@
       "hash": "f1c516d206d0e4d768abb05c4dafb574c341915d6fd6c193f893753fe8d95aef",
       "extrait_le": "2026-12-19T15:59:27.345Z",
       "sessions": 1
+    },
+    "https://photos.tf1.fr/0/0/reglement-general-et-annexe-des-jeux-star-academy-2026_2027-5-d2a3e3-50a7ff-0@1x.pdf": {
+      "hash": "19b496d52b96b136d0ba354f8e8a481c8d6746983d45ce9b38422a660b15e729",
+      "extrait_le": "2026-12-22T11:40:23.207Z",
+      "sessions": 11
+    },
+    "https://photos.tf1.fr/0/0/reglement-general-annexe-petits-plats-en-equilibre-ndeg188-45097c-04c1a0-0@1x.pdf": {
+      "hash": "34fc860e435b23623bd24eca91622fc102d3d2f1e67b631b831b237fe79093c7",
+      "extrait_le": "2026-12-22T11:41:21.714Z",
+      "sessions": 20
+    },
+    "https://photos.tf1.fr/0/0/12cdm_reglt-207bis-maj-au-15122026-c91988-624b45-0@1x.pdf": {
+      "hash": "f4d4bebf46002ff161295ba9b3afc79df34901668366a0a6524e752beb951480",
+      "extrait_le": "2026-12-22T11:43:36.101Z",
+      "sessions": 71
     }
   }
 }
