@@ -2,8 +2,8 @@
   "emission": "Les 12 coups de midi",
   "emission_slug": "les-12-coups-de-midi",
   "chaine": "TF1",
-  "organisateur": "e-TF1 (Société par Actions Simplifiée au capital de 1.000.000 €, RCS Nanterre 428 155 691, 1 quai du Point du Jour 92100 Boulogne-Billancourt)",
-  "titre": "Session du 25 août 2026 (voiture électrique)",
+  "organisateur": "e-TF1 (SAS au capital de 1.000.000 €, RCS Nanterre n° 428 155 691, 1 quai du Point du Jour 92100 Boulogne-Billancourt)",
+  "titre": "Session du 25 août 2026 – voiture électrique",
   "date_debut": "2026-08-25",
   "date_fin": "2026-08-25",
   "modes_participation": [
@@ -11,37 +11,42 @@
       "type": "appel",
       "numero": "3680",
       "cout_eur": 0.99,
-      "detail": "Session Antenne : 1 appel, service 0,99 €/appel + prix de l'appel (TTC)"
-    },
-    {
-      "type": "sms",
-      "numero": "71313",
-      "cout_eur": 1.98,
-      "detail": "Session Antenne et sessions complémentaires : 2 SMS (mot-clé, ex. MIDI ou ETOILE), soit 2 x 0,99 € + prix du SMS"
+      "detail": "Session Antenne : 1 appel au 3680, 0,99 € l'appel + prix de l'appel (TTC)."
     },
     {
       "type": "appel",
       "numero": "3280",
       "cout_eur": null,
-      "detail": "Sessions complémentaires : 1 appel, service 0,80 €/minute + prix de l'appel (TTC)"
+      "detail": "Session(s) Complémentaire(s) : 1 appel au 3280, service 0,80 €/minute + prix de l'appel (facturation à la minute)."
     },
     {
-      "type": "autre",
-      "numero": null,
-      "cout_eur": 0.99,
-      "detail": "Sur les box TV d'Orange (Session Antenne et sessions complémentaires) : 0,99 € par participation"
+      "type": "sms",
+      "numero": "71313",
+      "cout_eur": 1.98,
+      "detail": "Sessions Antenne et Complémentaires : 2 SMS au 71313 (mot-clé MIDI ou ETOILE selon la session), 2 x 0,99 € + prix des SMS."
     },
     {
       "type": "sms",
       "numero": "72525",
       "cout_eur": 1.98,
-      "detail": "Sessions TF1+ et sessions complémentaires TF1+ : 2 SMS, 0,99 €/SMS + prix du SMS"
+      "detail": "Sessions TF1+ et Complémentaires TF1+ : 2 SMS au 72525 (0,99 €/SMS + prix du SMS selon l'article 7)."
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "Sur les box TV d'Orange : 0,99 € par participation (Sessions Antenne et Complémentaires)."
     }
   ],
   "lots": [
     {
-      "description": "Voiture E-VITARA 61 KWH STYLE+ (39.150 €) + chèque global de 1.500 € (carte grise + 1 an d'assurance) ; OU de façon alternative un chèque compensatoire de 39.000 € ; tirage au sort le 25/08/2026",
-      "valeur_eur": 40650,
+      "description": "Voiture de l'étoile : E-VITARA 61 KWH STYLE+ avec peinture métal So'Color Land Breeze Green toit Black ; tirage au sort le 25/08/2026",
+      "valeur_eur": 39150,
+      "quantite": 1
+    },
+    {
+      "description": "Carte grise + 1 an d'assurance sous la forme d'un chèque global",
+      "valeur_eur": 1500,
       "quantite": 1
     }
   ],
@@ -50,17 +55,16 @@
   "remboursement": {
     "delai_jours": 90,
     "possible": true,
-    "delai": "Demande à envoyer exclusivement par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi). Remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande (cachet de la poste faisant foi), par virement bancaire.",
+    "delai": "Demande à envoyer exclusivement par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi). Remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande (cachet de la poste faisant foi), par virement bancaire, sous réserve de la réception de l'ensemble des informations demandées, et sauf cas de force majeure.",
     "adresse": "Remboursements Jeux TF1, H2A Transperfect Connect, 1 quai Gabriel Péri, 94340 JOINVILLE-LE-PONT",
-    "modalites": "Remboursement des frais de participation, des frais d'affranchissement (tarif Lettre verte en vigueur) et d'impression (0,05 € TTC par page, recto-verso = 1 page ; pages sans rapport avec la demande non remboursées). Pièces exigées : RIB complet (IBAN et BIC) au nom du titulaire de la facture ; copie de la page de la facture/relevé détaillé avec coordonnées complètes du titulaire et numéro de téléphone ; pages faisant apparaître les numéros composés, date et heure de participation et montants facturés (contrat opérateur si la 1re page n'indique pas les coordonnées complètes) ; pour les cartes prépayées, relevé de consommation de l'opérateur. Aucun remboursement pour les accès via abonnement forfaitaire/illimité (Internet illimité, SMS illimités). Demande incomplète, illisible, erronée ou hors délai automatiquement rejetée. Une seule demande suffit pour l'ensemble des participations aux Jeux.",
-    "adresse_note": null
+    "modalites": "Sont remboursés les frais de participation (sur la base du montant figurant sur la facture ou le relevé de consommation détaillé, surcoûts éventuels compris), les frais d'affranchissement (tarif économique dit Lettre verte en vigueur) et les frais d'impression (0,05 € TTC par page, recto-verso = 1 page ; pages sans rapport avec la demande non remboursées). Justificatifs : RIB complet (IBAN et BIC) au nom du titulaire de la facture ; copie de la page de la facture avec coordonnées complètes du titulaire (nom, prénom, adresse) et numéro de téléphone ; copie des seules pages de la facture / du relevé détaillé faisant apparaître les numéros composés, date et heure de participation et montants facturés (pour une carte prépayée : relevé de consommation de l'opérateur). Une seule demande suffit pour l'ensemble des participations aux jeux. Pas de remboursement pour les accès via un abonnement forfaitaire illimité (Internet illimité, SMS illimités). Toute demande incomplète, illisible, erronée ou hors délai est automatiquement rejetée."
   },
-  "source_url": "https://photos.tf1.fr/0/0/12cdm_reglt-207-maj-au-15122026-43bb38-bd4136-0@1x.pdf",
-  "source_hash": "1d0a4c1470f99cb6dfb87701bbc5d8c2a9bd9d0108bc3a55e11f10bb20e4b2e2",
-  "extrait_le": "2026-12-19T15:57:55.278Z",
-  "verification": "auto",
+  "source_url": "https://photos.tf1.fr/0/0/12cdm_reglt-207bis-maj-au-15122026-c91988-624b45-0@1x.pdf",
+  "source_hash": "f4d4bebf46002ff161295ba9b3afc79df34901668366a0a6524e752beb951480",
+  "extrait_le": "2026-12-22T11:43:36.088Z",
+  "verification": "humaine",
   "confiance": {},
   "alertes": [
-    "Modalité au 19/08/2026"
+    "Alternative : un chèque compensatoire de 39.000 € à la place de la voiture."
   ]
 }
