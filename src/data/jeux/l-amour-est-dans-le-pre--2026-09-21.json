@@ -45,5 +45,9 @@
     "Un seul gagnant tiré au sort à la fin du jeu, parmi toutes les participations de toute la période.",
     "Limite : 10 participations maximum par support et par émission. Au-delà, les participations ne comptent plus pour le tirage et ne sont pas remboursées.",
     "Mécanisme « coefficient multiplicateur » : après une participation, il peut être proposé de rejouer (nouveaux SMS ou 3 € sur le site) pour multiplier ses chances. Cela multiplie aussi le coût."
-  ]
+  ],
+  "gagnants": {
+    "information": "le gagnant, tiré au sort à l'issue du jeu, est contacté par M6 Distribution Digital au numéro de téléphone utilisé pour jouer, dans les 8 jours suivant le tirage. Il doit confirmer son gain et donner ses nom, prénom et adresse dans les 30 jours, sinon le lot revient à un gagnant suppléant. Aucun message n'est envoyé aux perdants.",
+    "publication": "les nom, prénom(s) et numéro de département du gagnant peuvent être publiés sur le site M6+ et les autres supports de M6 pendant 3 mois (le gagnant peut s'y opposer)."
+  }
 }
