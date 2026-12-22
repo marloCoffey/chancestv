@@ -11,8 +11,10 @@ const il60 = new Date(Date.parse(AUJOURDHUI) - 60 * 86_400_000).toISOString().sl
 const termines = jeux.filter((j) => statut(j) === 'termine' && (j.date_fin ?? '') >= il60);
 ---
 <Base title="Jeux TV par SMS en cours" description="Les jeux télévisés par SMS et appel actuellement ouverts : lots, coût de participation, dates et règlement.">
-  <h1>Jeux en cours</h1>
-  <p class="lead">Mis à jour automatiquement chaque jour à partir des règlements officiels. Dernière mise à jour : {dateFr(AUJOURDHUI)}.</p>
+  <div class="bandeau">
+    <h1>Jeux en cours</h1>
+    <p class="lead">Mis à jour automatiquement chaque jour à partir des règlements officiels. Dernière mise à jour : {dateFr(AUJOURDHUI)}.</p>
+  </div>
 
   <h2>En cours</h2>
   {enCours.length ? <ul class="grille">{enCours.map((j) => <li><CarteJeu jeu={j} /></li>)}</ul>

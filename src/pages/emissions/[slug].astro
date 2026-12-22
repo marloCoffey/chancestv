@@ -7,7 +7,7 @@ import JaiJoue from '../../components/JaiJoue.astro';
 import { SITE } from '../../config';
 import {
   getEmissions, statsEmission, statut, euros, dateFr, valeurLots, lotsVariables, coutParticipation,
-  resumeEmission, LIBELLE_MODE, type Emission,
+  resumeEmission, LIBELLE_MODE, AUJOURDHUI, tiragesSession, lotPrincipal, lotSansDate, type Emission,
 } from '../../lib/jeux';
 
 export async function getStaticPaths() {
@@ -33,9 +33,40 @@ const pageChaine = /\bm6\b|w9|6ter/i.test(emission.chaine)
     : /france/i.test(emission.chaine)
       ? 'https://www.francetelevisions.fr/et-vous/jeux/jeux-concours-tv'
       : null;
+// --- Tirages au sort : dernier et prochain ---
+const tirages = emission.jeux.flatMap(tiragesSession).sort((a, b) => a.date.localeCompare(b.date));
+const dernierTirage = [...tirages].reverse().find((t) => t.date < AUJOURDHUI) ?? null;
+const prochainTirage = tirages.find((t) => t.date >= AUJOURDHUI) ?? null;
+// Jeu en cours dont le règlement ne date pas le tirage (ex. « le soir de la finale »)
+const enCoursSansDate = !prochainTirage
+  ? emission.jeux.find((j) => ['en-cours', 'a-venir'].includes(statut(j)) && !tiragesSession(j).length) ?? null
+  : null;
+const infoGagnants = emission.jeux.find((j) => j.gagnants)?.gagnants ?? null;
+const estTf1 = /tf1|tmc|tfx/i.test(emission.chaine);
+const lotsTexte = (lots: typeof courant.lots) =>
+  lots.map((l) => `${l.quantite && l.quantite > 1 ? `${l.quantite} × ` : ''}${lotSansDate(l.description)}${l.valeur_eur != null && !/\d[\d .]*\s?€/.test(l.description) ? ` (${euros(l.valeur_eur)})` : ''}`).join(' + ');
+const libelleDate = (t: { date: string; precision: string }) =>
+  t.precision === 'fin' ? `fin des participations le ${dateFr(t.date)}` : (t.date === AUJOURDHUI ? `aujourd'hui, ${dateFr(t.date)}` : dateFr(t.date));
+const lotPhare = lotPrincipal((prochainTirage ?? dernierTirage)?.lots ?? courant.lots);
+const coupeMot = (t: string, n: number) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1)) + '…');
+
 const origine = ref.verification === 'humaine' ? 'relues par nos soins' : 'extraites automatiquement (par une intelligence artificielle), sans relecture humaine';
 
 const faq = [
+  {
+    q: `Quand a lieu le tirage au sort du jeu de ${emission.nom} ?`,
+    r: prochainTirage
+      ? `D'après le règlement, le prochain tirage est prévu le ${dateFr(prochainTirage.date)}${prochainTirage.precision === 'fin' ? " (date de fin des participations ; le tirage a lieu en général à la clôture du jeu)" : ''}.${dernierTirage ? ` Le précédent a eu lieu le ${dateFr(dernierTirage.date)}.` : ''}`
+      : dernierTirage
+        ? `Le dernier tirage connu a eu lieu le ${dateFr(dernierTirage.date)}. Aucun nouveau tirage n'est annoncé dans les règlements que nous avons trouvés.`
+        : `Le règlement ne précise pas de date de tirage : elle est annoncée à l'antenne.`,
+  },
+  {
+    q: `Comment savoir si j'ai gagné au jeu de ${emission.nom} ?`,
+    r: infoGagnants?.information
+      ? `D'après le règlement : ${infoGagnants.information} Seul l'organisateur connaît l'identité du gagnant ; ChancesTV n'a pas accès à cette information.`
+      : `C'est l'organisateur qui contacte le gagnant, en général aux coordonnées utilisées pour jouer ; les modalités exactes (délai, justificatifs à fournir) figurent dans le règlement. Seul l'organisateur connaît l'identité du gagnant ; ChancesTV n'a pas accès à cette information.`,
+  },
   {
     q: `Combien coûte une participation au jeu de ${emission.nom} ?`,
     r: cout != null
@@ -71,15 +102,18 @@ const jsonLd = [
 ];
 ---
 <Base
-  title={`Jeu ${emission.nom} : coût, gains et remboursement`}
-  description={`Jeu SMS de ${emission.nom} (${emission.chaine}) : coût réel de participation, lots en jeu, historique de ${stats.sessions} session(s) et lettre de remboursement prête à envoyer.`}
+  title={`Jeu ${emission.nom} (${emission.chaine}) : tirage au sort, gagnant, lots et remboursement`}
+  description={coupeMot(`${prochainTirage ? `Prochain tirage au sort le ${dateFr(prochainTirage.date)}` : dernierTirage ? `Dernier tirage le ${dateFr(dernierTirage.date)}` : `Jeu ${emission.nom}`}${lotPhare ? ` : ${lotPhare}` : ''}. Gagnant, coût réel, chances et remboursement des SMS.`, 160)}
   jsonLd={jsonLd}
 >
-  <p class="fil"><a href="/emissions/">Émissions</a> › {emission.nom}</p>
-  <h1>Jeu {emission.nom}</h1>
-  <div class="entete-fiche">
-    <Badges jeu={courant} verification />
-    <span class="meta">{emission.chaine} · organisé par {ref.organisateur ?? 'non précisé'}</span>
+  <div class="bandeau">
+    <p class="fil"><a href="/emissions/">Émissions</a> › {emission.nom}</p>
+    <h1>Jeu {emission.nom}</h1>
+    <div class="entete-fiche">
+      <Badges jeu={courant} verification />
+      <span class="meta">{emission.chaine}{(dernierTirage || prochainTirage) && <> · {prochainTirage ? `prochain tirage ${prochainTirage.precision === 'fin' ? 'vers le' : 'le'} ${dateFr(prochainTirage.date)}` : `dernier tirage le ${dateFr(dernierTirage!.date)}`}</>}</span>
+    </div>
+    <p class="meta" style="margin:.3rem 0 0">Organisé par {ref.organisateur ? ref.organisateur.split(/\s*[(,]/)[0] : 'non précisé'}</p>
   </div>
 
   <div class="grille" style="margin-top:1.4rem">
@@ -87,6 +121,62 @@ const jsonLd = [
     <div class="carte"><div class="meta">Lots annoncés (toutes sessions)</div><div class="gros-chiffre">{stats.totalDistribue ? euros(stats.totalDistribue) : 'Non chiffrés'}</div><div class="meta">{stats.gagnants ? `${stats.gagnants} gagnant(s) annoncé(s)` : 'montants annoncés à l\'antenne'}</div></div>
     <div class="carte"><div class="meta">Remboursement</div><div class="gros-chiffre">{rb.possible ? 'Oui' : rb.possible === false ? 'Non' : '?'}</div><div class="meta">{rb.delai_jours ? `demande sous ${rb.delai_jours} jours` : 'voir le règlement'}</div></div>
   </div>
+
+  <h2 id="tirage">Tirage au sort : dates et gagnant</h2>
+  <div class="carte">
+    <dl class="fiche">
+      {dernierTirage && (
+        <>
+          <dt>Dernier tirage</dt>
+          <dd>
+            <strong>{libelleDate(dernierTirage)}</strong>
+            {dernierTirage.lots.length > 0 && <><br />Lot : {lotsTexte(dernierTirage.lots)}</>}
+          </dd>
+        </>
+      )}
+      <dt>Prochain tirage</dt>
+      <dd>
+        {prochainTirage ? (
+          <>
+            <strong>{libelleDate(prochainTirage)}</strong>
+            {prochainTirage.lots.length > 0 && <><br />Lot : {lotsTexte(prochainTirage.lots)}</>}
+          </>
+        ) : enCoursSansDate ? (
+          <>
+            <strong>date non précisée par le règlement</strong> (annoncée à l'antenne)
+            {enCoursSansDate.lots.length > 0 && <><br />Lot : {lotsTexte(enCoursSansDate.lots)}</>}
+          </>
+        ) : (
+          <>Aucun tirage annoncé dans les règlements que nous avons trouvés{pageChaine && <> ; un nouveau jeu a peut-être été publié sur la <a href={pageChaine} rel="nofollow noopener" target="_blank">page des règlements de la chaîne</a></>}.</>
+        )}
+      </dd>
+      <dt>Qui a gagné ?</dt>
+      <dd>
+        ChancesTV ne connaît pas l'identité des gagnants : seul l'organisateur la détient.
+        {infoGagnants?.publication
+          ? <> D'après le règlement : {infoGagnants.publication}</>
+          : estTf1
+            ? <> Consultez la page officielle de TF1 <a href="https://www.tf1.fr/tf1/gagnants-reglements-remboursement-des-jeux-tv/news" rel="nofollow noopener" target="_blank">« Gagnants, règlements et remboursement des jeux TV »</a>, ou le règlement, qui indique si la liste des gagnants peut être demandée.</>
+            : pageChaine
+              ? <> Consultez la <a href={pageChaine} rel="nofollow noopener" target="_blank">page officielle des jeux de la chaîne</a> ou le règlement, qui indique si la liste des gagnants peut être demandée.</>
+              : <> Le règlement indique si la liste des gagnants peut être demandée.</>}
+      </dd>
+      <dt>Comment le gagnant est prévenu</dt>
+      <dd>
+        {infoGagnants?.information
+          ? <>D'après le règlement : {infoGagnants.information}</>
+          : <>Par l'organisateur, en général aux coordonnées utilisées pour jouer. Le délai et les justificatifs à fournir sont précisés dans le <a href={ref.source_url} rel="nofollow noopener" target="_blank">règlement officiel</a>.</>}
+      </dd>
+    </dl>
+  </div>
+  <div class="encart">
+    <strong>Attention aux arnaques :</strong> un vrai gain ne se paie jamais. Un SMS, un appel ou un message sur les réseaux
+    sociaux qui vous annonce un gain et vous demande des frais, un code ou vos coordonnées bancaires pour le « débloquer »
+    est une tentative d'escroquerie. En cas de doute, contactez l'organisateur par ses coordonnées officielles.
+  </div>
+  {(dernierTirage?.precision === 'fin' || prochainTirage?.precision === 'fin') && (
+    <p class="meta">« Fin des participations » : le règlement ne donne pas la date exacte du tirage ; il a lieu en général à la clôture du jeu.</p>
+  )}
 
   <h2 id="session-courante">{statut(courant) === 'en-cours' ? 'Session en cours' : statut(courant) === 'a-venir' ? 'Prochaine session' : 'Dernière session connue'}</h2>
   {sansSuite && (

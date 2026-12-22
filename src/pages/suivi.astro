@@ -5,8 +5,10 @@ import { getEmissions, resumeEmission } from '../lib/jeux';
 const emissions = (await getEmissions()).map(resumeEmission);
 ---
 <Base title="Suivre mes participations et dépenses" description="Notez vos participations aux jeux TV par SMS, vos gains et vos remboursements. Sans compte : tout reste dans votre navigateur.">
-  <h1>Mon suivi</h1>
-  <p class="lead">Combien avez-vous vraiment dépensé ? Notez vos participations : le bilan et les dates limites de remboursement se calculent tout seuls.</p>
+  <div class="bandeau">
+    <h1>Mon suivi</h1>
+    <p class="lead">Combien avez-vous vraiment dépensé ? Notez vos participations : le bilan et les dates limites de remboursement se calculent tout seuls.</p>
+  </div>
   <p class="meta">Aucun compte : vos données restent dans ce navigateur, sur cet appareil. Pensez à exporter une sauvegarde de temps en temps.</p>
 
   <section class="grille" id="bilan" aria-live="polite"></section>

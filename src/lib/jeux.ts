@@ -53,7 +53,11 @@ export const euros = (n: number | null | undefined, decimales = false) =>
     : n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: decimales || n % 1 ? 2 : 0, minimumFractionDigits: decimales || n % 1 ? 2 : 0 });
 
 export const dateFr = (d: string | null | undefined, court = false) =>
-  d ? new Date(d + 'T12:00:00Z').toLocaleDateString('fr-FR', court ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
+  d
+    ? new Date(d + 'T12:00:00Z')
+        .toLocaleDateString('fr-FR', court ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'long', year: 'numeric' })
+        .replace(/^1 /, '1er ')
+    : '—';
 
 export const valeurLots = (j: Jeu) => {
   const connus = j.lots.filter((l) => l.valeur_eur != null);
@@ -91,3 +95,76 @@ export const resumeEmission = (e: Emission) => ({
   delaiJours: e.dernier.remboursement.delai_jours,
   adresse: e.dernier.remboursement.adresse,
 });
+
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+const sansAccent = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+/** Toutes les dates citées dans un texte (« 20 décembre 2026 », « 20/12/2026 », « 20/12/26 »), au format AAAA-MM-JJ. */
+export function datesDansTexte(t: string): string[] {
+  const res: string[] = [];
+  for (const a of t.matchAll(/(\d{1,2})(?:er)?\s+(janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[ée]cembre)\s+(\d{4})/gi)) {
+    const m = MOIS.findIndex((x) => sansAccent(x) === sansAccent(a[2]));
+    if (m >= 0) res.push(`${a[3]}-${String(m + 1).padStart(2, '0')}-${a[1].padStart(2, '0')}`);
+  }
+  for (const b of t.matchAll(/(\d{1,2})\/(\d{1,2})\/(\d{4}|\d{2})\b/g)) {
+    if (Number(b[2]) >= 1 && Number(b[2]) <= 12) res.push(`${b[3].length === 2 ? '20' + b[3] : b[3]}-${b[2].padStart(2, '0')}-${b[1].padStart(2, '0')}`);
+  }
+  return [...new Set(res)].filter((d) => !Number.isNaN(Date.parse(d)));
+}
+
+export interface Tirage {
+  date: string;
+  /** reglement = date fournie ; texte = date citée dans le lot ou les infos ; fin = fin des participations (date exacte inconnue) */
+  precision: 'reglement' | 'texte' | 'fin';
+  lots: Jeu['lots'];
+  jeu: Jeu;
+}
+
+/** Retire une date ou un jour placé en tête d'un lot (« 13/12/2026 : », « Samedi 12 décembre : », « Tirage du … : »). */
+export const lotSansDate = (t: string) =>
+  t.replace(/^\s*(?:tirage\s+du\s+)?(?:(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\s+)?[^:]{0,25}\d[^:]{0,20}:\s*/i, '').trim() || t;
+
+/**
+ * Tirages au sort d'une session, déduits du règlement :
+ * - un lot qui cite sa date (« 13/12/2026 : … ») donne un tirage à cette date ;
+ * - sinon la date de tirage du règlement, ou une date citée à côté du mot « tirage » ;
+ * - à défaut, la fin de la session (les tirages ont lieu en général à la clôture des participations).
+ */
+export function tiragesSession(j: Jeu): Tirage[] {
+  const parDate = new Map<string, Tirage>();
+  const ajouter = (date: string, precision: Tirage['precision'], lot?: Jeu['lots'][number]) => {
+    if (j.date_debut && date < j.date_debut) return;
+    const t = parDate.get(date) ?? { date, precision, lots: [], jeu: j };
+    if (lot) t.lots.push(lot);
+    parDate.set(date, t);
+  };
+  const lotsSansDate: Jeu['lots'] = [];
+  for (const l of j.lots) {
+    const ds = datesDansTexte(l.description);
+    if (ds.length) ds.forEach((d) => ajouter(d, 'texte', l));
+    else lotsSansDate.push(l);
+  }
+  if (!parDate.size) {
+    let d: string | null = j.date_tirage ?? null;
+    let precision: Tirage['precision'] = 'reglement';
+    if (!d) {
+      for (const t of [...j.alertes, j.titre]) {
+        if (!/tirage|tir[ée] au sort/i.test(t)) continue;
+        const ds = datesDansTexte(t).filter((x) => !j.date_debut || x >= j.date_debut);
+        if (ds.length) { d = ds.sort().at(-1)!; precision = 'texte'; break; }
+      }
+    }
+    if (!d && j.date_fin) { d = j.date_fin; precision = 'fin'; }
+    if (d) { ajouter(d, precision); parDate.get(d)!.lots.push(...lotsSansDate); }
+  }
+  return [...parDate.values()];
+}
+
+/** Lot principal d'une liste de lots, pour les titres (voiture ou bien nommé en priorité, sinon la plus grosse valeur). */
+export function lotPrincipal(lots: Jeu['lots']): string | null {
+  if (!lots.length) return null;
+  const voiture = lots.find((l) => /voiture|v[ée]hicule|ford|renault|peugeot|tesla|range rover|mustang|citro[eë]n|toyota|suzuki/i.test(l.description));
+  const l = voiture ?? [...lots].sort((a, b) => (b.valeur_eur ?? -1) - (a.valeur_eur ?? -1))[0];
+  return lotSansDate(l.description).replace(/\s*\(.*?\)\s*/g, ' ').replace(/^1\s+(?=\D)/, '').split(/[,;]/)[0].trim();
+}

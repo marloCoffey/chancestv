@@ -16,8 +16,10 @@ const faq = [
 const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) };
 ---
 <Base title="Se faire rembourser ses SMS de jeux TV" description="Comment récupérer l'argent de vos SMS et appels surtaxés envoyés aux jeux télévisés : justificatifs, délais, adresse et lettre pré-remplie." jsonLd={jsonLd}>
-  <h1>Se faire rembourser ses SMS et appels</h1>
-  <p class="lead">Les SMS envoyés aux jeux télévisés peuvent souvent être remboursés. Voici comment faire, avec une lettre pré-remplie pour chaque émission.</p>
+  <div class="bandeau">
+    <h1>Se faire rembourser ses SMS et appels</h1>
+    <p class="lead">Les SMS envoyés aux jeux télévisés peuvent souvent être remboursés. Voici comment faire, avec une lettre pré-remplie pour chaque émission.</p>
+  </div>
 
   <div class="encart">
     Ce guide est général. Les conditions varient d'un règlement à l'autre, et les adresses et délais repris ici

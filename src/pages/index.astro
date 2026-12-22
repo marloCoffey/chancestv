@@ -37,7 +37,7 @@ const jsonLd = {
     <div class="chiffres">
       <div><strong>{emissions.length}</strong><span>émission(s) suivie(s)</span></div>
       <div><strong>{jeux.length}</strong><span>sessions de jeu archivées</span></div>
-      <div><strong>{euros(total)}</strong><span>de lots annoncés</span></div>
+      <div><strong>{euros(Math.round(total))}</strong><span>de lots annoncés</span></div>
       <div><strong>{gagnants}</strong><span>gagnants annoncés</span></div>
     </div>
   </section>

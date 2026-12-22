@@ -14,8 +14,10 @@ const tous = jeux.flatMap((j) => j.lots.filter((l) => l.valeur_eur != null).flat
 const median = tous.length ? tous[Math.floor(tous.length / 2)] : null;
 ---
 <Base title="Statistiques des lots des jeux TV" description="Montants annoncés, lot médian et plus gros gains des jeux télévisés par SMS, émission par émission.">
-  <h1>Statistiques</h1>
-  <p class="lead">Ce que les jeux annoncent réellement, d'après leurs règlements.</p>
+  <div class="bandeau">
+    <h1>Statistiques</h1>
+    <p class="lead">Ce que les jeux annoncent réellement, d'après leurs règlements.</p>
+  </div>
 
   <div class="encart encart-info">
     Ces chiffres portent sur les lots <strong>annoncés</strong> dans les règlements. Connaître le nombre de gagnants ne

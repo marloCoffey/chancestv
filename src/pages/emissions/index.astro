@@ -6,8 +6,10 @@ import { getEmissions, statsEmission, euros, coutParticipation } from '../../lib
 const emissions = await getEmissions();
 ---
 <Base title="Toutes les émissions avec jeux SMS" description="Catalogue des émissions de télévision proposant des jeux par SMS ou appel : coût, lots, historique et remboursement.">
-  <h1>Les émissions</h1>
-  <p class="lead">Chaque fiche réunit le règlement, le coût réel, l'historique des lots et la marche à suivre pour se faire rembourser.</p>
+  <div class="bandeau">
+    <h1>Les émissions</h1>
+    <p class="lead">Chaque fiche réunit le règlement, le coût réel, l'historique des lots et la marche à suivre pour se faire rembourser.</p>
+  </div>
 
   <label class="recherche"><span class="sr-only">Rechercher une émission</span>
     <input type="search" id="recherche" placeholder="Rechercher une émission ou une chaîne…" autocomplete="off" />

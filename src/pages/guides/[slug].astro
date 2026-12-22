@@ -44,12 +44,16 @@ const jsonLd = [
 ];
 ---
 <Base title={d.titre} description={d.description} jsonLd={jsonLd} type="article">
+  <div class="bandeau">
+    <div class="article">
+      <p class="fil"><a href="/guides/">Guides</a> › {d.categorie}</p>
+      <h1>{d.titre}</h1>
+      <p class="meta">
+        Publié le {dateFr(d.publie)}{d.maj && <> · mis à jour le {dateFr(d.maj)}</>}
+      </p>
+    </div>
+  </div>
   <article class="article">
-    <p class="fil"><a href="/guides/">Guides</a> › {d.categorie}</p>
-    <h1>{d.titre}</h1>
-    <p class="meta">
-      Publié le {dateFr(d.publie)}{d.maj && <> · mis à jour le {dateFr(d.maj)}</>}
-    </p>
 
     <div class="en-bref">
       <p class="en-bref-titre">En bref</p>

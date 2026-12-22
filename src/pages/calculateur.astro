@@ -36,11 +36,13 @@ const scenarios = [
 ];
 ---
 <Base title="Calculateur : quelles sont vos chances aux jeux TV par SMS ?" description="Estimez simplement vos chances de gagner à un jeu télévisé par SMS, ce que vous dépensez et ce que vous récupérez en moyenne. Explications pas à pas.">
-  <h1>Quelles sont vraiment mes chances ?</h1>
-  <p class="lead">
-    Répondez à trois questions : le calculateur vous dit, en clair, vos chances de gagner et ce que vous récupérez
-    en moyenne pour chaque euro dépensé.
-  </p>
+  <div class="bandeau">
+    <h1>Quelles sont vraiment mes chances ?</h1>
+    <p class="lead">
+      Répondez à trois questions : le calculateur vous dit, en clair, vos chances de gagner et ce que vous récupérez
+      en moyenne pour chaque euro dépensé.
+    </p>
+  </div>
 
   <form id="calc" data-emissions={JSON.stringify(emissions)} data-scenarios={JSON.stringify(scenarios)} novalidate>
     <!-- Étape 1 -->
@@ -183,7 +185,7 @@ const scenarios = [
     /* global : le bloc résultat est généré par le script, hors du périmètre des styles limités d'Astro */
     .etape { margin: 1rem 0; }
     .etape-titre { display: flex; align-items: center; gap: .6rem; margin: 0 0 .8rem; font-size: 1.15rem; }
-    .etape-num { flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--or); color: #111218; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; font-size: .95rem; }
+    .etape-num { flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--or); color: var(--nuit); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; font-size: .95rem; }
     .aide { color: var(--discret); font-size: .9rem; margin: .7rem 0 0; }
     .scenarios { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top: .8rem; }
     .scenario { display: flex; gap: .55rem; align-items: flex-start; border: 1px solid var(--bord); border-radius: 10px; padding: .75rem .8rem; cursor: pointer; background: var(--surface-2); }
@@ -196,8 +198,8 @@ const scenarios = [
     .avance { margin-top: 1rem; }
     .avance summary { cursor: pointer; color: var(--accent); font-weight: 600; }
     .resultat-carte { margin-top: 1.4rem; border-width: 2px; }
-    .phrase { font-size: 1.3rem; line-height: 1.4; color: #fff; margin: 0 0 .4rem; }
-    .phrase strong { font-family: var(--titre); font-stretch: 85%; color: var(--or); }
+    .phrase { font-size: 1.3rem; line-height: 1.4; color: var(--marine); margin: 0 0 .4rem; }
+    .phrase strong { font-family: var(--titre); font-stretch: 85%; color: var(--or-texte); }
     .phrase strong { font-size: 1.55rem; }
     .jauge { height: 14px; border-radius: 999px; background: var(--bord); overflow: hidden; margin: .5rem 0 .3rem; }
     .jauge > div { height: 100%; background: var(--or); border-radius: 999px; }

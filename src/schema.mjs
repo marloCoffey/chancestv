@@ -31,6 +31,13 @@ export function jeuSchema(z) {
       }),
     ),
     nombre_gagnants: z.number().int().nullable(),
+    /** Date du tirage au sort, si le règlement la donne (sinon déduite à l'affichage) */
+    date_tirage: date.nullable().default(null),
+    /** Comment le gagnant est prévenu et si / où son nom est publié, d'après le règlement */
+    gagnants: z
+      .object({ information: z.string().nullable(), publication: z.string().nullable() })
+      .nullable()
+      .default(null),
     participation_gratuite: z.string().nullable(),
     remboursement: z.object({
       possible: z.boolean().nullable(),

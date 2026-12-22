@@ -6,8 +6,10 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.ordre - b.d
 const categories = ['Remboursement', 'Comprendre', 'Probabilités', 'Émissions'] as const;
 ---
 <Base title="Guides : tout comprendre aux jeux TV par SMS" description="Remboursement, probabilités, règles, coût réel : des guides clairs et sourcés pour comprendre les jeux télévisés par SMS avant de jouer.">
-  <h1>Les guides</h1>
-  <p class="lead">Des réponses claires et sourcées aux questions que l'on se pose avant (et après) avoir envoyé un SMS.</p>
+  <div class="bandeau">
+    <h1>Les guides</h1>
+    <p class="lead">Des réponses claires et sourcées aux questions que l'on se pose avant (et après) avoir envoyé un SMS.</p>
+  </div>
 
   {categories.map((c) => {
     const liste = guides.filter((g) => g.data.categorie === c);

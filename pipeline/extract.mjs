@@ -64,6 +64,7 @@ const OUTIL = {
             titre: { type: 'string', description: 'Ex. « Session du 24 octobre au 28 novembre 2026 »' },
             date_debut: { ...str, description: 'AAAA-MM-JJ' },
             date_fin: { ...str, description: 'AAAA-MM-JJ (tenir compte des avenants)' },
+            date_tirage: { ...str, description: 'AAAA-MM-JJ du tirage au sort de cette session, si le règlement la donne ; sinon null' },
             lots: {
               type: 'array',
               items: {
@@ -79,6 +80,14 @@ const OUTIL = {
             nombre_gagnants: { type: ['integer', 'null'] },
             alertes: { type: 'array', items: { type: 'string' }, description: 'Informations utiles au lecteur : gain évolutif, bonus, avenant…' },
           },
+        },
+      },
+      gagnants: {
+        type: ['object', 'null'],
+        description: 'Ce que dit le règlement sur les gagnants ; null si rien',
+        properties: {
+          information: { ...str, description: 'Comment et dans quel délai le gagnant est prévenu, et ce qu\'il doit fournir (ex. « contacté par téléphone dans les 72 h, doit envoyer ses justificatifs sous 10 jours »)' },
+          publication: { ...str, description: 'Si et où le nom ou la liste des gagnants est publié ou peut être demandé' },
         },
       },
       confiance: {
@@ -100,7 +109,8 @@ Règles strictes :
 - N'invente rien. Information absente = null.
 - Recopie montants, délais et adresses exactement.
 - Dates en AAAA-MM-JJ. Applique les avenants mentionnés.
-- Décris CHAQUE session listée dans le règlement (annexes comprises).
+- Décris CHAQUE session listée dans le règlement (annexes comprises), avec la date de son tirage au sort si elle est donnée.
+- Résume dans "gagnants" comment le gagnant est prévenu et si sa liste ou son nom est publié ou communicable.
 - Signale dans "doutes" toute incohérence du document ou tout point que tu n'as pas pu trancher.
 - Si le document n'est pas un règlement de jeu télévisé, renvoie sessions = [] et explique-le dans "doutes".
 Réponds UNIQUEMENT en appelant l'outil enregistrer_reglement, sans texte autour.`;
@@ -181,6 +191,7 @@ export function normaliser(r) {
   res.doutes = liste(r.doutes);
   res.remboursement = objet(r.remboursement);
   res.confiance = objet(r.confiance);
+  if (r.gagnants != null) res.gagnants = objet(r.gagnants);
   return res;
 }
 
@@ -243,6 +254,10 @@ async function main() {
           modes_participation: r.modes_participation ?? [],
           lots: s.lots ?? [],
           nombre_gagnants: s.nombre_gagnants ?? null,
+          date_tirage: dateOk(s.date_tirage),
+          gagnants: r.gagnants && (r.gagnants.information || r.gagnants.publication)
+            ? { information: r.gagnants.information ?? null, publication: r.gagnants.publication ?? null }
+            : null,
           participation_gratuite: r.participation_gratuite ?? null,
           remboursement: { delai_jours: null, ...r.remboursement },
           source_url: meta.source_url || (meta.depot ? pageReglements(r.chaine) || 'https://www.chancestv.fr/' : meta.url),
