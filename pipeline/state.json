@@ -269,6 +269,21 @@
       "hash": "f4d4bebf46002ff161295ba9b3afc79df34901668366a0a6524e752beb951480",
       "extrait_le": "2026-12-22T11:43:36.101Z",
       "sessions": 71
+    },
+    "https://static.francetelevisions.fr/inline-images/14%20-%20REGLEMENT%20%20%20tlmvpsp-du%2027%20decembre%20au%2018%20janvier%202027.pdf": {
+      "hash": "70afae01404112235c11dae1a204a58cd56c4c5f98e500bb3915cb41539f4114",
+      "extrait_le": "2026-12-23T11:33:58.277Z",
+      "sessions": 19
+    },
+    "https://photos.tf1.fr/0/0/reglement-general-annexe-petits-plats-en-equilibre-ndeg188-95ddf8-7ba031-0@1x.pdf": {
+      "hash": "ef6ddec105cbf7f0edf1c1a06b7f998fce3c1621a6cc1d21a3d218a62151d353",
+      "extrait_le": "2026-12-23T11:35:03.176Z",
+      "sessions": 20
+    },
+    "https://static.francetelevisions.fr/inline-images/R%C3%A8glement%20du%20jeu%20Slam%20du%2024%20decembre%202026%20au%2015%20janvier%202027%20%20vscp%20IDFACTO.pdf": {
+      "hash": "f339306a02e40584c5488d599df421402d675b8d6787af8abd826fddc9e5d148",
+      "extrait_le": "2026-12-23T11:35:45.811Z",
+      "sessions": 10
     }
   }
 }
