@@ -284,6 +284,11 @@
       "hash": "f339306a02e40584c5488d599df421402d675b8d6787af8abd826fddc9e5d148",
       "extrait_le": "2026-12-23T11:35:45.811Z",
       "sessions": 10
+    },
+    "https://photos.tf1.fr/0/0/12cdm-pt_reglt-11-du-17122026-fadbca-f7d46b-0@1x.pdf": {
+      "hash": "8e88a6352684307f08d479cb4e7cc6664e63fd97e7057561f91ee57fff97304a",
+      "extrait_le": "2026-12-25T11:34:46.585Z",
+      "sessions": 4
     }
   }
 }
