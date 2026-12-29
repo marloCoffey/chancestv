@@ -117,6 +117,11 @@ async function main() {
     const existant = await lireJson(path.join(DATA, f), null);
 
     if (nomsConnus.has(jeu.emission_slug)) jeu.emission = nomsConnus.get(jeu.emission_slug);
+    // Session sans aucune date ni aucun montant (ex. « L'étoile aux cadeaux » récurrente) : rien d'utile à publier.
+    if (!jeu.date_debut && !jeu.date_fin && !jeu.lots.some((l) => l.valeur_eur != null)) {
+      console.log(`  · ${f} ignorée : ni date ni montant`);
+      continue;
+    }
     if (existant && (memeContenu(existant, jeu) || memesEssentiels(existant, jeu))) {
       ignorees++;
       continue;
