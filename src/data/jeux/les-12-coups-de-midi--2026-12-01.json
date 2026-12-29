@@ -2,8 +2,8 @@
   "emission": "Les 12 coups de midi",
   "emission_slug": "les-12-coups-de-midi",
   "chaine": "TF1",
-  "organisateur": "e-TF1 (Société par Actions Simplifiée au capital de 1.000.000 €, RCS Nanterre 428 155 691, 1 quai du Point du Jour 92100 Boulogne-Billancourt)",
-  "titre": "Calendrier de l'Avent - du 1er au 24 décembre 2026",
+  "organisateur": "e-TF1 (SAS au capital de 1.000.000 €, RCS Nanterre 428 155 691, 1 quai du Point du Jour 92100 Boulogne-Billancourt)",
+  "titre": "Calendrier de l'Avent – session Antenne du 1er au 24 décembre 2026",
   "date_debut": "2026-12-01",
   "date_fin": "2026-12-24",
   "modes_participation": [
@@ -14,177 +14,187 @@
       "detail": "Session Antenne : 1 appel, service 0,99 €/appel + prix de l'appel (TTC)"
     },
     {
-      "type": "sms",
-      "numero": "71313",
-      "cout_eur": 1.98,
-      "detail": "Session Antenne et sessions complémentaires : 2 SMS (mot-clé, ex. MIDI ou ETOILE), soit 2 x 0,99 € + prix du SMS"
-    },
-    {
       "type": "appel",
       "numero": "3280",
       "cout_eur": null,
-      "detail": "Sessions complémentaires : 1 appel, service 0,80 €/minute + prix de l'appel (TTC)"
+      "detail": "Session(s) complémentaire(s) : service 0,80 €/minute + prix de l'appel (TTC). Facturé à la minute."
     },
     {
-      "type": "autre",
-      "numero": null,
-      "cout_eur": 0.99,
-      "detail": "Sur les box TV d'Orange (Session Antenne et sessions complémentaires) : 0,99 € par participation"
+      "type": "sms",
+      "numero": "71313",
+      "cout_eur": 1.98,
+      "detail": "Sessions Antenne et complémentaires : 2 SMS à 0,99 €/SMS + prix du SMS (mot-clé MIDI ou ETOILE selon la session)"
     },
     {
       "type": "sms",
       "numero": "72525",
       "cout_eur": 1.98,
-      "detail": "Sessions TF1+ et sessions complémentaires TF1+ : 2 SMS, 0,99 €/SMS + prix du SMS"
+      "detail": "Sessions TF1+ et complémentaires TF1+ : 2 SMS à 0,99 €/SMS + prix du SMS"
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "Sur les box TV d'Orange : 0,99 € par participation"
     }
   ],
   "lots": [
     {
-      "description": "Chaque jour : somme d'argent associée désignée par la roue lors de l'émission, de 3.000 à 50.000 € (en plus du cadeau du jour)",
+      "description": "Somme d'argent associée désignée par la roue, chaque jour (de 3.000 à 50.000 €), en plus du cadeau du jour",
       "valeur_eur": null,
       "quantite": 24
     },
     {
-      "description": "Samedi 12 décembre : chèque de 12.000 € pour un 2e gagnant",
+      "description": "Samedi 12 décembre : 2e gagnant, chèque de 12.000 €",
       "valeur_eur": 12000,
       "quantite": 1
     },
     {
-      "description": "01/12/2026 : Jeux/Jouets enfants, sous la forme d'un chèque de 2.500 €",
+      "description": "01/12 : Jeux/Jouets enfants, sous forme d'un chèque de 2.500 €",
       "valeur_eur": 2500,
       "quantite": 1
     },
     {
-      "description": "02/12/2026 : Smartphone SAMSUNG Galaxy Z Fold 8 (256 Go) OU chèque de 1.900 €",
+      "description": "02/12 : Smartphone pliable Samsung Galaxy Z Fold 8 (256 Go) OU chèque de 1.900 €",
       "valeur_eur": 1999,
       "quantite": 1
     },
     {
-      "description": "03/12/2026 : Pack Apple (iPad Wi-Fi 128 Go, iPhone 17 256 Go, Apple Watch Série 11, MacBook Air 13 pouces M4 16/256 Go, AirPods Pro 3) OU chèque de 3.400 €",
+      "description": "03/12 : Pack Apple (iPad Wi-Fi 128 Go, iPhone 17 256 Go, Apple Watch Série 11, MacBook Air 13 pouces M4 16/256 Go, AirPods Pro 3) OU chèque de 3.400 €",
       "valeur_eur": 3425,
       "quantite": 1
     },
     {
-      "description": "04/12/2026 : Pack SONOS (Arc Ultra + Sonos ERA 100 + Sonos Mini Sub) OU chèque de 1.700 €",
+      "description": "04/12 : Pack SONOS (Arc Ultra + Sonos ERA 100 + Sonos Mini Sub) OU chèque de 1.700 €",
       "valeur_eur": 1777,
       "quantite": 1
     },
     {
-      "description": "05/12/2026 : TV Samsung OLED 77' réf. 77S85H gamme 2026 OU chèque de 2.700 €",
+      "description": "05/12 : TV Samsung OLED 77' réf. 77S85H gamme 2026 OU chèque de 2.700 €",
       "valeur_eur": 2799,
       "quantite": 1
     },
     {
-      "description": "06/12/2026 : Jeux/Jouets enfants, sous la forme d'un chèque de 2.500 €",
+      "description": "06/12 : Jeux/Jouets enfants, sous forme d'un chèque de 2.500 €",
       "valeur_eur": 2500,
       "quantite": 1
     },
     {
-      "description": "07/12/2026 : Pack Dyson (Multi Styler Airwrap i.d, aspirateur V16, chauffage ventilateur Hot+Cool HF1 Remote Link) OU chèque de 1.800 €",
+      "description": "07/12 : Pack Dyson (Multi Styler Airwrap i.d, aspirateur V16, chauffage ventilateur Hot+Cool HF1) OU chèque de 1.800 €",
       "valeur_eur": 1897,
       "quantite": 1
     },
     {
-      "description": "08/12/2026 : 2 smartphones pliables Samsung Galaxy Z Flip 8 256 Go OU chèque de 2.350 €",
+      "description": "08/12 : 2 smartphones pliables Samsung Galaxy Z Flip 8 256 Go OU chèque de 2.350 €",
       "valeur_eur": 2398,
       "quantite": 1
     },
     {
-      "description": "09/12/2026 : Pack Console (PS5 Slim Édition Numérique 825 Go, Xbox Série S 512 Go, Nintendo Switch 2 256 Go) OU chèque global de 1.350 €",
+      "description": "09/12 : Pack Console (PS5 Slim numérique 825 Go, Xbox Série S 512 Go, Nintendo Switch 2 256 Go) OU chèque global de 1.350 €",
       "valeur_eur": 1369,
       "quantite": 1
     },
     {
-      "description": "11/12/2026 : Smartphone SAMSUNG Galaxy Z Fold 8 (256 Go) OU chèque de 1.900 €",
+      "description": "10/12 : cadeau non précisé (« - » dans le tableau)",
+      "valeur_eur": null,
+      "quantite": 1
+    },
+    {
+      "description": "11/12 : Smartphone pliable Samsung Galaxy Z Fold 8 (256 Go) OU chèque de 1.900 €",
       "valeur_eur": 1999,
       "quantite": 1
     },
     {
-      "description": "12/12/2026 : MacBook Air 13 pouces M5 (16/512 Go) + imprimante HP Envy 6130 OU chèque de 1.400 €",
+      "description": "12/12 : MacBook Air 13 pouces M5 (16/512 Go) + imprimante HP Envy 6130 OU chèque de 1.400 €",
       "valeur_eur": 1495,
       "quantite": 1
     },
     {
-      "description": "13/12/2026 : Pack SONOS OU chèque de 1.700 €",
+      "description": "13/12 : Pack SONOS OU chèque de 1.700 €",
       "valeur_eur": 1777,
       "quantite": 1
     },
     {
-      "description": "14/12/2026 : TV Samsung OLED 77' 77S85H OU chèque de 2.700 €",
+      "description": "14/12 : TV Samsung OLED 77' 77S85H OU chèque de 2.700 €",
       "valeur_eur": 2799,
       "quantite": 1
     },
     {
-      "description": "15/12/2026 : Pack Dyson OU chèque de 1.800 €",
+      "description": "15/12 : Pack Dyson OU chèque de 1.800 €",
       "valeur_eur": 1897,
       "quantite": 1
     },
     {
-      "description": "16/12/2026 : 2 Samsung Galaxy Z Flip 8 256 Go OU chèque de 2.350 €",
+      "description": "16/12 : 2 smartphones pliables Samsung Galaxy Z Flip 8 OU chèque de 2.350 €",
       "valeur_eur": 2398,
       "quantite": 1
     },
     {
-      "description": "17/12/2026 : Pack Console OU chèque global de 1.350 €",
+      "description": "17/12 : Pack Console OU chèque global de 1.350 €",
       "valeur_eur": 1369,
       "quantite": 1
     },
     {
-      "description": "18/12/2026 : Pack Apple OU chèque de 3.400 €",
+      "description": "18/12 : Pack Apple OU chèque de 3.400 €",
       "valeur_eur": 3425,
       "quantite": 1
     },
     {
-      "description": "19/12/2026 : Samsung Galaxy Z Fold 8 (256 Go) OU chèque de 1.900 €",
+      "description": "19/12 : Smartphone pliable Galaxy Z Fold 8 OU chèque de 1.900 €",
       "valeur_eur": 1999,
       "quantite": 1
     },
     {
-      "description": "20/12/2026 : MacBook Air 13 M5 + imprimante HP Envy 6130 OU chèque de 1.400 €",
+      "description": "20/12 : MacBook Air 13 pouces M5 + imprimante HP Envy 6130 OU chèque de 1.400 €",
       "valeur_eur": 1495,
       "quantite": 1
     },
     {
-      "description": "21/12/2026 : Pack Dyson OU chèque de 1.800 €",
+      "description": "21/12 : Pack Dyson OU chèque de 1.800 €",
       "valeur_eur": 1897,
       "quantite": 1
     },
     {
-      "description": "22/12/2026 : TV Samsung OLED 77' 77S85H OU chèque de 2.700 €",
+      "description": "22/12 : TV Samsung OLED 77' OU chèque de 2.700 €",
       "valeur_eur": 2799,
       "quantite": 1
     },
     {
-      "description": "23/12/2026 : Pack Console OU chèque global de 1.350 €",
+      "description": "23/12 : Pack Console OU chèque global de 1.350 €",
       "valeur_eur": 1369,
       "quantite": 1
     },
     {
-      "description": "24/12/2026 : Jeux/Jouets enfants, sous la forme d'un chèque de 2.500 €",
+      "description": "24/12 : Jeux/Jouets enfants, sous forme d'un chèque de 2.500 €",
       "valeur_eur": 2500,
       "quantite": 1
     }
   ],
   "nombre_gagnants": 25,
+  "date_tirage": null,
+  "gagnants": {
+    "information": "Le participant tiré au sort est contacté par téléphone au numéro saisi lors de sa participation ou au numéro de la ligne utilisée. Aucun message n'est adressé aux perdants. Le gain est définitivement perdu si la Société Organisatrice ne parvient pas à le joindre immédiatement après le tirage, s'il ne répond pas (aucun message laissé sur répondeur), s'il déclare ne pas avoir joué, refuse de s'identifier ou refuse la dotation. Sur demande, le gagnant doit fournir copie d'un justificatif d'identité et/ou de résidence principale (autres documents éventuellement indiqués en annexe) ; à défaut il perd sa dotation. Pour la dotation « chèque de 66.000 € minimum », justificatifs (carte d'identité) à fournir à l'étude de Maîtres Simonin, Tranchant et Guerrier. Si le gagnant n'entre pas en possession de la dotation dans les 2 mois suivant la prise de contact, elle peut être attribuée à un autre participant.",
+    "publication": "Le gagnant autorise l'incrustation à l'écran et la publication sur le site TF1+ de son nom, prénom, ville et/ou département de résidence et photo, ainsi que l'exploitation de l'enregistrement sonore/vidéo de l'appel (voix) à des fins publi-promotionnelles (antenne TF1, réseaux sociaux, plateformes). Le règlement est consultable sur TF1+ (https://www.tf1.fr/tf1/Gagnants-reglements-remboursement-des-jeux-tv/news) ; aucune liste de gagnants n'est expressément prévue dans le règlement lui-même."
+  },
   "participation_gratuite": null,
   "remboursement": {
     "delai_jours": 90,
     "possible": true,
-    "delai": "Demande à envoyer exclusivement par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi). Remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande (cachet de la poste faisant foi), par virement bancaire.",
+    "delai": "Demande à envoyer exclusivement par voie postale au plus tard 90 (quatre-vingt-dix) jours à compter de la date de la première participation au Jeu (cachet de la poste faisant foi). Remboursement effectué dans un délai maximal de 6 (six) mois à compter de la date de réception de la demande, par virement bancaire.",
     "adresse": "Remboursements Jeux TF1, H2A Transperfect Connect, 1 quai Gabriel Péri, 94340 JOINVILLE-LE-PONT",
-    "modalites": "Remboursement des frais de participation, des frais d'affranchissement (tarif Lettre verte en vigueur) et d'impression (0,05 € TTC par page, recto-verso = 1 page ; pages sans rapport avec la demande non remboursées). Pièces exigées : RIB complet (IBAN et BIC) au nom du titulaire de la facture ; copie de la page de la facture/relevé détaillé avec coordonnées complètes du titulaire et numéro de téléphone ; pages faisant apparaître les numéros composés, date et heure de participation et montants facturés (contrat opérateur si la 1re page n'indique pas les coordonnées complètes) ; pour les cartes prépayées, relevé de consommation de l'opérateur. Aucun remboursement pour les accès via abonnement forfaitaire/illimité (Internet illimité, SMS illimités). Demande incomplète, illisible, erronée ou hors délai automatiquement rejetée. Une seule demande suffit pour l'ensemble des participations aux Jeux.",
-    "adresse_note": null
+    "modalites": "Frais de participation remboursés sur la base de la facture ou du relevé de consommation détaillé, ainsi que frais d'affranchissement (tarif économique, Lettre verte) et d'impression (0,05 € TTC par page, recto-verso = 1 page). Pièces exigées : RIB complet (IBAN et BIC) au nom du titulaire de la facture ; copie de la page de la facture avec coordonnées complètes du titulaire et numéro de téléphone ; copie des seules pages de la facture/relevé détaillé faisant apparaître les numéros composés, date, heure et montants facturés (si besoin page du contrat). Cartes prépayées : relevé de consommation de l'opérateur. Pas de remboursement pour les accès via abonnement forfaitaire/illimité (Internet illimité, SMS illimités). Une seule demande suffit pour l'ensemble des participations aux jeux de la Société Organisatrice. Demande incomplète, illisible, hors délai ou non conforme rejetée automatiquement ; la Société Organisatrice peut ne pas donner suite aux demandes frauduleuses ou abusives."
   },
-  "source_url": "https://photos.tf1.fr/0/0/12cdm_reglt-207-maj-au-15122026-43bb38-bd4136-0@1x.pdf",
-  "source_hash": "1d0a4c1470f99cb6dfb87701bbc5d8c2a9bd9d0108bc3a55e11f10bb20e4b2e2",
-  "extrait_le": "2026-12-19T15:57:55.273Z",
-  "verification": "auto",
+  "source_url": "https://photos.tf1.fr/0/0/12cdm_reglt-208-maj-au-28122026-a3b242-76f244-0@1x.pdf",
+  "source_hash": "eb5ca8480397fadfa4cc53cccafb2807e8d0bfbcbab8617a88ee3ed45c8e7ade",
+  "extrait_le": "2026-12-29T12:37:20.450Z",
+  "verification": "humaine",
   "confiance": {},
   "alertes": [
-    "Modalité au 26/11/2026",
-    "Tirage au sort chaque jour en fin d'émission sauf indication autre à l'antenne",
-    "Chaque gagnant remporte le cadeau du jour (ou le chèque alternatif) ET une somme d'argent de 3.000 à 50.000 € désignée par la roue",
-    "Le 12 décembre, un 2e gagnant remporte 12.000 €",
-    "Pas de cadeau clairement indiqué pour le 10/12/2026 (voir doutes)"
+    "Un tirage au sort chaque jour en fin d'émission, sauf indication autre à l'antenne (pas de date unique)",
+    "Chaque jour : cadeau du jour + somme d'argent désignée par la roue (3.000 à 50.000 €)",
+    "Le samedi 12 décembre, un 2e gagnant remporte un chèque de 12.000 €",
+    "Cadeau du 10/12/2026 non précisé",
+    "Modalité du jeu au 26/11/2026",
+    "Valeurs indiquées = prix de vente TTC du cadeau, hors somme de la roue"
   ]
 }
