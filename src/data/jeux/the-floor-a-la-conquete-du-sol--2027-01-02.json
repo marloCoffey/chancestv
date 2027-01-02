@@ -1,0 +1,59 @@
+{
+  "emission": "The floor à la conquête du sol",
+  "emission_slug": "the-floor-a-la-conquete-du-sol",
+  "chaine": "France 2",
+  "organisateur": "FRANCE TELEVISIONS DISTRIBUTION",
+  "titre": "Finale du 23 janvier 2027 (même période du 2 au 23 janvier 2027)",
+  "date_debut": "2027-01-02",
+  "date_fin": "2027-01-23",
+  "modes_participation": [
+    {
+      "type": "appel",
+      "numero": "3632",
+      "cout_eur": 0.99,
+      "detail": "Audiotel : service 0.99€ TTC/appel + prix de l'appel. Suivre les modalités énoncées par l'animateur à l'antenne et/ou sur le serveur téléphonique, puis laisser ses coordonnées téléphoniques. Téléphone muni des touches numériques, étoile (*) et dièse (#)."
+    },
+    {
+      "type": "sms",
+      "numero": "73003",
+      "cout_eur": 0.99,
+      "detail": "0.99€ TTC/envoi + prix d'1 SMS. Mot clé « 2027 ». La participation par SMS nécessite l'envoi de plusieurs messages selon un ordre défini, en attendant l'accusé de réception entre chaque message : le coût total d'une participation complète n'est donc pas précisé (0,99 € correspond à un envoi)."
+    },
+    {
+      "type": "autre",
+      "numero": null,
+      "cout_eur": 0.99,
+      "detail": "IPTV Box Orange : service 0,99 € TTC/transaction. À l'apparition d'un pop-up à l'antenne, appuyer sur la touche « OK » de la télécommande de la Box, répondre à la question et laisser ses coordonnées téléphoniques."
+    }
+  ],
+  "lots": [
+    {
+      "description": "50 000 € remportés au cours de la finale par un gagnant issu de la période du 02/01/27 au 23/01/27 (tirage du 23/01/2027). Versement par virement bancaire dans un délai de 3 mois après réception du RIB et sous réserve des justificatifs de l'article 4.",
+      "valeur_eur": 50000,
+      "quantite": 1
+    }
+  ],
+  "nombre_gagnants": 1,
+  "date_tirage": "2027-01-23",
+  "gagnants": {
+    "information": "Le numéro tiré au sort est appelé depuis un numéro masqué par la SAS ID FACTO - Commissaire de Justice et/ou FRANCE TELEVISIONS DISTRIBUTION ; si le participant décroche, il communique nom, prénom, adresse postale complète et adresse électronique ; s'il ne décroche pas, un autre numéro est tiré au sort, et ainsi de suite. Le gagnant est aussi contacté par téléphone (numéro masqué) et/ou par mail pour déposer ses justificatifs dans le coffre-fort numérique d'ID FACTO, dans les 10 jours ouvrés suivant la date du tirage au sort : dernière facture de téléphone (page de garde, titularité de la ligne, ou attestation sur l'honneur du titulaire du foyer), CNI ou passeport valide, RIB de moins de 3 mois au nom du gagnant, attestation sur l'honneur de titularité du RIB. Aucun message n'est adressé aux participants non sélectionnés ou en messagerie.",
+    "publication": null
+  },
+  "participation_gratuite": null,
+  "remboursement": {
+    "delai_jours": 70,
+    "possible": true,
+    "delai": "Demande au maximum 70 jours après la date de la participation, cachet de la poste faisant foi. Remboursement par virement bancaire dans un délai de 3 (trois) à 6 (six) mois à compter de la réception de l'ensemble des justificatifs demandés.",
+    "adresse": "France Télévisions - Service Téléspectateurs, Jeux antenne « The Floor. A la conquête du sol », TSA 17430, 86963 FUTUROSCOPE CEDEX",
+    "modalites": "Frais remboursés : affranchissement (demande de règlement et de remboursement, au tarif lent en vigueur), frais de participation par téléphone, par SMS et depuis l'IPTV. Un seul remboursement par participant, appel, foyer (même nom, même adresse) ; un seul joueur par courrier. Pièces exigées : RIB au nom et adresse du gagnant.e produit par l'organisme bancaire (toute rature, flou, inscription manuelle entraîne le rejet) ; facture détaillée de l'opérateur téléphonique faisant apparaître nom, prénom et numéro utilisé, ainsi que la date et l'heure de l'appel ou du SMS ; pour un mobile prépayé, copie recto/verso de la carte prépayée ou de la télérecharge avec date de l'appel et heure de participation. Les demandes incomplètes, tardives, non conformes ou manifestement abusives sont nulles/rejetées. Le règlement est envoyé gratuitement sur simple demande."
+  },
+  "source_url": "https://static.francetelevisions.fr/inline-images/R%C3%A9glement%20A%20LA%20CONQUETE%20DU%20SOL%20JANVIER%202027-%20vscp%20IDFACTO.pdf",
+  "source_hash": "84241222f9bb1c301cb4a6dd534fd0cc1c27fc141251783c3f023582ab433b82",
+  "extrait_le": "2027-01-02T11:33:10.300Z",
+  "verification": "humaine",
+  "confiance": {},
+  "alertes": [
+    "Gain évolutif : tout au long de la période, le gain à remporter est susceptible d'évoluer ; seul le gain final annoncé lors de la finale fait foi.",
+    "Justificatifs à transmettre sous 10 jours ouvrés, sinon le gagnant est destitué de son gain."
+  ]
+}
